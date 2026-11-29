@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "SafeSpace",
+    "slug": "safespace",
+    "scheme": "safespace",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#0B0D16"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.safespace.mobile"
+    },
+    "android": {
+      "package": "com.safespace.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B0D16"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "SafeSpace lets you choose a screenshot when you want help reviewing an online interaction.",
+          "cameraPermission": "SafeSpace uses the camera only when you choose to capture evidence."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
