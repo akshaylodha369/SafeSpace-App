@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { sha256Text } from './integrity';
 export type IncidentStatus='Open'|'Documenting'|'Reported'|'Resolved'|'Archived';
 export type EvidenceKind='Screenshot'|'Link'|'Message'|'Note';
-export type EvidenceRecord={id:string;kind:EvidenceKind;title:string;platform:string;content:string;imageUri?:string;sourceUrl?:string;happenedAt?:string;addedAt:string;notes?:string;algorithm?:'SHA-256';sha256?:string;byteLength?:number;hashScope?:'text-content'};
+export type EvidenceRecord={id:string;kind:EvidenceKind;title:string;platform:string;content:string;imageUri?:string;sourceUrl?:string;happenedAt?:string;addedAt:string;notes?:string;algorithm?:'SHA-256';sha256?:string;byteLength?:number;hashScope?:'text-content';fileSha256?:string;fileByteLength?:number};
 export type Activity={id:string;type:string;label:string;at:string};
 export type Incident={id:string;title:string;platform:string;account?:string;status:IncidentStatus;createdAt:string;updatedAt:string;notes:string;evidence:EvidenceRecord[];activity:Activity[]};
 type Workspace={version:2;incidents:Incident[]};
