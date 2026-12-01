@@ -3,7 +3,7 @@ import { ScrollView, View, Text, TextInput, TouchableOpacity, Linking, Alert, Ke
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { C } from '../src/theme';
-import { Eyebrow, Panel, ActionButton, Tag } from '../src/components';
+import { Eyebrow, Panel, ActionButton, Tag, HeaderActions } from '../src/components';
 
 const input = { backgroundColor: C.surface2, borderColor: C.line, borderWidth: 1, borderRadius: 10, color: C.text, paddingHorizontal: 13, paddingVertical: 12, fontSize: 13 } as const;
 
@@ -40,7 +40,7 @@ export default function ComplaintPrep() {
   };
 
   return <KeyboardAvoidingView style={{ flex: 1, backgroundColor: C.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 22, paddingTop: 42, paddingBottom: 45, gap: 16 }}>
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 22, paddingTop: 24, paddingBottom: 45, gap: 16 }}><HeaderActions />
       <TouchableOpacity onPress={() => router.back()} style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}><Ionicons name="arrow-back" color={C.text} size={19} /><Text style={{ color: C.text, fontWeight: '700' }}>Back</Text></TouchableOpacity>
       <View><Eyebrow>INDIA · COMPLAINT PREPARATION</Eyebrow><Text style={{ color: C.text, fontSize: 27, fontWeight: '900' }}>Organise what happened.</Text><Text style={{ color: C.muted, fontSize: 13, lineHeight: 20, marginTop: 8 }}>Prepare a factual summary you can review and edit before deciding whether to contact an official service.</Text></View>
       <Panel style={{ gap: 10 }}>
