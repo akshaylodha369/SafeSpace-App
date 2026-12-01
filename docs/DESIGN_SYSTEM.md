@@ -1,21 +1,13 @@
 # SafeSpace design system
 
 ## Brand
-- Deep Ink: `#172B2A`
-- Warm Ivory: `#F4F1E9`
-- Safe Teal: `#176B63`
-- Soft Coral: `#D98278` (attention and risk only)
+Deep Ink `#172B2A`, Warm Ivory `#F4F1E9`, Safe Teal `#176B63`, Soft Coral `#D98278`. Purple and violet are prohibited in product tokens and screens.
 
-Purple/violet is not part of the product identity.
+## Principles
+Use a warm light canvas, clear ink typography, teal for primary actions, coral only for risk/attention, restrained borders and consistent touch targets. Avoid dashboard clutter, repeated identical cards, neon and decorative gradients.
 
-## Foundations
-Semantic surfaces: `bg`, `surface`, `surface2`, `surface3`. Text uses `text` and `muted`. Actions use `teal`; urgent attention uses coral/red. Spacing and radius scales are exported from `src/theme.ts`.
+## Current component foundation
+`src/components.tsx`: Screen, Heading, Eyebrow, Panel, ActionButton, Tag, Field, EmptyState, HelpButton and HeaderActions. Component extraction and full accessibility audit remain in progress.
 
-## Navigation
-Five bottom destinations: Home, Review, Vault, Learn, Me. Incident detail is a focused stack route. A global Get help sheet is available from the primary tab headers.
-
-## Shared components
-`src/components.tsx` contains Screen, Heading, Eyebrow, Panel, ActionButton, Tag, Field, EmptyState, HelpButton and HeaderActions. Use these consistently; keep controls at least 48dp high and provide meaningful accessibility labels for icon-only actions.
-
-## Layout principles
-Warm light surfaces, high-contrast ink typography, restrained corners, teal actions and coral only for risk. Avoid repeated dashboard cards, neon, glass effects and decorative gradients. The current build is mobile-first; wide-screen split-pane behavior and contrast automation remain to be verified.
+## Responsive and accessibility status
+The current routes are mobile-first. Desktop rail, 360/412/768/1280 viewport verification, 130% font scaling, screen reader walkthrough and WCAG contrast audit are not yet verified. Do not claim AA compliance without measured contrast results.

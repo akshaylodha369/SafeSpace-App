@@ -1,29 +1,18 @@
 # SafeSpace owner guide
 
 ## Preview
-Web preview: https://safespace-preview.onrender.com  
-GitHub: https://github.com/akshaylodha369/SafeSpace-App
+https://safespace-preview.onrender.com
 
-Render builds the web export with:
+Render command: `npm install && npx expo export --platform web`; publish directory: `dist`.
 
-```bash
-npm install
-npx expo export --platform web
-```
-
-Published directory: `dist`.
+## Local development
+Install Node.js LTS, then run `npm install`, `npm run typecheck`, `npm test`, `npm run eval` and `npm run build:web`.
 
 ## Android APK
-The repository includes an EAS preview profile. With an Expo account and EAS CLI configured:
+The repository contains a GitHub Actions APK workflow. Open Actions → Build Android APK → Run workflow, then download the artifact from the completed run. The artifact is a CI build, not proof of real-device verification. EAS alternative: `npx eas-cli build --platform android --profile preview`.
 
-```bash
-npx eas-cli build --platform android --profile preview
-```
+## Important limitations
+Incident data still uses local AsyncStorage JSON and is not encrypted. No account/cloud sync or remote AI is configured. Do not rely on the experimental backup helper until the automated round-trip tests and Android verification pass. Keep independent copies of important records. Never store intimate images. SafeSpace does not submit complaints or give legal advice.
 
-The EAS service controls current build quotas and availability. A native development build is required for future Android share integration.
-
-## Important
-This version stores workspace data locally using AsyncStorage. It does not encrypt or back up records. Screenshot URI references are not guaranteed to persist. Keep independent copies of important information. Do not save intimate images. SafeSpace does not submit complaints or provide legal advice.
-
-## Current owner action
-No AI endpoint, cloud account, backup passphrase or third-party API key is required for the current build. Do not put private API keys in the app bundle.
+## Remote AI
+No remote endpoint is configured. Do not paste provider keys into the mobile app. A future endpoint must be deployed server-side, consent-gated and must not log message content.

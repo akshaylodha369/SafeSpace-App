@@ -1,36 +1,19 @@
-# SafeSpace architecture (current build)
+# SafeSpace architecture
 
-## Runtime
-Expo SDK 53, React Native, Expo Router and TypeScript. The same route tree is used for Android and the web export.
+## Runtime and navigation
+Expo SDK 53, React Native, TypeScript and Expo Router. Five tabs: Home, Review, Vault, Learn and Me. Incident detail and complaint preparation are stack routes.
 
-## Navigation
-- Tabs: Home, Review, Vault, Learn and Me.
-- Incident detail: `app/incident/[id].tsx`.
-- Complaint preparation: `app/complaint.tsx`.
-- Global help sheet: `HelpButton` in `src/components.tsx`.
+## Current persistence
+The active incident repository remains a version-2 JSON workspace in AsyncStorage. It attempts a one-time migration from the older evidence key. This is not SQLite and is not encrypted. The next safe migration must preserve existing records and validate every row before deleting the source key. Do not remove the legacy data until migration is tested on device.
 
-## Local data
-`src/data/store.ts` is the current workspace data-access layer. It stores a version-2 workspace JSON document in AsyncStorage under `safespace.workspace.v2`. On first access it attempts a one-time import from the older `safespace.evidence.v1` array.
+## Review engine
+`src/engine/index.ts` is pure TypeScript and offline. It returns a conservative Basic Pattern Check result; no AI endpoint exists. Evaluation seed data is synthetic. A remote adapter must be server-side, consent-gated and content-log-free.
 
-Entities:
-- Incident: title, platform, optional account, status, notes, created/updated timestamps.
-- EvidenceRecord: kind, title, platform, text content, optional URL and optional image picker URI.
-- Activity: local event label, type and timestamp.
+## Integrity and backup
+`src/data/integrity.ts` calculates SHA-256 over supplied bytes or UTF-8 text. Hashes detect byte changes only; they do not establish authenticity. `src/backup/crypto.ts` defines a versioned AES-256-GCM envelope with PBKDF2-SHA256 key derivation. Treat the helper as experimental until tests pass on Android and web; never overwrite the only source data during restore.
 
-This is a transitional implementation. The original brief calls for SQLite, migrations and app-managed file storage. Those are not present yet. AsyncStorage is not encrypted or tamper-resistant. Screenshot URIs are references to files selected elsewhere, not immutable copies managed by SafeSpace.
+## Report export
+`src/data/report.ts` builds a user-reviewed incident PDF and opens the system share sheet. It does not submit a complaint. Evidence hashes are shown only when a record has a hash.
 
-## Security boundaries
-- No authentication or cloud backend.
-- No AI endpoint and no external AI transmission.
-- No SHA-256 calculation or integrity verification.
-- No encrypted backup/restore.
-- No automated reporting or platform submission.
-- The app does not claim that hashes or local timestamps prove authenticity.
-
-## Planned next architecture steps
-1. Move workspace data to expo-sqlite with versioned migrations and repository tests.
-2. Copy original evidence into app-managed storage and verify file lifecycle.
-3. Add SHA-256 over original file bytes, store algorithm and byte length, and add known-vector tests.
-4. Design authenticated encrypted backup using a maintained crypto implementation, with restore preview and user-controlled passphrase.
-5. Add persisted report drafts and PDF export.
-6. Add contextual review only behind explicit consent and a backend proxy that never logs submitted content.
+## Known limitations
+No SQLite relational schema, managed immutable original-file lifecycle, tested encrypted backup UI, app lock, Safety Circle UI, Android Share receiver, OCR, Proactive Shield, remote AI endpoint or cloud account is claimed complete.
