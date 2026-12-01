@@ -17,7 +17,7 @@ export default function Home() {
       </View>
     </View>
 
-    <View style={{ backgroundColor: 'C.ink', borderRadius: 19, padding: 22, gap: 14, overflow: 'hidden' }}>
+    <View style={{ backgroundColor: C.ink, borderRadius: 19, padding: 22, gap: 14, overflow: 'hidden' }}>
       <View style={{ position: 'absolute', width: 180, height: 180, borderRadius: 90, borderWidth: 1, borderColor: '#A8C9B6', opacity: 0.22, right: -60, top: -65 }} />
       <View style={{ position: 'absolute', width: 115, height: 115, borderRadius: 58, borderWidth: 1, borderColor: '#A8C9B6', opacity: 0.16, right: -25, top: -30 }} />
       <Tag label="YOUR DIGITAL SAFETY COMPANION" color="#B7DCCB" />
@@ -26,7 +26,7 @@ export default function Home() {
       <ActionButton title="Review an interaction" onPress={() => router.push('/review')} icon={<Ionicons name="scan-outline" size={18} color="#FFFFFF" />} />
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}>
         <Ionicons name="lock-closed" color="#B7DCCB" size={13} />
-        <Text style={{ color: ''#C4D8CF'', fontSize: 10, flex: 1 }}>Nothing is posted or reported automatically.</Text>
+        <Text style={{ color: '#C4D8CF', fontSize: 10, flex: 1 }}>Nothing is posted or reported automatically.</Text>
       </View>
     </View>
 
