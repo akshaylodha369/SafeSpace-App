@@ -1,0 +1,1 @@
+import {Redirect} from 'expo-router';export default function LegacyReviewRoute(){return <Redirect href="/(tabs)/review"/>;}

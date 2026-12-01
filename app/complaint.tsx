@@ -1,0 +1,64 @@
+import React, { useMemo, useState } from 'react';
+import { ScrollView, View, Text, TextInput, TouchableOpacity, Linking, Alert, KeyboardAvoidingView, Platform } from 'react-native';
+import { router } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { C } from '../src/theme';
+import { Eyebrow, Panel, ActionButton, Tag, HeaderActions } from '../src/components';
+
+const input = { backgroundColor: C.surface2, borderColor: C.line, borderWidth: 1, borderRadius: 10, color: C.text, paddingHorizontal: 13, paddingVertical: 12, fontSize: 13 } as const;
+
+export default function ComplaintPrep() {
+  const [platform, setPlatform] = useState('');
+  const [account, setAccount] = useState('');
+  const [link, setLink] = useState('');
+  const [when, setWhen] = useState('');
+  const [details, setDetails] = useState('');
+  const [steps, setSteps] = useState('');
+  const draft = useMemo(() => [
+    'INCIDENT SUMMARY — DRAFT FOR MY REVIEW',
+    '',
+    'Platform: ' + (platform || '[Add platform]'),
+    'Account / profile involved: ' + (account || '[Add account handle or write unknown]'),
+    'Post / profile URL: ' + (link || '[Add link if available]'),
+    'Date(s) and time(s): ' + (when || '[Add approximate dates and time zone]'),
+    '',
+    'WHAT HAPPENED',
+    details || '[Describe what happened in chronological order. Include exact words only when necessary and relevant.]',
+    '',
+    'STEPS ALREADY TAKEN',
+    steps || '[For example: blocked, restricted, reported to platform, or not yet taken.]',
+    '',
+    'EVIDENCE AVAILABLE',
+    '[List original screenshots, URLs, dates and any witnesses. Attach evidence separately through the official portal if appropriate.]',
+    '',
+    'I confirm this is my account of events to the best of my knowledge. I have not intentionally altered the original evidence.'
+  ].join('\n'), [platform,account,link,when,details,steps]);
+
+  const openPortal = async () => {
+    try { await Linking.openURL('https://cybercrime.gov.in/'); }
+    catch { Alert.alert('Could not open link', 'Visit https://cybercrime.gov.in/ in your browser.'); }
+  };
+
+  return <KeyboardAvoidingView style={{ flex: 1, backgroundColor: C.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 22, paddingTop: 24, paddingBottom: 45, gap: 16 }}><HeaderActions />
+      <TouchableOpacity onPress={() => router.back()} style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}><Ionicons name="arrow-back" color={C.text} size={19} /><Text style={{ color: C.text, fontWeight: '700' }}>Back</Text></TouchableOpacity>
+      <View><Eyebrow>INDIA · COMPLAINT PREPARATION</Eyebrow><Text style={{ color: C.text, fontSize: 27, fontWeight: '900' }}>Organise what happened.</Text><Text style={{ color: C.muted, fontSize: 13, lineHeight: 20, marginTop: 8 }}>Prepare a factual summary you can review and edit before deciding whether to contact an official service.</Text></View>
+      <Panel style={{ gap: 10 }}>
+        <Text style={{ color: C.text, fontWeight: '800', fontSize: 14 }}>Incident information</Text>
+        <TextInput value={platform} onChangeText={setPlatform} placeholder="Platform (Instagram, YouTube…)" placeholderTextColor={C.muted} style={input} />
+        <TextInput value={account} onChangeText={setAccount} placeholder="Account handle (if known)" placeholderTextColor={C.muted} style={input} autoCapitalize="none" />
+        <TextInput value={link} onChangeText={setLink} placeholder="Post or profile link" placeholderTextColor={C.muted} style={input} autoCapitalize="none" />
+        <TextInput value={when} onChangeText={setWhen} placeholder="When did it happen? (approximate is okay)" placeholderTextColor={C.muted} style={input} />
+        <TextInput value={details} onChangeText={setDetails} placeholder="Describe events in order. Stick to what you saw or experienced." placeholderTextColor={C.muted} multiline style={[input,{minHeight:120,textAlignVertical:'top'}]} />
+        <TextInput value={steps} onChangeText={setSteps} placeholder="What steps have you already taken?" placeholderTextColor={C.muted} multiline style={[input,{minHeight:75,textAlignVertical:'top'}]} />
+      </Panel>
+      <Panel style={{ gap: 10 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}><Text style={{ color: C.text, fontSize: 14, fontWeight: '800' }}>Your draft</Text><Tag label="EDITABLE" color={C.mint} /></View>
+        <Text selectable style={{ color: C.muted, fontSize: 12, lineHeight: 19 }}>{draft}</Text>
+        <Text style={{ color: C.teal, fontSize: 11, fontWeight: '700' }}>Long-press the draft text to select and copy it.</Text>
+      </Panel>
+      <ActionButton title="Open National Cyber Crime Portal" onPress={openPortal} icon="open-outline" />
+      <Panel style={{ gap: 7 }}><Tag label="IMPORTANT" color={C.amber} /><Text style={{ color: C.text, fontSize: 13, fontWeight: '800' }}>You stay in control</Text><Text style={{ color: C.muted, fontSize: 12, lineHeight: 18 }}>SafeSpace does not submit complaints, contact anyone or decide whether an offence occurred. Review every detail yourself. If you are under 18, consider involving a trusted adult when seeking help. For immediate danger in India, call 112. 1930 is primarily for financial cyber fraud, not a general cyberbullying helpline.</Text></Panel>
+    </ScrollView>
+  </KeyboardAvoidingView>;
+}
