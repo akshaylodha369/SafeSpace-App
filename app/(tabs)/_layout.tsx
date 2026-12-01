@@ -5,9 +5,9 @@ import { C } from '../../src/theme';
 export default function TabLayout() {
   return <Tabs screenOptions={{
     headerShown: false,
-    tabBarActiveTintColor: C.violet,
+    tabBarActiveTintColor: C.teal,
     tabBarInactiveTintColor: '#82918A',
-    tabBarStyle: { backgroundColor: '#FFFFFF', borderTopColor: '#E1E6DF', borderTopWidth: 1, height: 76, paddingTop: 9, paddingBottom: 13, elevation: 8 },
+    tabBarStyle: { backgroundColor: '#FFFEFA', borderTopColor: '#E1E6DF', borderTopWidth: 1, height: 72, paddingTop: 8, paddingBottom: 11, elevation: 0 },
     tabBarLabelStyle: { fontSize: 10, fontWeight: '700', letterSpacing: 0.1 },
     tabBarItemStyle: { paddingVertical: 1 }
   }}>
