@@ -20,3 +20,6 @@ export async function verifyEvidenceFile(uri:string,expectedHash:string){
  const actual=sha256Bytes(toByteArray(encoded));
  return {...actual,verified:actual.sha256===expectedHash.toLowerCase()};
 }
+
+export async function deleteManagedEvidenceFile(uri?:string){if(!uri||!FileSystem.documentDirectory||!uri.startsWith(FileSystem.documentDirectory+'evidence/'))return;try{await FileSystem.deleteAsync(uri,{idempotent:true})}catch{}}
+export async function deleteAllManagedEvidenceFiles(){if(!FileSystem.documentDirectory)return;try{await FileSystem.deleteAsync(FileSystem.documentDirectory+'evidence/',{idempotent:true})}catch{}}
