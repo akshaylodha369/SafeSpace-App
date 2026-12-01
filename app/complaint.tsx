@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ScrollView, View, Text, TextInput, TouchableOpacity, Linking, Alert, KeyboardAvoidingView, Platform } from 'react-native';
+import { ScrollView, View, Text, TextInput, TouchableOpacity, Linking, Alert, KeyboardAvoidingView, Platform, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { C } from '../src/theme';
@@ -7,7 +7,7 @@ import { Eyebrow, Panel, ActionButton, Tag, HeaderActions } from '../src/compone
 
 const input = { backgroundColor: C.surface2, borderColor: C.line, borderWidth: 1, borderRadius: 10, color: C.text, paddingHorizontal: 13, paddingVertical: 12, fontSize: 13 } as const;
 
-export default function ComplaintPrep() {
+export default function ComplaintPrep() {\n  const { width } = useWindowDimensions();\n  const horizontal = width < 360 ? 14 : width < 600 ? 18 : 22;
   const [platform, setPlatform] = useState('');
   const [account, setAccount] = useState('');
   const [link, setLink] = useState('');
@@ -40,9 +40,9 @@ export default function ComplaintPrep() {
   };
 
   return <KeyboardAvoidingView style={{ flex: 1, backgroundColor: C.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 22, paddingTop: 24, paddingBottom: 45, gap: 16 }}><HeaderActions />
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingHorizontal: horizontal, paddingTop: width < 600 ? 18 : 24, paddingBottom: 40, gap: 16, width: '100%', maxWidth: 1000, alignSelf: 'center' }}><HeaderActions />
       <TouchableOpacity onPress={() => router.back()} style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}><Ionicons name="arrow-back" color={C.text} size={19} /><Text style={{ color: C.text, fontWeight: '700' }}>Back</Text></TouchableOpacity>
-      <View><Eyebrow>INDIA · COMPLAINT PREPARATION</Eyebrow><Text style={{ color: C.text, fontSize: 27, fontWeight: '900' }}>Organise what happened.</Text><Text style={{ color: C.muted, fontSize: 13, lineHeight: 20, marginTop: 8 }}>Prepare a factual summary you can review and edit before deciding whether to contact an official service.</Text></View>
+      <View><Eyebrow>INDIA · COMPLAINT PREPARATION</Eyebrow><Text style={{ color: C.text, fontSize: width < 360 ? 24 : width < 600 ? 26 : 27, fontWeight: '900' }}>Organise what happened.</Text><Text style={{ color: C.muted, fontSize: 13, lineHeight: 20, marginTop: 8 }}>Prepare a factual summary you can review and edit before deciding whether to contact an official service.</Text></View>
       <Panel style={{ gap: 10 }}>
         <Text style={{ color: C.text, fontWeight: '800', fontSize: 14 }}>Incident information</Text>
         <TextInput value={platform} onChangeText={setPlatform} placeholder="Platform (Instagram, YouTube…)" placeholderTextColor={C.muted} style={input} />
