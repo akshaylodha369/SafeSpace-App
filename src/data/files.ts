@@ -1,4 +1,4 @@
-import * as FileSystem from 'expo-file-system/legacy';
+import * as FileSystem from 'expo-file-system';
 import {toByteArray} from 'base64-js';
 import {sha256Bytes} from './integrity';
 export type SavedEvidenceFile={uri:string;sha256:string;byteLength:number;algorithm:'SHA-256'};

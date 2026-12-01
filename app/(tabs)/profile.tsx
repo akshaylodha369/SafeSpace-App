@@ -2,7 +2,7 @@ import React,{useEffect,useState} from 'react';
 import {ScrollView,Text,View,TouchableOpacity,TextInput,Alert,Share} from 'react-native';
 import {Ionicons} from '@expo/vector-icons';
 import * as DocumentPicker from 'expo-document-picker';
-import * as FileSystem from 'expo-file-system/legacy';
+import * as FileSystem from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import {C} from '../../src/theme';
 import {HeaderActions,Heading,Panel,Tag,ActionButton} from '../../src/components';
