@@ -20,12 +20,12 @@ export default function Home() {
     <View style={{ backgroundColor: 'C.ink', borderRadius: 19, padding: 22, gap: 14, overflow: 'hidden' }}>
       <View style={{ position: 'absolute', width: 180, height: 180, borderRadius: 90, borderWidth: 1, borderColor: '#A8C9B6', opacity: 0.22, right: -60, top: -65 }} />
       <View style={{ position: 'absolute', width: 115, height: 115, borderRadius: 58, borderWidth: 1, borderColor: '#A8C9B6', opacity: 0.16, right: -25, top: -30 }} />
-      <Tag label="YOUR DIGITAL SAFETY COMPANION" color="'#B7DCCB'" />
+      <Tag label="YOUR DIGITAL SAFETY COMPANION" color="#B7DCCB" />
       <Text style={{ color: '#FFFFFF', fontSize: 29, lineHeight: 35, fontWeight: '900', letterSpacing: -1 }}>Feel more in control online.</Text>
-      <Text style={{ color: ''#D4E0DA'', fontSize: 13, lineHeight: 20 }}>Make sense of difficult interactions, keep important records organised and understand your options — at your pace.</Text>
+      <Text style={{ color: '#D4E0DA', fontSize: 13, lineHeight: 20 }}>Make sense of difficult interactions, keep important records organised and understand your options — at your pace.</Text>
       <ActionButton title="Review an interaction" onPress={() => router.push('/review')} icon={<Ionicons name="scan-outline" size={18} color="#FFFFFF" />} />
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}>
-        <Ionicons name="lock-closed" color="'#B7DCCB'" size={13} />
+        <Ionicons name="lock-closed" color="#B7DCCB" size={13} />
         <Text style={{ color: ''#C4D8CF'', fontSize: 10, flex: 1 }}>Nothing is posted or reported automatically.</Text>
       </View>
     </View>
