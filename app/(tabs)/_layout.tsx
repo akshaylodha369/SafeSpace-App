@@ -1,11 +1,13 @@
 import { Tabs } from 'expo-router';
+import { useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { C } from '../../src/theme';
 
 export default function TabLayout() {
   const insets = useSafeAreaInsets();
-  const compact = typeof window !== 'undefined' ? window.innerWidth < 380 : false;
+  const { width } = useWindowDimensions();
+  const compact = width < 380;
   return <Tabs screenOptions={{
     headerShown: false,
     tabBarActiveTintColor: C.teal,
