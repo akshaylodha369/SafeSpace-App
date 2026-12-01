@@ -1,6 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {Platform} from 'react-native';
-import * as SQLite from 'expo-sqlite';
+import {loadWorkspace,saveWorkspace,clearWorkspace} from './persistence';
 import {sha256Text} from './integrity';
 import {deleteManagedEvidenceFile,deleteAllManagedEvidenceFiles} from './files';
 export type IncidentStatus='Open'|'Documenting'|'Reported'|'Resolved'|'Archived';
@@ -10,18 +9,12 @@ export type Activity={id:string;type:string;label:string;at:string};
 export type Incident={id:string;title:string;platform:string;account?:string;status:IncidentStatus;createdAt:string;updatedAt:string;notes:string;evidence:EvidenceRecord[];activity:Activity[]};
 type Workspace={version:2;incidents:Incident[]};
 const KEY='safespace.workspace.v2';const LEGACY='safespace.evidence.v1';const now=()=>new Date().toISOString();const uid=()=>`${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}`;
-let database:Promise<SQLite.SQLiteDatabase>|null=null;
-async function getDb(){if(!database)database=(async()=>{const db=await SQLite.openDatabaseAsync('safespace.db');await db.execAsync('PRAGMA journal_mode = WAL; CREATE TABLE IF NOT EXISTS safespace_workspace (id INTEGER PRIMARY KEY NOT NULL, version INTEGER NOT NULL, payload TEXT NOT NULL, updated_at TEXT NOT NULL);');const version=await db.getFirstAsync<{user_version:number}>('PRAGMA user_version');if((version?.user_version||0)<1)await db.execAsync('PRAGMA user_version = 1;');return db;})();return database;}
 function validWorkspace(value:unknown):value is Workspace{if(!value||typeof value!=='object')return false;const v=value as Workspace;return v.version===2&&Array.isArray(v.incidents)&&v.incidents.every(i=>i&&typeof i.id==='string'&&typeof i.title==='string'&&Array.isArray(i.evidence)&&Array.isArray(i.activity));}
 async function readLegacy():Promise<Workspace>{const raw=await AsyncStorage.getItem(KEY);if(raw){try{const parsed:unknown=JSON.parse(raw);if(validWorkspace(parsed))return parsed;}catch{throw new Error('Your saved workspace could not be read. Do not clear app data; seek help before attempting recovery.');}}
  const legacyRaw=await AsyncStorage.getItem(LEGACY);let incidents:Incident[]=[];if(legacyRaw){try{const old=JSON.parse(legacyRaw) as Array<{id:string;title:string;platform:string;date?:string;url?:string;notes?:string;imageUri?:string;createdAt?:string}>;incidents=old.map(item=>{const at=item.createdAt||item.date||now();const text=item.notes||'';const hash=text?sha256Text(text):undefined;const evidence:EvidenceRecord={id:item.id,kind:item.imageUri?'Screenshot':item.url?'Link':'Note',title:item.title||'Saved record',platform:item.platform||'Unknown',content:text,imageUri:item.imageUri,sourceUrl:item.url,addedAt:at,...(hash?{algorithm:'SHA-256' as const,sha256:hash.sha256,byteLength:hash.byteLength,hashScope:'text-content' as const}:{})};return{id:uid(),title:item.title||'Imported record',platform:item.platform||'Unknown',status:'Documenting',createdAt:at,updatedAt:at,notes:'Imported from the earlier SafeSpace evidence list.',evidence:[evidence],activity:[{id:uid(),type:'imported',label:'Imported from earlier version',at}]};});}catch{throw new Error('The older SafeSpace records could not be migrated. Your original data has not been removed.');}}
  return {version:2,incidents};}
-async function read():Promise<Workspace>{
- if(Platform.OS==='web'){const raw=await AsyncStorage.getItem(KEY);if(raw){try{const value:unknown=JSON.parse(raw);if(validWorkspace(value))return value;}catch{throw new Error('Your saved workspace could not be read. Do not clear browser data.');}}const initial=await readLegacy();await AsyncStorage.setItem(KEY,JSON.stringify(initial));return initial;}
- const db=await getDb();const row=await db.getFirstAsync<{payload:string}>('SELECT payload FROM safespace_workspace WHERE id=1');if(row){try{const value:unknown=JSON.parse(row.payload);if(validWorkspace(value))return value;throw new Error('Invalid workspace schema');}catch{throw new Error('Your SQLite workspace could not be read. Existing data was not overwritten.');}}
- const initial=await readLegacy();await db.runAsync('INSERT INTO safespace_workspace (id,version,payload,updated_at) VALUES (1,2,?,?)',JSON.stringify(initial),now());return initial;
-}
-async function write(workspace:Workspace){if(Platform.OS==='web'){await AsyncStorage.setItem(KEY,JSON.stringify(workspace));return;}const db=await getDb();await db.runAsync('INSERT INTO safespace_workspace (id,version,payload,updated_at) VALUES (1,2,?,?) ON CONFLICT(id) DO UPDATE SET version=excluded.version,payload=excluded.payload,updated_at=excluded.updated_at',JSON.stringify(workspace),now());}
+async function read():Promise<Workspace>{return await loadWorkspace(readLegacy);}
+async function write(workspace:Workspace){await saveWorkspace(workspace);}
 export async function listIncidents(){return(await read()).incidents.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));}
 export async function createIncident(input:{title:string;platform?:string;account?:string;notes?:string}){const w=await read();const at=now();const incident:Incident={id:uid(),title:input.title.trim()||'Untitled incident',platform:input.platform?.trim()||'Not specified',account:input.account?.trim(),status:'Open',createdAt:at,updatedAt:at,notes:input.notes?.trim()||'',evidence:[],activity:[{id:uid(),type:'created',label:'Incident created',at}]};w.incidents.unshift(incident);await write(w);return incident;}
 export async function getIncident(id:string){return(await read()).incidents.find(i=>i.id===id)||null;}
@@ -33,4 +26,4 @@ export async function addActivity(incidentId:string,label:string,type='note'){co
 export async function getWorkspaceSummary(){const incidents=await listIncidents();return{incidents,totalEvidence:incidents.reduce((n,i)=>n+i.evidence.length,0),open:incidents.filter(i=>!['Resolved','Archived'].includes(i.status)).length};}
 export async function exportWorkspace(){return await read();}
 export async function replaceWorkspace(value:unknown){if(!validWorkspace(value))throw new Error('This backup does not contain a valid SafeSpace workspace.');await write(value);return value.incidents.length;}
-export async function deleteAllWorkspaceData(){if(Platform.OS==='web')await AsyncStorage.multiRemove([KEY,LEGACY]);else{const db=await getDb();await db.runAsync('DELETE FROM safespace_workspace WHERE id=1');await AsyncStorage.multiRemove([KEY,LEGACY]);}await AsyncStorage.multiRemove(['safespace.academy.progress.v1','safespace.trusted-contacts.v1','safespace.onboarding.v1']);await deleteAllManagedEvidenceFiles();}
+export async function deleteAllWorkspaceData(){await clearWorkspace();await AsyncStorage.multiRemove([KEY,LEGACY,'safespace.academy.progress.v1','safespace.trusted-contacts.v1','safespace.onboarding.v1']);await deleteAllManagedEvidenceFiles();}
