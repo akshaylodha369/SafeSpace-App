@@ -51,7 +51,7 @@ export default function Review() {
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 22, paddingTop: 58, paddingBottom: 45, gap: 16 }}>
       <TouchableOpacity onPress={() => router.back()} style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}><Ionicons name="arrow-back" color={C.text} size={19} /><Text style={{ color: C.text, fontWeight: '700' }}>Back</Text></TouchableOpacity>
       <View><Eyebrow>INTERACTION REVIEW & EVIDENCE</Eyebrow><Text style={{ color: C.text, fontSize: 27, fontWeight: '900', letterSpacing: -0.8 }}>Save the full context.</Text><Text style={{ color: C.muted, fontSize: 13, lineHeight: 20, marginTop: 8 }}>Add the details you may need later. Saving keeps a record on this device; it does not submit a report.</Text></View>
-      <TouchableOpacity onPress={choose} activeOpacity={0.85} style={{ minHeight: 150, borderWidth: 1.5, borderStyle: 'dashed', borderColor: C.violet, borderRadius: 20, backgroundColor: '#17172B', alignItems: 'center', justifyContent: 'center', padding: 13, gap: 10 }}>
+      <TouchableOpacity onPress={choose} activeOpacity={0.85} style={{ minHeight: 150, borderWidth: 1.5, borderStyle: 'dashed', borderColor: C.violet, borderRadius: 20, backgroundColor: '#EAF0EB', alignItems: 'center', justifyContent: 'center', padding: 13, gap: 10 }}>
         {image ? <Image source={{ uri: image }} style={{ width: '100%', height: 190, borderRadius: 13 }} resizeMode="contain" /> : <><Ionicons name="image-outline" size={28} color={C.violet} /><Text style={{ color: C.text, fontWeight: '800' }}>Choose screenshot (optional)</Text><Text style={{ color: C.muted, fontSize: 11 }}>Choose an image from this device</Text></>}
       </TouchableOpacity>
       <Panel style={{ gap: 11 }}>
