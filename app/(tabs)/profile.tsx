@@ -20,7 +20,7 @@ export default function Profile() {
     </View>
     <Panel style={{ gap:0, paddingVertical:4 }}>
       {rows.map((row, i) => <View key={row.title} style={{ flexDirection:'row', gap:13, paddingVertical:15, borderBottomWidth:i===rows.length-1?0:1, borderBottomColor:C.line, alignItems:'flex-start' }}>
-        <View style={{ width:38, height:38, borderRadius:11, backgroundColor:row.color+'14', alignItems:'center', justifyContent:'center' }}><Ionicons name={row.icon} color={row.color} size={19} /></View>
+        <View style={{ width:38, height:38, borderRadius:10, backgroundColor:row.color+'14', alignItems:'center', justifyContent:'center' }}><Ionicons name={row.icon} color={row.color} size={19} /></View>
         <View style={{ flex:1, gap:4 }}><Text style={{ color:C.text, fontSize:13, fontWeight:'800' }}>{row.title}</Text><Text style={{ color:C.muted, fontSize:11, lineHeight:17 }}>{row.desc}</Text></View>
       </View>)}
     </Panel>
