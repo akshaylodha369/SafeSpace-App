@@ -34,7 +34,7 @@ export default function Learn() {
       </View>
       <Text style={{ color:C.muted, fontSize:12, lineHeight:19 }}>{item.desc}</Text>
     </Panel>)}
-    <Panel style={{ backgroundColor:'C.ink', borderColor:'C.ink', gap:11 }}>
+    <Panel style={{ backgroundColor:C.ink, borderColor:C.ink, gap:11 }}>
       <Tag label="OFFICIAL RESOURCE · INDIA" color="#B7DCCB" />
       <Text style={{ color:'#FFFFFF', fontSize:18, fontWeight:'900', letterSpacing:-0.3 }}>National Cyber Crime Reporting Portal</Text>
       <Text style={{ color:'#D4E0DA', fontSize:12, lineHeight:19 }}>For cybercrime-related complaints, visit the Government of India portal. SafeSpace is independent and cannot file a complaint on your behalf.</Text>
