@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { C } from '../src/theme';
 import { Eyebrow, Panel, ActionButton, Tag } from '../src/components';
 
-const input = { backgroundColor: C.surface2, borderColor: C.line, borderWidth: 1, borderRadius: 13, color: C.text, paddingHorizontal: 13, paddingVertical: 12, fontSize: 13 } as const;
+const input = { backgroundColor: C.surface2, borderColor: C.line, borderWidth: 1, borderRadius: 10, color: C.text, paddingHorizontal: 13, paddingVertical: 12, fontSize: 13 } as const;
 
 export default function ComplaintPrep() {
   const [platform, setPlatform] = useState('');
@@ -40,7 +40,7 @@ export default function ComplaintPrep() {
   };
 
   return <KeyboardAvoidingView style={{ flex: 1, backgroundColor: C.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 22, paddingTop: 54, paddingBottom: 45, gap: 16 }}>
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 22, paddingTop: 42, paddingBottom: 45, gap: 16 }}>
       <TouchableOpacity onPress={() => router.back()} style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}><Ionicons name="arrow-back" color={C.text} size={19} /><Text style={{ color: C.text, fontWeight: '700' }}>Back</Text></TouchableOpacity>
       <View><Eyebrow>INDIA · COMPLAINT PREPARATION</Eyebrow><Text style={{ color: C.text, fontSize: 27, fontWeight: '900' }}>Organise what happened.</Text><Text style={{ color: C.muted, fontSize: 13, lineHeight: 20, marginTop: 8 }}>Prepare a factual summary you can review and edit before deciding whether to contact an official service.</Text></View>
       <Panel style={{ gap: 10 }}>
@@ -55,7 +55,7 @@ export default function ComplaintPrep() {
       <Panel style={{ gap: 10 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}><Text style={{ color: C.text, fontSize: 14, fontWeight: '800' }}>Your draft</Text><Tag label="EDITABLE" color={C.mint} /></View>
         <Text selectable style={{ color: C.muted, fontSize: 12, lineHeight: 19 }}>{draft}</Text>
-        <Text style={{ color: C.violet, fontSize: 11, fontWeight: '700' }}>Long-press the draft text to select and copy it.</Text>
+        <Text style={{ color: C.teal, fontSize: 11, fontWeight: '700' }}>Long-press the draft text to select and copy it.</Text>
       </Panel>
       <ActionButton title="Open National Cyber Crime Portal" onPress={openPortal} icon={<Ionicons name="open-outline" color={C.text} size={17} />} />
       <Panel style={{ gap: 7 }}><Tag label="IMPORTANT" color={C.amber} /><Text style={{ color: C.text, fontSize: 13, fontWeight: '800' }}>You stay in control</Text><Text style={{ color: C.muted, fontSize: 12, lineHeight: 18 }}>SafeSpace does not submit complaints, contact anyone or decide whether an offence occurred. Review every detail yourself. If you are under 18, consider involving a trusted adult when seeking help. For immediate danger in India, call 112. 1930 is primarily for financial cyber fraud, not a general cyberbullying helpline.</Text></Panel>
