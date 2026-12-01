@@ -10,6 +10,7 @@ export default function RootLayout() {
         <Stack.Screen name="index" />
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="review" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="complaint" options={{ presentation: 'modal' }} />
       </Stack>
     </SafeAreaProvider>
   );
