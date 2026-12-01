@@ -7,7 +7,9 @@ import { Eyebrow, Panel, ActionButton, Tag, HeaderActions } from '../src/compone
 
 const input = { backgroundColor: C.surface2, borderColor: C.line, borderWidth: 1, borderRadius: 10, color: C.text, paddingHorizontal: 13, paddingVertical: 12, fontSize: 13 } as const;
 
-export default function ComplaintPrep() {\n  const { width } = useWindowDimensions();\n  const horizontal = width < 360 ? 14 : width < 600 ? 18 : 22;
+export default function ComplaintPrep() {
+  const { width } = useWindowDimensions();
+  const horizontal = width < 360 ? 14 : width < 600 ? 18 : 22;
   const [platform, setPlatform] = useState('');
   const [account, setAccount] = useState('');
   const [link, setLink] = useState('');
