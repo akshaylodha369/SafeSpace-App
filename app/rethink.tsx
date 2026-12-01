@@ -41,7 +41,7 @@ export default function RethinkLab() {
     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:24}}>
       <View style={{flexDirection:'row',alignItems:'center',gap:11}}>
         <View style={{width:42,height:42,borderRadius:15,backgroundColor:p.accent,alignItems:'center',justifyContent:'center',transform:[{rotate:'-7deg'}]}}><Icon name="shield-checkmark" color="#FFF9F0" size={23}/></View>
-        <View><Text style={{fontSize:21,fontWeight:'900',letterSpacing:-1,color:p.ink}}>safe<span>space</span></Text><Text style={{fontSize:9,fontWeight:'900',letterSpacing:1.6,color:p.muted}}>A LITTLE MORE IN CONTROL</Text></View>
+        <View><Text style={{fontSize:21,fontWeight:'900',letterSpacing:-1,color:p.ink}}>safe<Text style={{color:p.accent}}>space</Text></Text><Text style={{fontSize:9,fontWeight:'900',letterSpacing:1.6,color:p.muted}}>A LITTLE MORE IN CONTROL</Text></View>
       </View>
       <TouchableOpacity onPress={()=>setMode(mode==='light'?'dark':'light')} style={{flexDirection:'row',alignItems:'center',gap:7,borderRadius:30,borderWidth:1,borderColor:p.line,backgroundColor:p.paper,paddingVertical:9,paddingHorizontal:12}}>
         <Icon name={mode==='light'?'moon':'sunny'} color={p.ink} size={16}/><Text style={{fontSize:10,fontWeight:'900',color:p.ink}}>{mode==='light'?'DARK':'LIGHT'}</Text>
