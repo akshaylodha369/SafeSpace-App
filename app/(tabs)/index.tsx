@@ -25,7 +25,9 @@ export default function Home() {
         <View style={{ height: 1, backgroundColor: C.line }} />
         <Tool icon="scale-outline" title="Context matters" desc="Separate criticism from targeted harassment." color={C.mint} onPress={() => router.push('/review')} />
         <View style={{ height: 1, backgroundColor: C.line }} />
-        <Tool icon="book-outline" title="Know your options" desc="Practical steps for safer social media use." color={C.amber} onPress={() => router.push('/learn')} />
+        <Tool icon="document-text-outline" title="Prepare a complaint" desc="Organise facts before using official reporting channels." color={C.amber} onPress={() => router.push('/complaint')} />
+        <View style={{ height: 1, backgroundColor: C.line }} />
+        <Tool icon="book-outline" title="Know your options" desc="Practical steps for safer social media use." color={C.blue} onPress={() => router.push('/learn')} />
       </Panel>
     </View>
     <Panel style={{ flexDirection: 'row', alignItems: 'center', gap: 13 }}>
