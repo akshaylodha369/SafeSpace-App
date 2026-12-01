@@ -8,7 +8,7 @@ import { HeaderActions, Eyebrow, Panel, ActionButton, Tag } from '../../src/comp
 type Kind = 'Question' | 'Suggestion' | 'Positive' | 'Critical' | 'Needs review';
 type Entry = { id: string; text: string; source: string; kind: Kind; reviewed: boolean; createdAt: string };
 const KEY = 'safespace.creator-studio.feedback.v1';
-const words: Record<Kind, string[]> = {
+const words: Partial<Record<Kind, string[]>> = {
   Question: ['how ', 'when ', 'where ', 'why ', 'what ', '?', 'can you', 'could you'],
   Suggestion: ['please make', 'you should', 'would love', 'please do', 'request', 'tutorial', 'cover ', 'make a video'],
   Positive: ['love', 'great', 'amazing', 'helpful', 'thank', 'awesome', 'best ', 'good job'],
@@ -18,7 +18,7 @@ function classify(text: string): Kind {
   const value = text.toLowerCase();
   for (const kind of ['Needs review', 'Question', 'Suggestion', 'Positive', 'Critical'] as Kind[]) {
     if (kind === 'Needs review') continue;
-    if (words[kind].some(word => value.includes(word))) return kind;
+    if ((words[kind] ?? []).some(word => value.includes(word))) return kind;
   }
   return 'Needs review';
 }
