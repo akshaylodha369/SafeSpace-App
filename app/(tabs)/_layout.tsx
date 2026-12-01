@@ -6,9 +6,9 @@ export default function TabLayout() {
   return <Tabs screenOptions={{
     headerShown: false,
     tabBarActiveTintColor: C.violet,
-    tabBarInactiveTintColor: '#77839B',
-    tabBarStyle: { backgroundColor: '#0D1320', borderTopColor: '#202B40', borderTopWidth: 1, height: 82, paddingTop: 11, paddingBottom: 17, elevation: 18 },
-    tabBarLabelStyle: { fontSize: 10, fontWeight: '800', letterSpacing: 0.2 },
+    tabBarInactiveTintColor: '#82918A',
+    tabBarStyle: { backgroundColor: '#FFFFFF', borderTopColor: '#E1E6DF', borderTopWidth: 1, height: 76, paddingTop: 9, paddingBottom: 13, elevation: 8 },
+    tabBarLabelStyle: { fontSize: 10, fontWeight: '700', letterSpacing: 0.1 },
     tabBarItemStyle: { paddingVertical: 1 }
   }}>
     <Tabs.Screen name="index" options={{ title: 'Home', tabBarIcon: ({ color, size, focused }) => <Ionicons name={focused ? 'home' : 'home-outline'} color={color} size={focused ? size + 1 : size} /> }} />
