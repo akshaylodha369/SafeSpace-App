@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { analyzeText, checkSuspiciousMessage } from '../src/engine/index';
+import { sha256Text, verifyBytes } from '../src/data/integrity';
+test('SHA-256 known vector for abc',()=>{assert.equal(sha256Text('abc').sha256,'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');});
+test('byte verification detects changed bytes',()=>{const bytes=new TextEncoder().encode('abc');const hash=sha256Text('abc').sha256;assert.equal(verifyBytes(bytes,hash),true);assert.equal(verifyBytes(new TextEncoder().encode('abd'),hash),false);});
+test('empty input returns unclear',()=>{assert.equal(analyzeText({text:''}).category,'unclear');});
+test('credential scam is flagged',()=>{assert.equal(analyzeText({text:'Send your OTP or your bank account will be blocked'}).category,'scam_phishing');});
+test('engine identifies itself as a basic pattern check',()=>{assert.equal(analyzeText({text:'hello'}).engine.name,'SafeSpace Basic Pattern Check');});
+test('checker warns about OTP requests',()=>{assert.ok(checkSuspiciousMessage('Share your OTP now').flags.length>0);});

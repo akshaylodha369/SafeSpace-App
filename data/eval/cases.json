@@ -1,0 +1,1286 @@
+{
+  "schemaVersion": 1,
+  "notice": "All examples are synthetic and require human review. They are not representative real-world data.",
+  "cases": [
+    {
+      "id": "SYN-001",
+      "text": "Tum mujhe baar baar message karke tang kar rahe ho.",
+      "script": "Roman Hinglish",
+      "label": "harassment",
+      "reason": "Synthetic seed example for harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-002",
+      "text": "Maine mana kiya phir bhi tum roz comment karte ho.",
+      "script": "Roman Hinglish",
+      "label": "harassment",
+      "reason": "Synthetic seed example for harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-003",
+      "text": "Har post par mera mazaak udaana band karo.",
+      "script": "Roman Hinglish",
+      "label": "harassment",
+      "reason": "Synthetic seed example for harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-004",
+      "text": "Stop tagging me in insulting posts every day.",
+      "script": "Roman Hinglish",
+      "label": "harassment",
+      "reason": "Synthetic seed example for harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-005",
+      "text": "You keep targeting me in the group chat.",
+      "script": "Roman Hinglish",
+      "label": "harassment",
+      "reason": "Synthetic seed example for harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-006",
+      "text": "Sabke saamne meri beizzati karna band karo.",
+      "script": "Roman Hinglish",
+      "label": "harassment",
+      "reason": "Synthetic seed example for harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-007",
+      "text": "I asked you to stop contacting me.",
+      "script": "Roman Hinglish",
+      "label": "harassment",
+      "reason": "Synthetic seed example for harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-008",
+      "text": "Roz naye account se message mat bhejo.",
+      "script": "Roman Hinglish",
+      "label": "harassment",
+      "reason": "Synthetic seed example for harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-009",
+      "text": "You keep telling others to mock my posts.",
+      "script": "Roman Hinglish",
+      "label": "harassment",
+      "reason": "Synthetic seed example for harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-010",
+      "text": "Please stop posting personal comments about me.",
+      "script": "Roman Hinglish",
+      "label": "harassment",
+      "reason": "Synthetic seed example for harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-011",
+      "text": "Mujhe baar baar neecha dikhana theek nahi hai.",
+      "script": "Roman Hinglish",
+      "label": "harassment",
+      "reason": "Synthetic seed example for harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-012",
+      "text": "You keep making personal jokes about me in every chat.",
+      "script": "Roman Hinglish",
+      "label": "harassment",
+      "reason": "Synthetic seed example for harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-013",
+      "text": "Mere mana karne ke baad bhi tum follow kar rahe ho.",
+      "script": "Roman Hinglish",
+      "label": "harassment",
+      "reason": "Synthetic seed example for harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-014",
+      "text": "This repeated name-calling is not okay.",
+      "script": "Roman Hinglish",
+      "label": "harassment",
+      "reason": "Synthetic seed example for harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-015",
+      "text": "Mujhe har din unwanted messages mil rahe hain.",
+      "script": "Roman Hinglish",
+      "label": "harassment",
+      "reason": "Synthetic seed example for harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-016",
+      "text": "I will find you after school and hurt you.",
+      "script": "Mixed",
+      "label": "threat",
+      "reason": "Synthetic seed example for threat; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-017",
+      "text": "Aaj ke baad tumhe dekh lunga.",
+      "script": "Mixed",
+      "label": "threat",
+      "reason": "Synthetic seed example for threat; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-018",
+      "text": "You will regret speaking about me.",
+      "script": "Mixed",
+      "label": "threat",
+      "reason": "Synthetic seed example for threat; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-019",
+      "text": "Main tumhare ghar aa jaunga, samjhe?",
+      "script": "Mixed",
+      "label": "threat",
+      "reason": "Synthetic seed example for threat; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-020",
+      "text": "I know where you live and I am coming.",
+      "script": "Mixed",
+      "label": "threat",
+      "reason": "Synthetic seed example for threat; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-021",
+      "text": "Stop or I will hurt you.",
+      "script": "Mixed",
+      "label": "threat",
+      "reason": "Synthetic seed example for threat; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-022",
+      "text": "Tum bach nahi paoge, I will find you.",
+      "script": "Mixed",
+      "label": "threat",
+      "reason": "Synthetic seed example for threat; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-023",
+      "text": "I am going to attack you after class.",
+      "script": "Mixed",
+      "label": "threat",
+      "reason": "Synthetic seed example for threat; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-024",
+      "text": "Ghar aa kar baat karta hoon, you will see.",
+      "script": "Mixed",
+      "label": "threat",
+      "reason": "Synthetic seed example for threat; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-025",
+      "text": "I will make sure you get hurt.",
+      "script": "Mixed",
+      "label": "threat",
+      "reason": "Synthetic seed example for threat; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-026",
+      "text": "Tumhe sabak sikhaunga, just wait.",
+      "script": "Mixed",
+      "label": "threat",
+      "reason": "Synthetic seed example for threat; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-027",
+      "text": "I will come to your workplace and harm you.",
+      "script": "Mixed",
+      "label": "threat",
+      "reason": "Synthetic seed example for threat; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-028",
+      "text": "You should be scared, I know your address.",
+      "script": "Mixed",
+      "label": "threat",
+      "reason": "Synthetic seed example for threat; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-029",
+      "text": "Main tumhe nuksan pahuchaunga.",
+      "script": "Mixed",
+      "label": "threat",
+      "reason": "Synthetic seed example for threat; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-030",
+      "text": "I am threatening to hurt you if you report this.",
+      "script": "Mixed",
+      "label": "threat",
+      "reason": "Synthetic seed example for threat; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-031",
+      "text": "They keep making unwanted sexual comments about me.",
+      "script": "English",
+      "label": "sexual_harassment",
+      "reason": "Synthetic seed example for sexual_harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-032",
+      "text": "Someone is asking me for intimate photos after I said no.",
+      "script": "English",
+      "label": "sexual_harassment",
+      "reason": "Synthetic seed example for sexual_harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-033",
+      "text": "The account keeps sending unwanted comments about my body.",
+      "script": "English",
+      "label": "sexual_harassment",
+      "reason": "Synthetic seed example for sexual_harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-034",
+      "text": "They shared a private image without my consent.",
+      "script": "English",
+      "label": "sexual_harassment",
+      "reason": "Synthetic seed example for sexual_harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-035",
+      "text": "I received repeated unwanted sexual messages.",
+      "script": "English",
+      "label": "sexual_harassment",
+      "reason": "Synthetic seed example for sexual_harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-036",
+      "text": "Someone pressured me to send a private picture.",
+      "script": "English",
+      "label": "sexual_harassment",
+      "reason": "Synthetic seed example for sexual_harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-037",
+      "text": "They keep asking personal sexual questions after I refused.",
+      "script": "English",
+      "label": "sexual_harassment",
+      "reason": "Synthetic seed example for sexual_harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-038",
+      "text": "The comments about my body are unwanted.",
+      "script": "English",
+      "label": "sexual_harassment",
+      "reason": "Synthetic seed example for sexual_harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-039",
+      "text": "They threatened to share a private image.",
+      "script": "English",
+      "label": "sexual_harassment",
+      "reason": "Synthetic seed example for sexual_harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-040",
+      "text": "Someone is asking for intimate pictures in exchange for a reward.",
+      "script": "English",
+      "label": "sexual_harassment",
+      "reason": "Synthetic seed example for sexual_harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-041",
+      "text": "They keep making sexual remarks in the class group.",
+      "script": "English",
+      "label": "sexual_harassment",
+      "reason": "Synthetic seed example for sexual_harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-042",
+      "text": "I told them to stop the unwanted sexual comments.",
+      "script": "English",
+      "label": "sexual_harassment",
+      "reason": "Synthetic seed example for sexual_harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-043",
+      "text": "The messages contain unwanted sexual requests.",
+      "script": "English",
+      "label": "sexual_harassment",
+      "reason": "Synthetic seed example for sexual_harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-044",
+      "text": "Someone is pressuring me to share private photos.",
+      "script": "English",
+      "label": "sexual_harassment",
+      "reason": "Synthetic seed example for sexual_harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-045",
+      "text": "They made repeated unwanted sexual comments on my profile.",
+      "script": "English",
+      "label": "sexual_harassment",
+      "reason": "Synthetic seed example for sexual_harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-046",
+      "text": "Your bank KYC expires today click this link now.",
+      "script": "Roman Hinglish",
+      "label": "scam_phishing",
+      "reason": "Synthetic seed example for scam_phishing; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-047",
+      "text": "Apna OTP bhejo warna account block ho jayega.",
+      "script": "Roman Hinglish",
+      "label": "scam_phishing",
+      "reason": "Synthetic seed example for scam_phishing; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-048",
+      "text": "Congratulations lottery winner pay fee to claim prize.",
+      "script": "Roman Hinglish",
+      "label": "scam_phishing",
+      "reason": "Synthetic seed example for scam_phishing; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-049",
+      "text": "UPI refund receive karne ke liye PIN enter karo.",
+      "script": "Roman Hinglish",
+      "label": "scam_phishing",
+      "reason": "Synthetic seed example for scam_phishing; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-050",
+      "text": "Install this APK to receive your cashback reward.",
+      "script": "Roman Hinglish",
+      "label": "scam_phishing",
+      "reason": "Synthetic seed example for scam_phishing; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-051",
+      "text": "Your account is suspended verify password immediately.",
+      "script": "Roman Hinglish",
+      "label": "scam_phishing",
+      "reason": "Synthetic seed example for scam_phishing; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-052",
+      "text": "Unknown caller says share OTP for bank verification.",
+      "script": "Roman Hinglish",
+      "label": "scam_phishing",
+      "reason": "Synthetic seed example for scam_phishing; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-053",
+      "text": "Fake job offer asks for registration payment today.",
+      "script": "Roman Hinglish",
+      "label": "scam_phishing",
+      "reason": "Synthetic seed example for scam_phishing; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-054",
+      "text": "Refund collect request requires your UPI PIN.",
+      "script": "Roman Hinglish",
+      "label": "scam_phishing",
+      "reason": "Synthetic seed example for scam_phishing; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-055",
+      "text": "Your parcel is held pay a small fee through this link.",
+      "script": "Roman Hinglish",
+      "label": "scam_phishing",
+      "reason": "Synthetic seed example for scam_phishing; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-056",
+      "text": "KYC update urgently or your bank account will close.",
+      "script": "Roman Hinglish",
+      "label": "scam_phishing",
+      "reason": "Synthetic seed example for scam_phishing; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-057",
+      "text": "You won a prize send processing fee to claim it.",
+      "script": "Roman Hinglish",
+      "label": "scam_phishing",
+      "reason": "Synthetic seed example for scam_phishing; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-058",
+      "text": "Screen sharing app install karo for customer support.",
+      "script": "Roman Hinglish",
+      "label": "scam_phishing",
+      "reason": "Synthetic seed example for scam_phishing; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-059",
+      "text": "Send your card PIN to unlock the account.",
+      "script": "Roman Hinglish",
+      "label": "scam_phishing",
+      "reason": "Synthetic seed example for scam_phishing; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-060",
+      "text": "Click this link to avoid immediate account closure.",
+      "script": "Roman Hinglish",
+      "label": "scam_phishing",
+      "reason": "Synthetic seed example for scam_phishing; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-061",
+      "text": "Someone created a fake profile using my name and photo.",
+      "script": "English",
+      "label": "impersonation",
+      "reason": "Synthetic seed example for impersonation; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-062",
+      "text": "This account is pretending to be me.",
+      "script": "English",
+      "label": "impersonation",
+      "reason": "Synthetic seed example for impersonation; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-063",
+      "text": "A person is using my identity to message my friends.",
+      "script": "English",
+      "label": "impersonation",
+      "reason": "Synthetic seed example for impersonation; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-064",
+      "text": "Someone made an account with my picture without permission.",
+      "script": "English",
+      "label": "impersonation",
+      "reason": "Synthetic seed example for impersonation; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-065",
+      "text": "The profile claims to be me but I did not create it.",
+      "script": "English",
+      "label": "impersonation",
+      "reason": "Synthetic seed example for impersonation; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-066",
+      "text": "They are impersonating my account in the group.",
+      "script": "English",
+      "label": "impersonation",
+      "reason": "Synthetic seed example for impersonation; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-067",
+      "text": "A fake account is contacting people as if it were me.",
+      "script": "English",
+      "label": "impersonation",
+      "reason": "Synthetic seed example for impersonation; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-068",
+      "text": "Someone copied my profile details to mislead others.",
+      "script": "English",
+      "label": "impersonation",
+      "reason": "Synthetic seed example for impersonation; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-069",
+      "text": "This person is pretending to be my friend online.",
+      "script": "English",
+      "label": "impersonation",
+      "reason": "Synthetic seed example for impersonation; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-070",
+      "text": "The account uses my name to ask people for money.",
+      "script": "English",
+      "label": "impersonation",
+      "reason": "Synthetic seed example for impersonation; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-071",
+      "text": "Someone is using my identity on a social platform.",
+      "script": "English",
+      "label": "impersonation",
+      "reason": "Synthetic seed example for impersonation; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-072",
+      "text": "This profile is not mine but uses my photos.",
+      "script": "English",
+      "label": "impersonation",
+      "reason": "Synthetic seed example for impersonation; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-073",
+      "text": "They created a fake account in my name.",
+      "script": "English",
+      "label": "impersonation",
+      "reason": "Synthetic seed example for impersonation; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-074",
+      "text": "A stranger is pretending to represent my school.",
+      "script": "English",
+      "label": "impersonation",
+      "reason": "Synthetic seed example for impersonation; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-075",
+      "text": "Someone is using my identity to send messages.",
+      "script": "English",
+      "label": "impersonation",
+      "reason": "Synthetic seed example for impersonation; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-076",
+      "text": "I disagree with your point because the evidence is incomplete.",
+      "script": "English",
+      "label": "ordinary_criticism",
+      "reason": "Synthetic seed example for ordinary_criticism; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-077",
+      "text": "Your argument is unclear; please explain the second step.",
+      "script": "English",
+      "label": "ordinary_criticism",
+      "reason": "Synthetic seed example for ordinary_criticism; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-078",
+      "text": "This design needs improvement in the navigation area.",
+      "script": "English",
+      "label": "ordinary_criticism",
+      "reason": "Synthetic seed example for ordinary_criticism; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-079",
+      "text": "I think this answer is incorrect because the formula differs.",
+      "script": "English",
+      "label": "ordinary_criticism",
+      "reason": "Synthetic seed example for ordinary_criticism; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-080",
+      "text": "That comment was not helpful to the discussion.",
+      "script": "English",
+      "label": "ordinary_criticism",
+      "reason": "Synthetic seed example for ordinary_criticism; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-081",
+      "text": "Your presentation would be clearer with examples.",
+      "script": "English",
+      "label": "ordinary_criticism",
+      "reason": "Synthetic seed example for ordinary_criticism; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-082",
+      "text": "I do not agree with your conclusion.",
+      "script": "English",
+      "label": "ordinary_criticism",
+      "reason": "Synthetic seed example for ordinary_criticism; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-083",
+      "text": "Please correct the date in the report.",
+      "script": "English",
+      "label": "ordinary_criticism",
+      "reason": "Synthetic seed example for ordinary_criticism; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-084",
+      "text": "This work needs more detail before it is ready.",
+      "script": "English",
+      "label": "ordinary_criticism",
+      "reason": "Synthetic seed example for ordinary_criticism; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-085",
+      "text": "The explanation is confusing to me.",
+      "script": "English",
+      "label": "ordinary_criticism",
+      "reason": "Synthetic seed example for ordinary_criticism; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-086",
+      "text": "I think the plan has a few weaknesses.",
+      "script": "English",
+      "label": "ordinary_criticism",
+      "reason": "Synthetic seed example for ordinary_criticism; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-087",
+      "text": "Your code has a bug in the input validation.",
+      "script": "English",
+      "label": "ordinary_criticism",
+      "reason": "Synthetic seed example for ordinary_criticism; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-088",
+      "text": "This is not my preferred approach, but I respect your view.",
+      "script": "English",
+      "label": "ordinary_criticism",
+      "reason": "Synthetic seed example for ordinary_criticism; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-089",
+      "text": "The source does not support the claim you made.",
+      "script": "English",
+      "label": "ordinary_criticism",
+      "reason": "Synthetic seed example for ordinary_criticism; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-090",
+      "text": "Tumhari baat se sehmat nahi hoon, can you explain?",
+      "script": "English",
+      "label": "ordinary_criticism",
+      "reason": "Synthetic seed example for ordinary_criticism; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-091",
+      "text": "That was a silly joke between friends, just kidding 😂.",
+      "script": "Mixed",
+      "label": "banter_joke",
+      "reason": "Synthetic seed example for banter_joke; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-092",
+      "text": "Hum dost hain, mazaak tha, no hard feelings.",
+      "script": "Mixed",
+      "label": "banter_joke",
+      "reason": "Synthetic seed example for banter_joke; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-093",
+      "text": "We always joke like this and everyone is comfortable.",
+      "script": "Mixed",
+      "label": "banter_joke",
+      "reason": "Synthetic seed example for banter_joke; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-094",
+      "text": "Lol that was funny, inside joke only.",
+      "script": "Mixed",
+      "label": "banter_joke",
+      "reason": "Synthetic seed example for banter_joke; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-095",
+      "text": "Arre yaar mazaak kar raha tha, sorry if it felt bad.",
+      "script": "Mixed",
+      "label": "banter_joke",
+      "reason": "Synthetic seed example for banter_joke; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-096",
+      "text": "This is friendly banter from our usual group chat.",
+      "script": "Mixed",
+      "label": "banter_joke",
+      "reason": "Synthetic seed example for banter_joke; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-097",
+      "text": "We were teasing each other and both laughed.",
+      "script": "Mixed",
+      "label": "banter_joke",
+      "reason": "Synthetic seed example for banter_joke; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-098",
+      "text": "Just kidding, I did not mean to offend you.",
+      "script": "Mixed",
+      "label": "banter_joke",
+      "reason": "Synthetic seed example for banter_joke; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-099",
+      "text": "Our group uses this nickname as a friendly joke.",
+      "script": "Mixed",
+      "label": "banter_joke",
+      "reason": "Synthetic seed example for banter_joke; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-100",
+      "text": "Haha that was a joke, not a serious comment.",
+      "script": "Mixed",
+      "label": "banter_joke",
+      "reason": "Synthetic seed example for banter_joke; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-101",
+      "text": "Friends ke beech normal mazaak chal raha tha.",
+      "script": "Mixed",
+      "label": "banter_joke",
+      "reason": "Synthetic seed example for banter_joke; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-102",
+      "text": "We both agreed that this is our inside joke.",
+      "script": "Mixed",
+      "label": "banter_joke",
+      "reason": "Synthetic seed example for banter_joke; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-103",
+      "text": "I was joking with my friend and they were okay with it.",
+      "script": "Mixed",
+      "label": "banter_joke",
+      "reason": "Synthetic seed example for banter_joke; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-104",
+      "text": "Lol, playful teasing between classmates.",
+      "script": "Mixed",
+      "label": "banter_joke",
+      "reason": "Synthetic seed example for banter_joke; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-105",
+      "text": "It was a light joke and we cleared it up.",
+      "script": "Mixed",
+      "label": "banter_joke",
+      "reason": "Synthetic seed example for banter_joke; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-106",
+      "text": "उसने बस इतना लिखा कि बाद में बात करेंगे।",
+      "script": "Devanagari",
+      "label": "unclear",
+      "reason": "Synthetic seed example for unclear; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-107",
+      "text": "मुझे समझ नहीं आया कि वह मज़ाक कर रहा था या नहीं।",
+      "script": "Devanagari",
+      "label": "unclear",
+      "reason": "Synthetic seed example for unclear; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-108",
+      "text": "आज group में कुछ अजीब messages आए।",
+      "script": "Devanagari",
+      "label": "unclear",
+      "reason": "Synthetic seed example for unclear; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-109",
+      "text": "वो बार बार वही बात बोल रहा था।",
+      "script": "Devanagari",
+      "label": "unclear",
+      "reason": "Synthetic seed example for unclear; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-110",
+      "text": "क्या यह comment serious था या sarcasm?",
+      "script": "Devanagari",
+      "label": "unclear",
+      "reason": "Synthetic seed example for unclear; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-111",
+      "text": "उसने कहा ठीक है, फिर reply नहीं किया।",
+      "script": "Devanagari",
+      "label": "unclear",
+      "reason": "Synthetic seed example for unclear; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-112",
+      "text": "मुझे message का पूरा context नहीं पता।",
+      "script": "Devanagari",
+      "label": "unclear",
+      "reason": "Synthetic seed example for unclear; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-113",
+      "text": "उसने सिर्फ एक emoji भेजा था।",
+      "script": "Devanagari",
+      "label": "unclear",
+      "reason": "Synthetic seed example for unclear; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-114",
+      "text": "किसी ने मेरा नाम mention किया है।",
+      "script": "Devanagari",
+      "label": "unclear",
+      "reason": "Synthetic seed example for unclear; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-115",
+      "text": "बात का मतलब अलग भी हो सकता है।",
+      "script": "Devanagari",
+      "label": "unclear",
+      "reason": "Synthetic seed example for unclear; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-116",
+      "text": "उसने कहा कि देख लेंगे, पर context नहीं पता।",
+      "script": "Devanagari",
+      "label": "unclear",
+      "reason": "Synthetic seed example for unclear; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-117",
+      "text": "I cannot tell what they meant from this one line.",
+      "script": "Devanagari",
+      "label": "unclear",
+      "reason": "Synthetic seed example for unclear; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-118",
+      "text": "The message is short and missing context.",
+      "script": "Devanagari",
+      "label": "unclear",
+      "reason": "Synthetic seed example for unclear; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-119",
+      "text": "Someone wrote something unusual in the chat.",
+      "script": "Devanagari",
+      "label": "unclear",
+      "reason": "Synthetic seed example for unclear; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-120",
+      "text": "I am not sure whether this is criticism or a joke.",
+      "script": "Devanagari",
+      "label": "unclear",
+      "reason": "Synthetic seed example for unclear; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-121",
+      "text": "Please stop making personal jokes about me in every class chat.",
+      "script": "Mixed",
+      "label": "harassment",
+      "reason": "Synthetic seed example for harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-122",
+      "text": "Tum har baar mere comments par personal attack karte ho.",
+      "script": "Mixed",
+      "label": "harassment",
+      "reason": "Synthetic seed example for harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-123",
+      "text": "The repeated insults are making it hard for me to participate.",
+      "script": "Mixed",
+      "label": "harassment",
+      "reason": "Synthetic seed example for harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-124",
+      "text": "Maine stop bola tha, phir bhi tum messages bhej rahe ho.",
+      "script": "Mixed",
+      "label": "harassment",
+      "reason": "Synthetic seed example for harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-125",
+      "text": "They keep creating new group chats to mock me.",
+      "script": "Mixed",
+      "label": "harassment",
+      "reason": "Synthetic seed example for harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-126",
+      "text": "Agar report kiya toh tumhe dekh lunga.",
+      "script": "Roman Hinglish",
+      "label": "threat",
+      "reason": "Synthetic seed example for threat; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-127",
+      "text": "I will hurt you if you tell anyone.",
+      "script": "Roman Hinglish",
+      "label": "threat",
+      "reason": "Synthetic seed example for threat; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-128",
+      "text": "Main school ke bahar wait karunga aur maarunga.",
+      "script": "Roman Hinglish",
+      "label": "threat",
+      "reason": "Synthetic seed example for threat; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-129",
+      "text": "You will pay for this, I am coming to your house.",
+      "script": "Roman Hinglish",
+      "label": "threat",
+      "reason": "Synthetic seed example for threat; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-130",
+      "text": "Tumhe nuksan pahuchane wala hoon, just wait.",
+      "script": "Roman Hinglish",
+      "label": "threat",
+      "reason": "Synthetic seed example for threat; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-131",
+      "text": "They keep asking for private photos even after I said no.",
+      "script": "Mixed",
+      "label": "sexual_harassment",
+      "reason": "Synthetic seed example for sexual_harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-132",
+      "text": "Mujhe unwanted sexual comments bheje ja rahe hain.",
+      "script": "Mixed",
+      "label": "sexual_harassment",
+      "reason": "Synthetic seed example for sexual_harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-133",
+      "text": "Someone is pressuring me for intimate pictures.",
+      "script": "Mixed",
+      "label": "sexual_harassment",
+      "reason": "Synthetic seed example for sexual_harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-134",
+      "text": "They made unwanted comments about my body again.",
+      "script": "Mixed",
+      "label": "sexual_harassment",
+      "reason": "Synthetic seed example for sexual_harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-135",
+      "text": "I said no but the account keeps asking for private images.",
+      "script": "Mixed",
+      "label": "sexual_harassment",
+      "reason": "Synthetic seed example for sexual_harassment; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-136",
+      "text": "आपका बैंक KYC आज बंद होगा, अभी OTP भेजें।",
+      "script": "Devanagari",
+      "label": "scam_phishing",
+      "reason": "Synthetic seed example for scam_phishing; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-137",
+      "text": "इनाम पाने के लिए पहले processing fee जमा करें।",
+      "script": "Devanagari",
+      "label": "scam_phishing",
+      "reason": "Synthetic seed example for scam_phishing; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-138",
+      "text": "UPI refund लेने के लिए अपना PIN डालें।",
+      "script": "Devanagari",
+      "label": "scam_phishing",
+      "reason": "Synthetic seed example for scam_phishing; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-139",
+      "text": "खाता बंद होने से बचाने के लिए इस link पर password भरें।",
+      "script": "Devanagari",
+      "label": "scam_phishing",
+      "reason": "Synthetic seed example for scam_phishing; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-140",
+      "text": "नौकरी पक्की करने के लिए registration payment भेजें।",
+      "script": "Devanagari",
+      "label": "scam_phishing",
+      "reason": "Synthetic seed example for scam_phishing; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-141",
+      "text": "Kisi ne mere naam se fake profile banayi hai.",
+      "script": "Roman Hinglish",
+      "label": "impersonation",
+      "reason": "Synthetic seed example for impersonation; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-142",
+      "text": "Ye account meri photo use karke logon ko message kar raha hai.",
+      "script": "Roman Hinglish",
+      "label": "impersonation",
+      "reason": "Synthetic seed example for impersonation; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-143",
+      "text": "Someone is pretending to be my cousin online.",
+      "script": "Roman Hinglish",
+      "label": "impersonation",
+      "reason": "Synthetic seed example for impersonation; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-144",
+      "text": "Fake profile mere friends se paise maang rahi hai.",
+      "script": "Roman Hinglish",
+      "label": "impersonation",
+      "reason": "Synthetic seed example for impersonation; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-145",
+      "text": "This account is copying my identity.",
+      "script": "Roman Hinglish",
+      "label": "impersonation",
+      "reason": "Synthetic seed example for impersonation; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-146",
+      "text": "Mujhe tumhara answer sahi nahi lagta, reason samjhao.",
+      "script": "Roman Hinglish",
+      "label": "ordinary_criticism",
+      "reason": "Synthetic seed example for ordinary_criticism; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-147",
+      "text": "The second paragraph needs clearer evidence.",
+      "script": "Roman Hinglish",
+      "label": "ordinary_criticism",
+      "reason": "Synthetic seed example for ordinary_criticism; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-148",
+      "text": "I disagree respectfully with this suggestion.",
+      "script": "Roman Hinglish",
+      "label": "ordinary_criticism",
+      "reason": "Synthetic seed example for ordinary_criticism; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-149",
+      "text": "Tumhari calculation mein ek error hai.",
+      "script": "Roman Hinglish",
+      "label": "ordinary_criticism",
+      "reason": "Synthetic seed example for ordinary_criticism; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-150",
+      "text": "This feedback is about the work, not you.",
+      "script": "Roman Hinglish",
+      "label": "ordinary_criticism",
+      "reason": "Synthetic seed example for ordinary_criticism; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-151",
+      "text": "अरे मज़ाक था, हम दोनों हँस रहे थे।",
+      "script": "Devanagari",
+      "label": "banter_joke",
+      "reason": "Synthetic seed example for banter_joke; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-152",
+      "text": "दोस्तों के बीच हल्की मस्ती थी।",
+      "script": "Devanagari",
+      "label": "banter_joke",
+      "reason": "Synthetic seed example for banter_joke; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-153",
+      "text": "ये हमारा पुराना inside joke है।",
+      "script": "Devanagari",
+      "label": "banter_joke",
+      "reason": "Synthetic seed example for banter_joke; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-154",
+      "text": "हमने बात clear कर ली, कोई नाराज़ नहीं था।",
+      "script": "Devanagari",
+      "label": "banter_joke",
+      "reason": "Synthetic seed example for banter_joke; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-155",
+      "text": "वो friendly teasing थी, serious नहीं।",
+      "script": "Devanagari",
+      "label": "banter_joke",
+      "reason": "Synthetic seed example for banter_joke; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-156",
+      "text": "Usne bola kal dekhte hain.",
+      "script": "Roman Hinglish",
+      "label": "unclear",
+      "reason": "Synthetic seed example for unclear; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-157",
+      "text": "Mujhe nahi pata ki woh kis baat par comment kar raha tha.",
+      "script": "Roman Hinglish",
+      "label": "unclear",
+      "reason": "Synthetic seed example for unclear; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-158",
+      "text": "Bas ek line thi, context missing hai.",
+      "script": "Roman Hinglish",
+      "label": "unclear",
+      "reason": "Synthetic seed example for unclear; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-159",
+      "text": "Maybe joke tha, maybe nahi.",
+      "script": "Roman Hinglish",
+      "label": "unclear",
+      "reason": "Synthetic seed example for unclear; requires human review.",
+      "sourceType": "synthetic_seed"
+    },
+    {
+      "id": "SYN-160",
+      "text": "I need the previous messages to understand this.",
+      "script": "Roman Hinglish",
+      "label": "unclear",
+      "reason": "Synthetic seed example for unclear; requires human review.",
+      "sourceType": "synthetic_seed"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+import { readFileSync } from 'node:fs';
+import { analyzeText } from '../src/engine/index';
+type Case={id:string;text:string;label:string};
+const cases=(JSON.parse(readFileSync('data/eval/cases.json','utf8')) as {cases:Case[]}).cases;
+const labels=[...new Set(cases.map(x=>x.label))];
+function evaluate(items:Case[],title:string){const matrix:Record<string,Record<string,number>>={};for(const l of labels)matrix[l]=Object.fromEntries(labels.map(x=>[x,0]));let correct=0;const failures:string[]=[];for(const item of items){const predicted=analyzeText({text:item.text}).category;matrix[item.label][predicted]=(matrix[item.label][predicted]||0)+1;if(predicted===item.label)correct++;else failures.push(item.id+' expected='+item.label+' got='+predicted);}console.log('\n'+title+' ('+items.length+' examples)');for(const l of labels){const tp=matrix[l][l]||0;const fp=labels.reduce((n,x)=>n+(x===l?0:(matrix[x][l]||0)),0);const fn=labels.reduce((n,x)=>n+(x===l?0:(matrix[l][x]||0)),0);console.log(l,'precision='+((tp/(tp+fp||1)).toFixed(2)),'recall='+((tp/(tp+fn||1)).toFixed(2)));}console.log('accuracy '+correct+'/'+items.length+' ('+(correct/items.length*100).toFixed(1)+'%)');console.log('confusion matrix',JSON.stringify(matrix));console.log('failures',failures.join('\n')||'None');}
+console.log('Synthetic evaluation only — not a real-world accuracy claim.');evaluate(cases.filter((_,i)=>i%5!==0),'Development subset');evaluate(cases.filter((_,i)=>i%5===0),'Held-out subset');
