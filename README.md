@@ -7,9 +7,14 @@ SafeSpace is being developed as two connected workspaces:
 - **SafeSpace Personal** — a private place to review selected online interactions, organise records and decide what action to take.
 - **SafeSpace Creator Studio** — a creator-facing workspace to organise audience feedback, spot questions and content requests, and review community signals.
 
-## Current build status
+## Preview
+
+The current web preview is published from the `safespace-platform-rebuild` branch:
+https://safespace-platform-preview.onrender.com
 
 This is an early product build, not a complete safety or moderation service.
+
+## Current build status
 
 ### Working in this branch
 
