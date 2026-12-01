@@ -26,7 +26,7 @@ export default function Vault() {
     <View><Eyebrow>YOUR PRIVATE SPACE</Eyebrow><Text style={{ color: C.text, fontSize: 28, fontWeight: '900' }}>Evidence vault</Text><Text style={{ color: C.muted, fontSize: 13, marginTop: 7 }}>Your saved records, stored on this device.</Text></View>
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}><Tag label={items.length + ' SAVED RECORD' + (items.length === 1 ? '' : 'S')} color={C.mint} /><TouchableOpacity onPress={() => router.push('/review')}><Text style={{ color: C.violet, fontSize: 12, fontWeight: '800' }}>+ Add evidence</Text></TouchableOpacity></View>
     {items.length === 0 ? <Panel style={{ alignItems: 'center', paddingVertical: 34, gap: 12 }}>
-      <View style={{ width: 60, height: 60, borderRadius: 20, backgroundColor: '#5B9BFF20', alignItems: 'center', justifyContent: 'center' }}><Ionicons name="folder-open-outline" color={C.blue} size={28} /></View>
+      <View style={{ width: 60, height: 60, borderRadius: 20, backgroundColor: '#477C9218', alignItems: 'center', justifyContent: 'center' }}><Ionicons name="folder-open-outline" color={C.blue} size={28} /></View>
       <Text style={{ color: C.text, fontSize: 16, fontWeight: '800' }}>Your vault is empty</Text>
       <Text style={{ color: C.muted, fontSize: 12, textAlign: 'center', lineHeight: 18 }}>Save a screenshot, link or incident note. It will appear here.</Text>
       <View style={{ width: '100%' }}><ActionButton title="Add an evidence record" onPress={() => router.push('/review')} /></View>
