@@ -35,11 +35,11 @@ export default function Learn() {
       <Text style={{ color:C.muted, fontSize:12, lineHeight:19 }}>{item.desc}</Text>
     </Panel>)}
     <Panel style={{ backgroundColor:'C.ink', borderColor:'C.ink', gap:11 }}>
-      <Tag label="OFFICIAL RESOURCE · INDIA" color="'#B7DCCB'" />
+      <Tag label="OFFICIAL RESOURCE · INDIA" color="#B7DCCB" />
       <Text style={{ color:'#FFFFFF', fontSize:18, fontWeight:'900', letterSpacing:-0.3 }}>National Cyber Crime Reporting Portal</Text>
-      <Text style={{ color:''#D4E0DA'', fontSize:12, lineHeight:19 }}>For cybercrime-related complaints, visit the Government of India portal. SafeSpace is independent and cannot file a complaint on your behalf.</Text>
+      <Text style={{ color:'#D4E0DA', fontSize:12, lineHeight:19 }}>For cybercrime-related complaints, visit the Government of India portal. SafeSpace is independent and cannot file a complaint on your behalf.</Text>
       <TouchableOpacity onPress={openPortal} activeOpacity={0.8} style={{ flexDirection:'row', alignItems:'center', justifyContent:'space-between', paddingTop:10, borderTopWidth:1, borderTopColor:'#FFFFFF30' }}>
-        <Text style={{ color:''#B7DCCB'', fontSize:12, fontWeight:'800' }}>Open cybercrime.gov.in</Text><Ionicons name="arrow-up-right" color="'#B7DCCB'" size={18} />
+        <Text style={{ color:'#B7DCCB', fontSize:12, fontWeight:'800' }}>Open cybercrime.gov.in</Text><Ionicons name="arrow-up-right" color="#B7DCCB" size={18} />
       </TouchableOpacity>
     </Panel>
     <Text style={{ color:C.muted, fontSize:10, lineHeight:16 }}>If you are in immediate danger, contact local emergency services or a trusted adult. SafeSpace is not an emergency response service.</Text>
