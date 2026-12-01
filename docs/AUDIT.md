@@ -1,212 +1,148 @@
-# SafeSpace repository audit
+# SafeSpace — Phase 0 repository audit
 
 **Audit date:** 2026-12-01  
 **Repository:** `akshaylodha369/SafeSpace-App`  
-**Branch inspected:** `main`  
-**Inspected revision:** `1585270f42d736c2e8762085705078ad30fe0d30`  
-**Scope:** Source inspection of every tracked application/configuration file surfaced in the repository tree. No code was changed as part of this audit.
+**Branch:** `main`  
+**Inspected revision:** `ddb2c14d2d058ed0056eee39018b86e02bf6bba6`  
+**Scope:** Inspected the complete tracked repository tree, all files under `app/` and `src/`, app/build configuration, package manifest, existing docs and GitHub workflows. This is a source audit; no Android device/emulator walkthrough was performed.
 
 ## 1. Executive summary
 
-The repository is a small Expo Router + React Native + TypeScript prototype. It has a coherent starter visual palette and a few usable local flows, but it is not yet the incident-centered SafeSpace product described in the implementation brief.
+SafeSpace is currently an Expo SDK 53 + React Native 0.79 + React 19 + Expo Router + strict TypeScript prototype. Since the earlier audit at revision `1585270`, the app has gained an incident-centred local data model, a five-tab shell, a global help sheet, incident detail, a starter Academy and clearer feature-status disclosures.
 
-The most important current-state facts:
+The current build is useful as a **local prototype**, not as a production-grade digital safety or evidence-preservation product.
 
-- The app currently has **four** bottom tabs: Home, Evidence, Learn and You. There is no Review tab.
-- The review screen is a **local evidence-capture form**, not an AI interaction review. It explicitly says AI classification is not connected.
-- Evidence records are JSON stored in AsyncStorage. The selected screenshot is stored as a URI reference; the app does not copy the original image into its own managed evidence directory.
-- There is no Incident entity, incident detail hub, timeline, activity log, report-draft model, SHA-256 integrity verification, encryption, backup/restore, or PDF export.
-- Complaint preparation is an editable text preview with a link to the official portal. It does not export a PDF or submit a complaint.
-- Academy contains four static guidance panels. It has no lesson-detail flow, progress tracking, quizzes or persisted completion state.
-- Profile is a static transparency page, not an interactive settings/data-management area.
-- There is no onboarding flow or persistent “Get help now” action.
-- The existing UI is mostly a single-column collection of panels. A real responsive desktop information architecture has not been implemented.
+### What exists now
 
-This is an honest early prototype and should be treated as such. Do not describe it as a complete digital safety service.
+- Five tabs: Home, Review, Vault, Learn and Me.
+- A global “Get help” sheet is included in the shared header on the primary screens.
+- Incident records, attached text/link/screenshot references, notes, status and a local activity feed.
+- A local AsyncStorage workspace with an attempted one-time migration from the earlier evidence key.
+- A complaint-preparation form that creates an editable factual text draft.
+- Five static Academy guidance panels.
+- An in-app feature-status summary and clear notices that important security features are not implemented.
+- Warm Ivory / Deep Ink / Safe Teal / Soft Coral design tokens; no violet/purple token is present.
+- Render web preview deployment is live at https://safespace-preview.onrender.com.
 
-## 2. Repository structure
+### Most important gaps
 
-Tracked files at the inspected revision:
+- Evidence is **not securely preserved**: workspace JSON is in AsyncStorage, screenshot attachments are picker URI references, and neither encryption nor managed immutable file copies exist.
+- No SHA-256 hashing or verification.
+- No encrypted backup/restore, export-all or delete-all workflow.
+- No actual contextual AI or offline pattern-check engine. Review currently captures and saves information; it does not analyse it.
+- Complaint drafts are not linked to incidents/evidence, are not persisted and have no PDF export.
+- No onboarding, Safety Circle, app lock, authentication, cloud sync or Android Share integration.
+- Academy progress is not stored; no quizzes or self-check state.
+- No automated unit tests, lint configuration, lockfile or Expo Doctor result.
+- Accessibility and responsive desktop behaviour have not been verified.
+
+## 2. Repository structure inspected
+
+The tracked tree at the inspected revision contains:
 
 - `.github/workflows/build-android-apk.yml`
 - `.github/workflows/typecheck.yml`
-- `.gitignore`
-- `README.md`
-- `app.json`
-- `app/_layout.tsx`
-- `app/index.tsx`
-- `app/(tabs)/_layout.tsx`
-- `app/(tabs)/index.tsx`
-- `app/(tabs)/learn.tsx`
-- `app/(tabs)/profile.tsx`
-- `app/(tabs)/vault.tsx`
-- `app/complaint.tsx`
-- `app/review.tsx`
-- `babel.config.js`
-- `eas.json`
-- `package.json`
-- `src/components.tsx`
-- `src/evidence.ts`
-- `src/theme.ts`
-- `tsconfig.json`
-- `vercel.json`
+- `.gitignore`, `README.md`, `app.json`, `babel.config.js`, `eas.json`, `package.json`, `tsconfig.json`, `vercel.json`
+- `app/_layout.tsx`, `app/index.tsx`, `app/review.tsx`, `app/complaint.tsx`, `app/incident/[id].tsx`
+- `app/(tabs)/_layout.tsx`, `index.tsx`, `review.tsx`, `vault.tsx`, `learn.tsx`, `profile.tsx`
+- `src/components.tsx`, `src/theme.ts`, `src/evidence.ts`, `src/data/store.ts`
+- `docs/AUDIT.md`, `ARCHITECTURE.md`, `DESIGN_SYSTEM.md`, `FEATURE_STATUS.md`, `OWNER_GUIDE.md)
 
-There is no `src/data/` layer, no migrations, no tests, no ESLint/Prettier configuration, no lockfile, no i18n/string catalogue, no onboarding route, and no docs directory at this revision.
+The source tree currently has no `src/engine/`, `src/components/` directory, migrations, tests, `data/eval/`, i18n catalogue, privacy-policy draft, SECURITY.md, ENGINE_API.md, EVAL_RESULTS.md or PROACTIVE_SHIELD.md.
 
-## 3. Screen-by-screen audit
+## 3. Screen-by-screen findings
 
 ### Home — `app/(tabs)/index.tsx`
 
-**Actually works:**
-- Displays SafeSpace introduction and the current local-first/prototype messaging.
-- Routes to Review, Vault, Complaint preparation and Learn.
-- The review CTA opens `/review`.
+**Works:** Reads a real summary from the local workspace; shows open-incident and evidence counts; lists up to three incidents; links to Review, Vault, Complaint preparation and Learn; has a first-use empty state.
 
-**Limitations:**
-- No incident list, recent activity, backup status, attention queue or real user-data summary.
-- The toolkit links are navigation shortcuts, not incident-aware actions.
-- No persistent help action.
-- No first-run empty state or onboarding.
-- No responsive desktop rail/two-pane layout.
+**Gaps:** No recent activity section, unverified-evidence attention queue, backup date, daily tip or digest. The report shortcut opens a generic complaint form rather than a report linked to a selected incident. There is no onboarding.
 
-### Evidence tab — `app/(tabs)/vault.tsx`
+### Review — `app/(tabs)/review.tsx`
 
-**Actually works:**
-- Reads evidence records from the AsyncStorage helper.
-- Refreshes when the tab receives focus and supports pull-to-refresh.
-- Displays title, platform, date, image preview, URL and notes.
-- Offers deletion with a confirmation dialog.
-- Routes to the Review form to add a record.
+**Works:** Accepts title, platform, optional account, URL, copied message, context and an optional gallery screenshot. Requests media permission only when the user chooses to attach an image. Requires a consent acknowledgement and saves an incident plus an evidence record locally.
 
-**Limitations and risks:**
-- It is a flat evidence list, not an incident list or incident detail hub.
-- No search, filter, sort, grouping or timeline.
-- No append-only activity history.
-- No SHA-256 hash or integrity verification.
-- No export/share bundle or redaction.
-- Deleting a record removes its AsyncStorage row but does not explicitly delete the referenced image file.
-- The image is retained as a picker URI, not copied into a managed app evidence directory. URI persistence and file lifetime are therefore not guaranteed by this data layer.
-- The storage helper catches read/parse errors and returns an empty array, which can make a storage failure look like a genuinely empty vault.
-- No file-size handling, malformed-record validation or storage migration.
-- The UI says app storage is local and not encrypted/backed up; this is accurate for the current implementation.
+**Gaps:** This is currently a capture form, not a semantic review. There is no AI, offline rules engine, OCR, phishing/link analysis, concern level, confidence, explanation or evaluation harness. Screenshots are not analysed. The selected screenshot is retained as a URI, not copied into app-managed storage. The UI does disclose that AI analysis is not performed.
 
-### Review — `app/review.tsx` (currently a modal route, not a tab)
+**Data-model issue:** Each submission creates a new incident. There is no flow to add more evidence to an existing incident from Review.
 
-**Actually works:**
-- Requests media-library permission when the user chooses an image.
-- Lets the user choose a screenshot and enter a title, platform, URL, copied comment and surrounding context.
-- Requires a consent checkbox before saving.
-- Saves a record through `saveEvidence` and offers navigation to the Vault.
-- Displays clear copy stating that AI classification is not connected and that the record is local-only.
+### Vault — `app/(tabs)/vault.tsx`
 
-**Limitations:**
-- No text analysis, contextual AI, rule-based pattern check, OCR or review result.
-- Screenshot images are attached as references; the app does not analyse their contents.
-- No explicit method/result/uncertainty output because no analysis engine exists.
-- The consent wording is a basic acknowledgement, not a full data-processing consent flow.
-- It saves a flat evidence record, not evidence linked to an incident.
-- No validation for URL formats, platform selection or maximum input size.
+**Works:** Lists local incidents, shows status/platform/evidence counts, opens incident detail and supports pull-to-refresh.
+
+**Gaps:** No search, filters, sort, attachment management, redaction, hash verification, bundle export or secure backup. The vault is a list of incidents, not yet a robust evidence-management workspace.
+
+### Incident detail — `app/incident/[id].tsx`
+
+**Works:** Shows incident metadata, evidence text/link metadata, notes, status toggle, a local activity list and delete confirmation. Notes can be edited. Evidence rows can be removed.
+
+**Gaps and correctness risks:**
+- Activity is stored inside the same editable workspace JSON; it is not tamper-resistant or truly append-only.
+- Deleting an incident briefly adds a deletion event to the in-memory object and then removes the incident, so that deletion event is not retained.
+- Removing evidence removes the metadata row but does not delete the referenced image file.
+- No chronological timeline based on user-entered “when it happened”.
+- No evidence integrity state or hash.
+- “Prepare report” opens a generic form and does not prefill the selected incident or its evidence.
+- Several actions do not consistently expose accessibility labels/states.
 
 ### Complaint preparation — `app/complaint.tsx`
 
-**Actually works:**
-- Accepts platform, account, link, date/time, event details and steps already taken.
-- Builds a factual editable text draft from the entered fields.
-- Opens the National Cyber Crime Reporting Portal.
-- Clearly says SafeSpace does not submit complaints and includes the emergency/1930 distinction.
+**Works:** Accepts platform, account, URL, approximate date/time, factual description and steps already taken. Builds a selectable text draft and opens the official Indian cybercrime portal. Copy correctly says the app does not submit a complaint. It distinguishes 112 and 1930 (financial cyber fraud only).
 
-**Limitations:**
-- The draft is not linked to an Incident or Vault evidence.
-- No structured report model or version history.
-- No guided evidence selection, chronology preview or PDF export.
-- No save-draft persistence; leaving the screen loses the current form state.
-- No under-18 serious-incident gate before export (there is no export flow yet).
+**Gaps:** Draft is transient screen state; not saved, incident-linked, versioned or linked to selected evidence. No PDF export/share. No guided evidence selection or preview. The under-18 guidance is general, not a serious-incident checkpoint before export (there is no export feature yet).
 
 ### Learn — `app/(tabs)/learn.tsx`
 
-**Actually works:**
-- Displays four static guidance topics.
-- Opens the official National Cyber Crime Reporting Portal.
-- Provides basic safety wording.
+**Works:** Five bundled guidance panels cover account protection, boundaries, records, reporting and scams. The official reporting portal opens externally.
 
-**Limitations:**
-- The lesson panels are not interactive lesson-detail routes.
-- No reading progression, key-takeaway checklist, self-check, completion state or local progress persistence.
-- No English/Hindi string layer.
-- The content is a starter set, not a complete 3–5 minute Academy curriculum.
+**Gaps:** Panels are static; no lesson detail, self-check, progress persistence, checklists with saved state, two-minute tip or account-specific security checklist. Content is English-only; no centralised Hindi/Hinglish string layer.
 
-### You/Profile — `app/(tabs)/profile.tsx`
+### Me — `app/(tabs)/profile.tsx`
 
-**Actually works:**
-- Shows accurate high-level statements that local evidence, cloud backup, account login and several advanced features are limited/not implemented.
+**Works:** Transparently lists several unavailable security features and their status.
 
-**Limitations:**
-- Static transparency content only.
-- No data export/delete-all controls, app lock, backup/restore, Safety Circle, notification settings, language/accessibility settings or feature-status detail page.
-- No age preference setting.
-- No actual account feature; the copy correctly says no account is connected.
+**Gaps:** No data export/delete-all, app lock, encrypted backup/restore, Safety Circle, notification preferences, language/accessibility controls, age preference or detailed privacy policy. One informational contact action attempts to open a blank mailto URI and is not a meaningful feedback workflow; consider removing it until a real destination exists.
 
-### Root navigation — `app/_layout.tsx`, `app/(tabs)/_layout.tsx`, `app/index.tsx`
+### Shared help and components — `src/components.tsx`
 
-- Expo Router is configured with a root stack and four tabs.
-- Review and Complaint are modal stack routes.
-- The root route redirects directly to the tabs; there is no onboarding.
-- No Safety Help sheet or global emergency/help action.
-- Android back behavior has not been device-tested.
-- The tab layout has no wide-screen sidebar/rail.
-- `app.json` sets `userInterfaceStyle` to `dark`, while the current screens and root stack use a light ivory surface. This configuration and actual screen appearance are inconsistent and should be reconciled in the redesign.
+**Works:** Shared Screen, Eyebrow, Heading, Panel, ActionButton, Tag, Field, EmptyState, HelpButton, HeaderActions and Divider. Help sheet offers India emergency 112, the official cybercrime portal, 1930 correctly labelled for cyber financial fraud only, and a trusted-adult reminder for younger users.
 
-## 4. Components and design system
+**Gaps:** Components remain in one file rather than a component directory. No shared ErrorState/retry, Banner, Toast, Skeleton, ConfirmDialog abstraction, TimelineItem, IntegrityBadge, ProgressStepper or responsive navigation primitives. Help sheet has no Safety Circle because contacts are not implemented. Not every interactive element consistently has accessibilityRole, accessibilityLabel and accessibilityState.
 
-### `src/components.tsx`
+### Navigation and root config
 
-Contains four small shared primitives:
+**Works:** Expo Router root stack and five tabs are configured. Incident detail and complaint routes exist. Root route redirects to the tab group.
 
-- `Eyebrow`
-- `Panel`
-- `ActionButton`
-- `Tag`
+**Gaps:** No onboarding route, no nested incident workflow, no centralised modal/sheet navigation architecture and no verified Android hardware-back walkthrough. `SafeAreaProvider` exists, but individual screens do not consistently use safe-area insets. Wide web still uses the bottom-tab pattern; no desktop rail or two-pane layout.
 
-They provide basic styling but not the component system required by the brief. There are no shared text fields, text areas, list rows, status badges, empty/error states, banners, dialogs/sheets, toasts, skeletons, timeline items, integrity indicators, steppers or responsive screen containers.
+## 4. Data and persistence
 
-Some components and screen controls have incomplete accessibility metadata. `ActionButton` declares button role, but most `TouchableOpacity` controls do not consistently expose labels, roles and states.
+### Current data access
 
-### `src/theme.ts`
+`src/data/store.ts` is the active data-access layer. It stores one JSON workspace document under `safespace.workspace.v2` using `@react-native-async-storage/async-storage`. It attempts to import older records from `safespace.evidence.v1` when the v2 key is absent.
 
-The file defines a compact palette using Warm Ivory, Deep Ink, Safe Teal, Soft Coral and supporting colours. No purple/violet token is present in this file.
+Current types:
+- Incident: id, title, platform, optional account, status, created/updated timestamps, notes, evidence array, activity array.
+- EvidenceRecord: id, kind, title, platform, text content, optional image URI, optional source URL, optional happenedAt, addedAt and notes.
+- Activity: id, type, label and timestamp.
 
-However:
-- There is no semantic token system for all UI states, spacing, radii, typography, motion or elevation.
-- Contrast ratios have not been formally calculated.
-- There is no dark-theme implementation, despite the app config requesting dark UI style.
-- There is no typography/font setup or explicit Devanagari fallback.
-- Several screen components use inline colour values rather than semantic tokens.
+### Storage risks
 
-## 5. Data persistence and privacy
+- AsyncStorage is not encrypted and is not an appropriate secure evidence store by itself.
+- JSON parsing of an existing malformed v2 value can throw; there is no schema validation or corruption-recovery flow.
+- There is no database or versioned migration framework; the `version: 2` field is a basic workspace marker.
+- The older `src/evidence.ts` helper remains in the repository and writes the legacy key. It appears unused by current routes, but maintaining two persistence APIs risks divergent data.
+- Image picker URIs point to files outside a SafeSpace-managed immutable evidence directory. They may become unavailable.
+- Delete operations do not manage underlying file lifecycle.
+- UTC ISO timestamps are stored for creation/activity, but user-entered occurrence time and timezone capture are not implemented in the UI.
 
-### Current persistence
+No auth, cloud backend, AI endpoint, analytics, ad SDK or tracker dependency is configured in the inspected package manifest. The current Review form does not send user text or images to an AI service.
 
-- Package dependency: `@react-native-async-storage/async-storage` version `2.1.2`.
-- Key: `safespace.evidence.v1`.
-- Shape: one JSON array of `EvidenceItem` records.
-- Fields: `id`, `title`, `platform`, `date`, `url`, `notes`, `imageUri`, `createdAt`.
-- No database, relational model, migration system, incident model, activity log or report model exists.
-- No app-managed original-file storage layer exists.
-- No encryption or backup mechanism exists.
+## 5. Dependency and configuration inventory
 
-### Privacy observations
+Versions declared in `package.json` (not a claim that each is the latest release):
 
-- No analytics, advertising SDK or crash-reporting SDK appears in the package manifest.
-- No login/authentication backend is configured.
-- The review form does not currently send text or images to an AI service.
-- Media permission is requested at the moment the user chooses a screenshot, rather than on initial launch.
-- The app's UI warns that local records are not encrypted or backed up. Preserve this honesty until secure storage is actually implemented.
-
-## 6. Dependency inventory
-
-Versions read from `package.json` (these are repository-pinned declarations, not a claim that each is the latest available version):
-
-| Package | Declared version | Current role |
+| Package | Declared version | Role |
 |---|---:|---|
 | expo | ~53.0.0 | Expo SDK |
 | react | 19.0.0 | UI runtime |
@@ -214,85 +150,82 @@ Versions read from `package.json` (these are repository-pinned declarations, not
 | expo-router | ~5.1.0 | File-based navigation |
 | expo-image-picker | ~16.1.4 | Screenshot selection |
 | expo-status-bar | ~2.2.3 | Status bar |
-| react-native-safe-area-context | 5.4.0 | Safe-area support |
+| react-native-safe-area-context | 5.4.0 | Safe-area provider |
 | react-native-screens | ~4.11.1 | Native screen integration |
-| @expo/vector-icons | ^14.1.0 | Ionicons and other icon sets |
-| @react-navigation/bottom-tabs | ^7.3.10 | Bottom-tab dependency |
-| @react-native-async-storage/async-storage | 2.1.2 | Local JSON persistence |
+| @expo/vector-icons | ^14.1.0 | Icons |
+| @react-navigation/bottom-tabs | ^7.3.10 | Bottom tabs |
+| @react-native-async-storage/async-storage | 2.1.2 | Local workspace JSON |
 | expo-constants | ~17.1.6 | Expo constants |
-| expo-linking | ~7.1.5 | Deep links |
-| expo-font | ~13.3.1 | Font loading dependency |
+| expo-linking | ~7.1.5 | External/deep links |
+| expo-font | ~13.3.1 | Font support |
 | expo-asset | ~11.1.5 | Asset support |
-| query-string | ^7.1.3 | URL/query utility (no direct usage confirmed in inspected app files) |
+| query-string | ^7.1.3 | Query utility; no usage found in inspected app/src files |
 | react-dom | 19.0.0 | Web renderer |
-| react-native-web | ~0.20.0 | Web support |
+| react-native-web | ~0.20.0 | Web platform |
 | @expo/metro-runtime | ~5.0.4 | Metro web runtime |
-| @types/react | ~19.0.10 | TypeScript types |
-| typescript | ~5.8.3 | TypeScript compiler |
+| @types/react | ~19.0.10 | React types |
+| typescript | ~5.8.3 | TypeScript |
 
-The repository has no lockfile, so a clean install may resolve different compatible transitive versions over time. A lockfile should be added after dependency decisions are made. Dependency freshness and Expo SDK compatibility have **not** been checked with Expo Doctor in this audit.
+There is no package lockfile, ESLint/Prettier setup or test runner. Expo SDK/package compatibility has not been checked with `expo-doctor`; do not infer compatibility or obsolescence from the manifest alone.
 
-## 7. Controls that are static, incomplete or absent
+## 6. Design, accessibility and responsiveness
 
-- Academy lesson panels: display-only; no lesson action or progress.
-- Profile privacy rows: informational only.
-- Home safety-toolkit rows: navigation shortcuts only; they do not represent incident-specific workflows.
-- Complaint draft: selectable text preview only; no save/export/PDF.
-- Review: saves evidence; does not perform analysis.
-- Vault delete: deletes the record row; no append-only deletion event and no managed-file deletion.
-- No visible controls exist yet for backup, restore, app lock, Safety Circle, redaction, integrity verification, incident timeline, share integration or proactive monitoring.
-- No visible help-now action exists.
-- No onboarding controls exist.
+### Design
 
-## 8. Accessibility and responsive-layout findings
+- Current token palette in `src/theme.ts`: Warm Ivory `#F4F1E9`, Deep Ink `#172B2A`, Safe Teal `#176B63`, Soft Coral `#D98278`, plus supporting neutrals.
+- No purple/violet token appears in the theme.
+- Components and several screens still use inline colours and inline style objects.
+- No verified WCAG contrast report exists.
+- No custom font or Devanagari font/fallback test exists.
+- No deliberate dark theme exists; app config is light, which is consistent with the current design.
 
-Source inspection shows:
-- Some controls have accessibility roles/labels, but coverage is inconsistent.
-- Several icon-only actions rely on surrounding context; labels and state are not systematic.
-- No explicit reduced-motion strategy exists.
-- No large-font/Dynamic Type audit exists.
-- No documented 48dp target-size audit exists.
-- No screen-reader walkthrough or device test evidence is present.
-- Layouts are mostly single-column ScrollViews with fixed horizontal padding and card/panel groupings.
-- No tablet/laptop rail, split-pane Vault, max-width content container or breakpoint-specific composition exists.
-- Responsive behavior at 360, 412, 768 and 1280 pixels has not been verified.
+### Accessibility
 
-## 9. Build, typecheck and test baseline
+- Some buttons have a role and some icon-only controls have labels, but coverage is inconsistent.
+- Field labels are visually present but are not consistently associated through accessibilityLabel.
+- Text sizes are mostly fixed numeric values; 130% system font scaling has not been verified.
+- No screen-reader, keyboard focus-order, reduced-motion or colour-independent status audit has been run.
+- 48dp minimum targets are not consistently proven across every control.
 
-**Not executed during this source-only repository audit.** The GitHub file inspection connection can read repository contents but does not provide a local Node/Android build environment. Therefore no success claim is made for these commands:
+### Responsive layout
 
-- `npm install`
-- `npx tsc --noEmit`
-- `npx expo export --platform web`
+- Most routes use single-column ScrollViews and panels.
+- Some shared content has a max width, but the screens do not have a full desktop layout system.
+- No verification at 360, 412, 768 or 1280 px is recorded.
+- No tablet/laptop rail, two-pane incident detail or desktop-specific vault navigation exists.
+
+## 7. Build and CI verification
+
+### Verified in this audit
+
+- GitHub Actions TypeScript check for revision `ddb2c14d2d058ed0056eee39018b86e02bf6bba6`: **completed / success**. Run: https://github.com/akshaylodha369/SafeSpace-App/actions/runs/46680271898
+- Render service `safespace-preview`: not suspended; latest deployment for the inspected revision is **live**. Deploy: `dep-dc7eh9om7kps73e4fji0`.
+- Render's configured build command is `npm install && npx expo export --platform web`; the live deployment indicates that the configured web build/deploy completed.
+
+### Not verified
+
+The available GitHub/Render repository integrations can inspect source and remote CI/deploy status, but do not provide an interactive local Node/Android device environment for this audit. Therefore the following were not run directly here:
+
 - `npx expo-doctor`
-- Unit tests (no test script or test files are present in the inspected tree)
-- Linter (no lint script/config is present)
+- ESLint (no lint script/config exists)
+- Unit tests (no test script or test files exist)
+- Android emulator/device UI walkthrough
+- Screen reader, large-font, permission-denial and simulated-storage-failure tests
+- Browser interaction testing at the requested breakpoints
 
-There is a GitHub Actions TypeScript workflow that runs `npm install` and `npm run typecheck` on pushes and pull requests to `main`. The workflow definition itself is present; its latest run result was not inspected here.
+Do not treat a successful TypeScript workflow or Render web deployment as proof that every screen works correctly on Android.
 
-There is also a workflow that prebuilds Android and runs Gradle to create an APK. Its success on the current revision has not been verified.
+## 8. Recommended next steps (aligned with the locked roadmap)
 
-## 10. Recommended implementation sequence
+1. Phase 1 foundation: fix stale documentation, add onboarding and responsive/accessibility foundations, centralise components, remove the unused legacy persistence API after safe migration validation, and harden malformed-storage/error handling.
+2. Phase 2 Vault + SHA-256: adopt managed original-file copies, hashing known-vector tests, verification and accurate activity records.
+3. Phase 3 encrypted backup/recovery: select and review a maintained crypto library and versioned backup format before implementing it.
+4. Phase 4 complaint assistant + PDF: persist incident-linked report drafts, select evidence and export a factual PDF.
+5. Phase 5 review engine: pure TypeScript offline rules, privacy/consent boundaries, scam checker and a genuinely human-reviewed evaluation set. Do not market it as AI.
+6. Phase 6 Android Share: implement behind a development build and label device verification honestly.
+7. Phase 7 Proactive Shield: keep non-functional monitoring controls out of the UI; publish a feasibility/policy explainer only.
+8. Phase 8 Academy depth and smaller tools: persisted progress, account checklists and optional local tips.
 
-1. Resolve the design/product structure first: five tabs (Home, Review, Vault, Learn, Me), global Get Help entry point, onboarding, and Incident as the central entity.
-2. Establish the design tokens and reusable component system; reconcile light/dark app configuration; add accessibility and responsive layout foundations.
-3. Introduce a versioned data-access layer and migration path. Move from a flat evidence JSON array to incidents, evidence, activity, report drafts and review results.
-4. Make evidence file handling reliable: copy originals into app-managed storage, validate metadata, handle deletion correctly, and keep storage failures distinct from empty results.
-5. Add SHA-256 integrity checks and activity logging with tests.
-6. Add user-controlled encrypted backup/restore only with a maintained cryptographic library and a reviewed file format.
-7. Add incident-linked complaint drafts and PDF export.
-8. Add a clearly labeled on-device basic pattern check; contextual AI remains unavailable until a secure endpoint and explicit consent flow are configured.
-9. Implement or document native-development-build requirements for Android share integration.
-10. Keep Proactive Shield as a non-interactive research/roadmap item until a privacy-preserving, policy-compliant implementation is verified.
-11. Expand the Academy into actual offline lessons and persisted progress.
+## 9. Audit conclusion
 
-## 11. Known discrepancies from the implementation brief
-
-- The brief assumes a five-tab navigation shell; current app has four tabs.
-- The brief describes Review as a primary destination; current Review is a modal route.
-- The brief proposes SQLite and app-managed file storage; current implementation uses AsyncStorage and picker URI references.
-- The brief assumes incident-centered records; current implementation has only flat evidence items.
-- The brief asks for onboarding and global help; neither exists.
-- The brief's advanced security, backup, AI, report export and Android share requirements are not present in the current code.
-
-**Audit conclusion:** retain Expo + React Native + Expo Router + TypeScript. No technical blocker is visible from source inspection that justifies replacing the stack. Proceed with the redesigned product architecture in small build-verified phases. Do not start security-critical backup/crypto work until the data/file architecture and tests are in place.
+The current build is a meaningful step beyond the earlier flat evidence prototype: it now has incident records, a five-tab structure, shared help and a clearer local-first experience. However, its most sensitive promise—reliable, private preservation of evidence—is not yet fulfilled. The next engineering priority should be trustworthy data/file handling and integrity, not adding decorative screens or implying that AI, encryption or backup already exists.
