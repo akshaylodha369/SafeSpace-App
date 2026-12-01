@@ -1,21 +1,47 @@
-# SafeSpace Phase 0 audit
+# SafeSpace implementation audit
 
-Audit revision: 2026-12-01, source revision `506a1f9bc7a9ba02ab17282b5ec9f757d3b37876`.
+**Revision:** 2026-12-01  
+**Scope:** Source, workflow and configuration audit after the SafeSpace implementation pass.
 
-The repository is an Expo SDK 53 / React Native 0.79 / React 19 / Expo Router TypeScript app. It has five tabs, local incident records in AsyncStorage, a Review capture form, incident detail, complaint text draft, five static Academy lessons and a help sheet. The web export is deployed on Render.
+## Implemented in the current branch
+- Five-tab Expo Router app, four-step first-run onboarding and India-specific Help sheet.
+- Android SQLite-backed workspace with schema version 1 and migration from the previous AsyncStorage workspace; web continues to use AsyncStorage for static preview compatibility.
+- Incident records, text/link evidence, screenshot copy to app-managed documents, SHA-256 for copied screenshot bytes and separate hashes for text content.
+- Manual integrity re-check for managed screenshot copies and saved text content; verification event appended to the local activity list.
+- Encrypted backup creation and restore using AES-256-GCM with PBKDF2-SHA256; restore validates before replacing current workspace. No merge mode.
+- Incident PDF export/share helper.
+- Offline Basic Pattern Check and suspicious-message red-flag helper.
+- 160 synthetic evaluation examples, deterministic held-out split, confusion matrix/precision/recall output and core unit tests.
+- Academy lesson completion progress, local Safety Circle contact helper/UI, local delete-all flow.
+- Security, architecture, engine, evaluation, proactive-shield and privacy-policy draft documentation.
 
-## Key findings
-- The incident workspace is JSON in AsyncStorage, not SQLite; it is not encrypted or tamper-resistant.
-- Screenshot records store picker URIs, not managed immutable file copies.
-- No original-byte hashing/verification is wired through evidence capture.
-- No complete backup/restore flow, authentication, cloud sync, app lock or Android share receiver exists.
-- Review capture did not previously analyse content; the offline rules engine is being introduced separately and must not be described as AI.
-- Complaint drafts were not persisted or incident-linked; PDF export is being added as a helper.
-- Academy progress, Safety Circle UI and desktop navigation remain incomplete.
-- No ESLint setup or comprehensive UI/device tests were present at audit time.
+## Screen findings
+- Home: actual local incident/evidence counts, recent incident list and quick actions. No backup-age summary or daily tip.
+- Review: text pattern check, scam red-flag check, context note, screenshot capture and save-to-vault. Screenshot is not OCR-analysed. Offline rules are limited and are not AI.
+- Vault: incident list and detail. No search/filter/sort or multi-item export.
+- Incident detail: evidence, notes, status, local activity, hash verification and PDF export. Activity is not tamper-proof.
+- Complaint: editable factual draft and official portal link; not persisted or linked to incident, and no step-by-step evidence selection.
+- Learn: five offline guides with local completion progress; no quizzes or account-specific verified instructions.
+- Me: encrypted backup/replace restore, local trusted contacts and share-message action, local delete-all, honest feature-status disclosures. App lock and age preference are absent.
+- Help: 112, official cybercrime portal, 1930 labelled for cyber financial fraud only, and trusted-adult reminder.
 
-## Verification recorded before this implementation pass
-GitHub TypeScript workflow for source revision `ddb2c14d2d058ed0056eee39018b86e02bf6bba6` succeeded. Render deploy `dep-dc7eh9om7kps73e4fji0` was live. This does not verify the new implementation pass or Android device behaviour.
+## Storage and security limitations
+- Android SQLite stores one JSON workspace row rather than a fully normalised relational model.
+- Workspace database is not encrypted at rest. Web fallback is AsyncStorage and also unencrypted.
+- Old AsyncStorage migration source remains as a rollback copy and can become stale after native SQLite writes.
+- Screenshot originals are copied into app-managed storage and hashed for new captures. Older references remain legacy URIs.
+- File cleanup is best-effort; exported/shared copies are outside SafeSpace's control.
+- Hashes do not establish authenticity or legal admissibility.
+- Encrypted backup uses a passphrase and has no merge mode; verify on physical Android devices before relying on it.
+- No authentication, cloud sync, remote AI, OCR, app lock, redaction, Android Share receiver or proactive monitoring.
 
-## Priority
-Preserve existing user data while introducing storage migrations; add integrity and backup tests; keep UI honest about incomplete features; do not make security promises until they are verified.
+## Verification
+The latest GitHub Actions quality workflow and Android build workflow must be checked for the current commit before claiming they pass. A successful web export does not establish Android UI correctness. No physical Android device walkthrough, screen-reader audit, large-font audit or DPDP legal review has been performed.
+
+## Next priorities
+1. Complete Android device verification for backup/restore, file copying/deletion, PDF sharing and SQLite migration.
+2. Add normalised relational tables and migration tests if the data model expands.
+3. Add report persistence and incident-linked complaint flow.
+4. Improve review engine only with ethically sourced, human-labelled multilingual evaluation data.
+5. Implement Android Share receiver behind a dev build and verify on device.
+6. Continue Academy/account checklists and accessibility/desktop work.

@@ -1,18 +1,25 @@
 # SafeSpace owner guide
 
 ## Preview
-https://safespace-preview.onrender.com
+https://safespace-preview.onrender.com  
+Repository: https://github.com/akshaylodha369/SafeSpace-App
 
-Render command: `npm install && npx expo export --platform web`; publish directory: `dist`.
+Render builds with `npm install && npx expo export --platform web` and publishes `dist`.
 
-## Local development
-Install Node.js LTS, then run `npm install`, `npm run typecheck`, `npm test`, `npm run eval` and `npm run build:web`.
+## Quality checks
+`npm run typecheck`, `npm test`, `npm run eval`, `npx expo export --platform web`, `npx expo-doctor`. GitHub Actions runs these on pushes to main.
 
 ## Android APK
-The repository contains a GitHub Actions APK workflow. Open Actions → Build Android APK → Run workflow, then download the artifact from the completed run. The artifact is a CI build, not proof of real-device verification. EAS alternative: `npx eas-cli build --platform android --profile preview`.
+The GitHub Actions workflow builds a release APK. Open Actions → Build Android APK → select the latest successful run → download the APK artifact. A CI APK is not the same as a verified device test. EAS alternative: `npx eas-cli build --platform android --profile preview`.
+
+## Backup
+Open Me → Encrypted backup & recovery. Use a unique passphrase of at least 12 characters. Save the generated file in a safe place. If you forget the passphrase, nobody can recover the encrypted backup. Restore currently replaces the local workspace; it does not merge. Do not rely on this as the only backup until you have tested a full create/restore cycle on your Android phone.
+
+## Data storage
+Android stores the incident workspace in SQLite; web preview uses AsyncStorage. Neither is encrypted at rest. New screenshots are copied to app-managed storage and hashed. Old records may still point to the original gallery URI. Keep independent copies of important evidence. Deleting in-app records does not recall files you already shared or exported.
 
 ## Important limitations
-Incident data still uses local AsyncStorage JSON and is not encrypted. No account/cloud sync or remote AI is configured. Do not rely on the experimental backup helper until the automated round-trip tests and Android verification pass. Keep independent copies of important records. Never store intimate images. SafeSpace does not submit complaints or give legal advice.
+No remote AI endpoint, cloud account, OCR, Android Share receiver, app lock or Proactive Shield is configured. The Review screen uses a small offline rules engine, not AI. SafeSpace does not submit complaints or give legal advice. Do not store intimate images, especially images involving minors.
 
 ## Remote AI
-No remote endpoint is configured. Do not paste provider keys into the mobile app. A future endpoint must be deployed server-side, consent-gated and must not log message content.
+No endpoint is configured. Never paste provider API keys into the app bundle. Any future remote review must be server-side, explicit opt-in, explain exactly what is sent and avoid content logging.
