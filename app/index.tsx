@@ -1,22 +1,8 @@
-import React,{useEffect} from 'react';
-import {View,ActivityIndicator} from 'react-native';
-import {router} from 'expo-router';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import {C} from '../src/theme';
+import React from 'react';
+import { Redirect } from 'expo-router';
 
-export default function Index(){
-  useEffect(()=>{
-    let active=true;
-    AsyncStorage.getItem('safespace.onboarding.v1')
-      .then(value=>{
-        if(active) router.replace(value==='complete'?('/(tabs)' as never):('/onboarding' as never));
-      })
-      .catch(()=>{
-        if(active) router.replace('/onboarding');
-      });
-    return ()=>{active=false};
-  },[]);
-  return <View style={{flex:1,backgroundColor:C.bg,alignItems:'center',justifyContent:'center'}}>
-    <ActivityIndicator color={C.teal}/>
-  </View>;
+export default function Index() {
+  // Open the working app directly in the web preview.
+  // Avoid waiting on browser storage before the first screen renders.
+  return <Redirect href="/(tabs)" />;
 }
