@@ -66,9 +66,9 @@ export default function CreatorStudio(){
     <View style={{backgroundColor:'#FFFEFA',borderWidth:1,borderColor:'#E2E3DA',borderRadius:19,padding:17,gap:15}}>
      <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}><Text style={{color:'#33483F',fontSize:12,fontWeight:'900'}}>Signal mix</Text><Text style={{color:'#9AA39A',fontSize:9}}>ALL ITEMS</Text></View>
      <View style={{height:12,backgroundColor:'#E8EAE3',borderRadius:10,overflow:'hidden',flexDirection:'row'}}>
-      {categories.map(k=>{const count=counts[k==='Needs review'?'unclear':k.toLowerCase() as 'positive'|'requests'|'questions'|'critical'];const pct=counts.total?count/counts.total*100:0;return <View key={k} style={{width:pct+'%',backgroundColor:tone(k)}}/>})}
+      {categories.map(k=>{const count=counts[k==='Needs review'?'unclear':k==='Suggestion'?'requests':k.toLowerCase() as 'positive'|'questions'|'critical'];const pct=counts.total?count/counts.total*100:0;return <View key={k} style={{width:pct+'%',backgroundColor:tone(k)}}/>})}
      </View>
-     {categories.map(k=>{const count=counts[k==='Needs review'?'unclear':k.toLowerCase() as 'positive'|'requests'|'questions'|'critical'];return <View key={k} style={{flexDirection:'row',alignItems:'center',gap:9}}><View style={{width:8,height:8,borderRadius:4,backgroundColor:tone(k)}}/><Text style={{color:'#68776F',fontSize:11,flex:1}}>{k}</Text><Text style={{color:ink,fontSize:12,fontWeight:'900'}}>{loaded?count:'—'}</Text></View>})}
+     {categories.map(k=>{const count=counts[k==='Needs review'?'unclear':k==='Suggestion'?'requests':k.toLowerCase() as 'positive'|'questions'|'critical'];return <View key={k} style={{flexDirection:'row',alignItems:'center',gap:9}}><View style={{width:8,height:8,borderRadius:4,backgroundColor:tone(k)}}/><Text style={{color:'#68776F',fontSize:11,flex:1}}>{k}</Text><Text style={{color:ink,fontSize:12,fontWeight:'900'}}>{loaded?count:'—'}</Text></View>})}
     </View>
     <View style={{backgroundColor:'#E7EAE1',borderRadius:19,padding:17,gap:13}}>
      <Text style={{color:ink,fontSize:15,fontWeight:'900'}}>Signals worth a look</Text>
