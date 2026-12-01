@@ -1,26 +1,27 @@
 # SafeSpace feature status
 
-Status is based on repository implementation. Device-only behaviour is not considered verified without device testing.
+Status is based on code and remote checks. Android-only behaviour is not considered verified without a real device test.
 
 | Feature | Status | Detail |
 |---|---|---|
 | Five-tab navigation | Complete | Home, Review, Vault, Learn, Me |
-| Get Help sheet | Partial | India emergency 112, official portal, 1930 financial-fraud-only and trusted-adult reminder; no contact list integration |
-| Incident records | Partial | AsyncStorage JSON workspace; no SQLite or relational migrations |
-| Evidence records | Partial | Text/link/screenshot references; managed immutable originals not complete |
-| SHA-256 helpers | Partial | Pure byte/text hashing helpers; not yet wired through every evidence capture/verification path |
-| Encrypted backup helper | Partial | Versioned AES-GCM/PBKDF2 helper; no verified backup/restore UI or device test |
-| Complaint assistant | Partial | Editable form and factual PDF export helper; not fully incident-linked or verified on Android |
-| Offline review engine | Partial | Basic Pattern Check, conservative and limited; not an AI model |
-| Evaluation harness | Partial | Synthetic seed set and metrics; needs human-labeled independent review |
-| Screenshot OCR | Not implemented | Attachments are not analysed |
-| Android share integration | Needs dev build | Native receive-share flow not implemented/verified |
-| Proactive Shield | Not implemented | Explainer only; no monitoring |
-| Academy | Partial | Bundled lessons; local progress helper not yet integrated into every lesson interaction |
+| First-run onboarding | Partial | Four local screens; optional age guidance is not configurable yet |
+| Get Help sheet | Partial | India emergency 112, official portal, 1930 financial-fraud-only and trusted-adult reminder |
+| Incident records | Partial | AsyncStorage JSON workspace; no SQLite relational migrations |
+| Screenshot evidence copy | Partial | New captures are copied to app documents; legacy URI records remain |
+| SHA-256 integrity | Partial | New screenshot original bytes are hashed and can be re-verified; text content is hashed separately; no cryptographic proof of origin |
+| Encrypted backup/restore | Partial | AES-256-GCM + PBKDF2-SHA256, encrypted file share, replace restore preview; no merge mode and Android round-trip/device verification pending |
+| Complaint assistant | Partial | Editable factual draft; incident PDF export/share exists but is not fully linked from the guided complaint flow |
+| Offline review engine | Partial | Basic Pattern Check and scam red-flag list; limited patterns, not AI |
+| Evaluation harness | Partial | 160 synthetic seed cases, deterministic held-out split and metrics; no human-labelled real-world benchmark |
+| OCR screenshot analysis | Not implemented | Screenshots are not analysed |
+| Android share integration | Needs dev build | Native share receiver not implemented |
+| Proactive Shield | Not implemented | Explainer and feasibility notes only |
+| Academy | Partial | Five lessons with local completion progress; no quizzes or Hindi translation |
+| Safety Circle | Partial | Local trusted contacts and user-initiated system share; no automatic alerts |
 | Authentication/cloud sync | Not implemented | No account or backend |
 | App lock | Not implemented | No biometric/PIN gate |
-| Safety Circle | Partial | Local contact data helpers only; no complete user-facing workflow |
-| Desktop rail | Not implemented | Responsive desktop navigation not verified |
-| Data export/delete-all | Partial | Individual incident deletion exists; full export/wipe UI not verified |
+| Data export/delete-all | Partial | Encrypted workspace backup and local delete-all exist; no merge, unencrypted export or cloud data |
+| Desktop rail | Not implemented | Wide-screen layout not verified |
 
 No claim of legal compliance, evidence authenticity or real-world classifier accuracy is made.
