@@ -1,89 +1,175 @@
-import React,{useState} from 'react';
-import {ScrollView,View,Text,TouchableOpacity,useWindowDimensions,StatusBar} from 'react-native';
+import React, {useMemo, useState} from 'react';
+import {Modal, ScrollView, StatusBar, Text, TextInput, TouchableOpacity, View, useWindowDimensions} from 'react-native';
 import {Ionicons} from '@expo/vector-icons';
 
-type ThemeId='noir'|'editorial'|'signal';
-type Area='personal'|'studio';
-const palettes={
- noir:{bg:'#0B1015',panel:'#141C24',panel2:'#1B2630',line:'#2B3943',text:'#F2F5F4',muted:'#A0ADB4',accent:'#B9F36B',accent2:'#65D8C5',warm:'#F28B70',nav:'#111820',tag:'#27352F'},
- editorial:{bg:'#F5F2EA',panel:'#FFFEFA',panel2:'#EAEDE5',line:'#DFE2D8',text:'#18241F',muted:'#69766F',accent:'#D6F06A',accent2:'#347C6B',warm:'#E9785E',nav:'#E9ECE4',tag:'#E8EEDB'},
- signal:{bg:'#EEF2F5',panel:'#FFFFFF',panel2:'#E5EDF2',line:'#D8E1E8',text:'#15283A',muted:'#637687',accent:'#E9A46D',accent2:'#397A9A',warm:'#D36F62',nav:'#E3EAF0',tag:'#DCE9EF'}
+type Space = 'personal' | 'creator';
+type Tab = 'Home' | 'Inbox' | 'Vault' | 'Learn' | 'Profile';
+type Direction = 'field' | 'obsidian' | 'cobalt';
+
+const themes = {
+  field: {bg:'#F3F0E7', surface:'#FFFEFA', surfaceAlt:'#E7EDE4', line:'#DCE2D8', ink:'#1C302A', muted:'#718078', accent:'#2F705B', accentSoft:'#DCEBE1', pop:'#E7A06B', danger:'#C76D60', hero:'#173D35', heroInk:'#F8F6EE'},
+  obsidian: {bg:'#111715', surface:'#1B2420', surfaceAlt:'#24312B', line:'#34443B', ink:'#F1F4EC', muted:'#A0ADA3', accent:'#C5E879', accentSoft:'#34452E', pop:'#E8A477', danger:'#E18475', hero:'#263D32', heroInk:'#F7F6EC'},
+  cobalt: {bg:'#EFF3F6', surface:'#FFFFFF', surfaceAlt:'#E3EBF1', line:'#D7E1E8', ink:'#172C3C', muted:'#718494', accent:'#286B91', accentSoft:'#DCEAF1', pop:'#E2A15E', danger:'#C96E68', hero:'#173B55', heroInk:'#F5F8FA'}
 };
-export default function RethinkLab(){
- const [theme,setTheme]=useState<ThemeId>('noir');
- const [area,setArea]=useState<Area>('personal');
- const [selected,setSelected]=useState('message');
- const [filter,setFilter]=useState('All');
- const [showDetails,setShowDetails]=useState(false);
- const {width}=useWindowDimensions(); const wide=width>900; const p=palettes[theme];
- const personal=area==='personal';
- const items=personal?[
-  {id:'message',type:'Message',title:'A conversation needs context',desc:'Review a message before deciding what it means.',time:'Just now',icon:'chatbubble-ellipses-outline' as const,tag:'Needs your review',tone:p.accent2},
-  {id:'record',type:'Saved record',title:'Keep important details together',desc:'Notes, dates and files in one private record.',time:'Yesterday',icon:'folder-open-outline' as const,tag:'Private record',tone:p.warm},
-  {id:'guide',type:'Guide',title:'Know your options',desc:'Explore platform tools and trusted support.',time:'2 min read',icon:'compass-outline' as const,tag:'Quick guide',tone:p.accent}
- ]:[
-  {id:'comments',type:'Audience signal',title:'People are asking for a follow-up',desc:'A cluster of questions from feedback you add.',time:'12 items',icon:'chatbubbles-outline' as const,tag:'Questions',tone:p.accent2},
-  {id:'review',type:'Moderation review',title:'A comment needs human context',desc:'Review the original comment and decide what to do.',time:'Needs review',icon:'eye-outline' as const,tag:'Human review',tone:p.warm},
-  {id:'ideas',type:'Content insight',title:'A topic worth exploring',desc:'Turn recurring audience feedback into an idea.',time:'This week',icon:'bulb-outline' as const,tag:'Content idea',tone:p.accent}
- ];
- const active=items.find(x=>x.id===selected)||items[0];
- const filters=['All',personal?'Messages':'Signals',personal?'Records':'Reviews'];
- const filtered=filter==='All'?items:items.filter(x=>filter==='Messages'?x.type==='Message':filter==='Records'?x.type==='Saved record':filter==='Signals'?x.type==='Audience signal':x.type==='Moderation review');
- const surface={backgroundColor:p.panel,borderColor:p.line,borderWidth:1,borderRadius:20} as const;
- const text=(size:number,color=p.text,weight:any='500',extra:any={})=>({fontSize:size,color,fontWeight:weight,...extra});
- return <View style={{flex:1,backgroundColor:p.bg}}><StatusBar barStyle={theme==='noir'?'light-content':'dark-content'}/><ScrollView contentContainerStyle={{paddingHorizontal:wide?34:17,paddingTop:wide?24:14,paddingBottom:44,gap:20,maxWidth:1500,width:'100%',alignSelf:'center'}}>
-  <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-   <View style={{flexDirection:'row',alignItems:'center',gap:11}}><View style={{width:38,height:38,borderRadius:13,backgroundColor:p.accent,alignItems:'center',justifyContent:'center'}}><Ionicons name="aperture" size={21} color={theme==='noir'?'#101A17':'#14211B'}/></View><View><Text style={text(18,p.text,'900',{letterSpacing:-.7})}>safespace</Text><Text style={text(9,p.muted,'800',{letterSpacing:1.6})}>DESIGN EXPLORATION / 02</Text></View></View>
-   <View style={{flexDirection:'row',alignItems:'center',gap:8}}><View style={{borderWidth:1,borderColor:p.line,borderRadius:30,paddingHorizontal:11,paddingVertical:7}}><Text style={text(9,p.muted,'800',{letterSpacing:.7})}>CONCEPT PREVIEW</Text></View><View style={{width:35,height:35,borderRadius:18,backgroundColor:p.panel2,alignItems:'center',justifyContent:'center'}}><Ionicons name="person-outline" size={17} color={p.text}/></View></View>
-  </View>
-  <View style={{gap:8}}><Text style={text(10,p.accent2,'900',{letterSpacing:2})}>ONLINE WELLBEING, REIMAGINED</Text><Text style={text(wide?42:32,p.text,'900',{letterSpacing:-1.7,lineHeight:wide?48:38,maxWidth:760})}>A more thoughtful way to navigate your online world.</Text><Text style={text(13,p.muted,'500',{lineHeight:21,maxWidth:650})}>A product experience built around clarity, context and human choice — not noisy alerts or intimidating dashboards.</Text></View>
-  <View style={{...surface,padding:14,gap:12}}>
-   <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:8}}><Text style={text(10,p.muted,'900',{letterSpacing:1.3})}>EXPLORE VISUAL DIRECTIONS</Text><Text style={text(9,p.warm,'900',{letterSpacing:.8})}>NONE IS FINAL</Text></View>
-   <View style={{flexDirection:'row',gap:8,flexWrap:'wrap'}}>
-    {([{id:'noir',name:'01 / NOIR',hint:'Dark · precise'},{id:'editorial',name:'02 / EDITORIAL',hint:'Warm · human'},{id:'signal',name:'03 / SIGNAL',hint:'Cool · structured'}] as const).map(t=><TouchableOpacity key={t.id} onPress={()=>setTheme(t.id)} style={{flex:1,minWidth:95,padding:11,borderRadius:14,borderWidth:1.5,borderColor:theme===t.id?p.accent:p.line,backgroundColor:theme===t.id?p.panel2:p.bg,gap:7}}><View style={{flexDirection:'row',alignItems:'center',gap:5}}>{[palettes[t.id].bg,palettes[t.id].accent,palettes[t.id].accent2].map((c,i)=><View key={i} style={{width:11,height:11,borderRadius:6,backgroundColor:c,borderWidth:1,borderColor:p.line}}/>)}</View><Text style={text(10,p.text,'900')}>{t.name}</Text><Text style={text(9,p.muted,'600')}>{t.hint}</Text></TouchableOpacity>)}
-   </View>
-  </View>
-  <View style={{flexDirection:wide?'row':'column',gap:16,alignItems:'stretch'}}>
-   <View style={{width:wide?230:'100%',...surface,padding:14,gap:8}}>
-    <Text style={text(9,p.muted,'900',{letterSpacing:1.4,marginBottom:5})}>WORKSPACE</Text>
-    {([{id:'personal',label:'Personal space',icon:'person-circle-outline' as const},{id:'studio',label:'Creator studio',icon:'people-circle-outline' as const}] as const).map(a=><TouchableOpacity key={a.id} onPress={()=>{setArea(a.id);setSelected(a.id==='personal'?'message':'comments');setFilter('All');setShowDetails(false)}} style={{padding:12,borderRadius:13,backgroundColor:area===a.id?p.panel2:'transparent',flexDirection:'row',alignItems:'center',gap:10,borderWidth:area===a.id?1:0,borderColor:p.line}}><Ionicons name={a.icon} size={19} color={area===a.id?p.accent2:p.muted}/><Text style={text(12,p.text,area===a.id?'800':'600')}>{a.label}</Text>{area===a.id&&<View style={{marginLeft:'auto',width:6,height:6,borderRadius:4,backgroundColor:p.accent2}}/>}</TouchableOpacity>)}
-    <View style={{height:1,backgroundColor:p.line,marginVertical:7}}/>
-    <Text style={text(9,p.muted,'900',{letterSpacing:1.2})}>YOUR SPACE</Text>
-    {['Overview','Your activity','Saved items','Learn & support'].map((s,i)=><TouchableOpacity key={s} onPress={()=>setSelected(i===2?'record':i===3?'guide':'message')} style={{paddingVertical:9,paddingHorizontal:10,flexDirection:'row',alignItems:'center',gap:10}}><Ionicons name={(['grid-outline','time-outline','bookmark-outline','book-open-outline'] as const)[i]} size={16} color={p.muted}/><Text style={text(11,p.muted,'600')}>{s}</Text></TouchableOpacity>)}
-    <View style={{marginTop:8,padding:12,borderRadius:14,backgroundColor:p.panel2,gap:6}}><Ionicons name="lock-closed-outline" size={17} color={p.accent2}/><Text style={text(11,p.text,'800')}>Private by design</Text><Text style={text(10,p.muted,'500',{lineHeight:15})}>You choose what to add and what to keep.</Text></View>
-   </View>
-   <View style={{flex:1,gap:14}}>
-    <View style={{flexDirection:wide?'row':'column',gap:12}}>
-     <View style={{flex:1,backgroundColor:p.panel2,borderRadius:20,padding:18,gap:10,borderWidth:1,borderColor:p.line}}>
-      <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}><Text style={text(9,p.muted,'900',{letterSpacing:1.3})}>{personal?'YOUR PRIVATE SPACE':'COMMUNITY PULSE'}</Text><Ionicons name={personal?'shield-checkmark-outline':'pulse-outline'} size={18} color={p.accent2}/></View>
-      <Text style={text(24,p.text,'900',{letterSpacing:-.8})}>{personal?'Take things one step at a time.':'Listen before you respond.'}</Text>
-      <Text style={text(11,p.muted,'500',{lineHeight:17})}>{personal?'Bring in only what you want help understanding.':'Make sense of authorised feedback while keeping context visible.'}</Text>
-      <TouchableOpacity onPress={()=>setShowDetails(!showDetails)} style={{alignSelf:'flex-start',flexDirection:'row',alignItems:'center',gap:7,backgroundColor:p.accent,paddingHorizontal:13,paddingVertical:10,borderRadius:11}}><Text style={text(10,'#15211B','900')}>{personal?'Add an interaction':'Review feedback'}</Text><Ionicons name="arrow-forward" size={14} color="#15211B"/></TouchableOpacity>
-      {showDetails&&<View style={{padding:11,borderRadius:12,backgroundColor:p.panel,borderWidth:1,borderColor:p.line}}><Text style={text(10,p.text,'700')}>{personal?'Choose text or a screenshot you are comfortable sharing.':'Add comments from an authorised source for a human-led review.'}</Text><Text style={text(9,p.warm,'700',{marginTop:5})}>Preview only · no data is uploaded</Text></View>}
-     </View>
-     <View style={{width:wide?230:'100%',...surface,padding:16,gap:12,justifyContent:'space-between'}}>
-      <View style={{flexDirection:'row',justifyContent:'space-between'}}><Text style={text(9,p.muted,'900',{letterSpacing:1})}>QUICK ACCESS</Text><Ionicons name="flash-outline" size={17} color={p.accent}/></View>
-      {(personal?[['chatbubble-ellipses-outline','Understand'],['folder-outline','Save a record'],['compass-outline','Explore options']]:[['chatbubbles-outline','Audience voice'],['eye-outline','Review queue'],['bulb-outline','Content ideas']]).map(([ic,label],i)=><TouchableOpacity key={label} onPress={()=>setSelected(personal?['message','record','guide'][i]:['comments','review','ideas'][i])} style={{flexDirection:'row',alignItems:'center',gap:9}}><View style={{width:30,height:30,borderRadius:10,backgroundColor:p.panel2,alignItems:'center',justifyContent:'center'}}><Ionicons name={ic as any} size={16} color={p.accent2}/></View><Text style={text(11,p.text,'700')}>{label}</Text><Ionicons name="chevron-forward" size={14} color={p.muted} style={{marginLeft:'auto'}}/></TouchableOpacity>)}
-     </View>
+type Palette = typeof themes.field;
+
+const Icon = ({name, color, size=20}: {name:any;color:string;size?:number}) => <Ionicons name={name} color={color} size={size}/>;
+const Label = ({children, color}: {children:React.ReactNode;color:string}) => <Text style={{fontSize:10,fontWeight:'800',letterSpacing:1.35,color}}>{children}</Text>;
+
+export default function RethinkLab() {
+  const {width} = useWindowDimensions();
+  const compact = width < 390;
+  const [direction,setDirection] = useState<Direction>('field');
+  const [space,setSpace] = useState<Space>('personal');
+  const [tab,setTab] = useState<Tab>('Home');
+  const [modal,setModal] = useState(false);
+  const [draft,setDraft] = useState('');
+  const [source,setSource] = useState('');
+  const [saved,setSaved] = useState<string[]>([]);
+  const [notice,setNotice] = useState('');
+  const p:Palette = themes[direction];
+  const isPersonal = space === 'personal';
+
+  const switchSpace = (next:Space) => {setSpace(next);setTab('Home');setNotice('');};
+  const openTab = (next:Tab) => {setTab(next);setNotice('');};
+
+  const topBar = <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:22}}>
+    <View style={{flexDirection:'row',alignItems:'center',gap:10}}>
+      <View style={{width:38,height:38,borderRadius:13,backgroundColor:p.accent,alignItems:'center',justifyContent:'center'}}>
+        <Icon name="shield-checkmark" color={direction==='obsidian'?'#172018':'#FFFFFF'} size={21}/>
+      </View>
+      <View><Text style={{fontSize:19,fontWeight:'900',letterSpacing:-.7,color:p.ink}}>SafeSpace</Text><Text style={{fontSize:9,fontWeight:'800',letterSpacing:1.2,color:p.muted}}>YOUR DIGITAL WELLBEING</Text></View>
+    </View>
+    <TouchableOpacity onPress={()=>openTab('Profile')} style={{width:40,height:40,borderRadius:20,backgroundColor:p.surface,borderWidth:1,borderColor:p.line,alignItems:'center',justifyContent:'center'}}>
+      <Icon name="person-outline" color={p.ink} size={19}/>
+    </TouchableOpacity>
+  </View>;
+
+  const spaceSwitch = <View style={{flexDirection:'row',backgroundColor:p.surfaceAlt,padding:4,borderRadius:15,marginBottom:22}}>
+    {(['personal','creator'] as Space[]).map(s=><TouchableOpacity key={s} onPress={()=>switchSpace(s)} style={{flex:1,paddingVertical:11,borderRadius:12,alignItems:'center',backgroundColor:space===s?p.surface:'transparent',borderWidth:space===s?1:0,borderColor:p.line}}>
+      <Text style={{fontSize:12,fontWeight:'800',color:space===s?p.ink:p.muted}}>{s==='personal'?'Personal space':'Creator studio'}</Text>
+    </TouchableOpacity>)}
+  </View>;
+
+  const button = (label:string, icon:any, onPress:()=>void, filled=false) => <TouchableOpacity onPress={onPress} style={{flexDirection:'row',alignItems:'center',justifyContent:'center',gap:8,paddingVertical:14,paddingHorizontal:16,borderRadius:14,backgroundColor:filled?p.accent:p.surface,borderWidth:filled?0:1,borderColor:p.line}}>
+    <Icon name={icon} color={filled?(direction==='obsidian'?'#1A241D':'#FFFFFF'):p.ink} size={17}/><Text style={{fontSize:13,fontWeight:'800',color:filled?(direction==='obsidian'?'#1A241D':'#FFFFFF'):p.ink}}>{label}</Text>
+  </TouchableOpacity>;
+
+  const homePersonal = <View style={{gap:20}}>
+    <View style={{gap:6}}>
+      <Label color={p.accent}>A LITTLE MORE IN CONTROL</Label>
+      <Text style={{fontSize:compact?31:35,lineHeight:compact?37:41,fontWeight:'900',letterSpacing:-1.5,color:p.ink}}>Your online life,{"\n"}on your terms.</Text>
+      <Text style={{fontSize:14,lineHeight:21,color:p.muted,maxWidth:330}}>A private place to understand an interaction and choose what happens next.</Text>
+    </View>
+    <View style={{backgroundColor:p.hero,borderRadius:26,padding:21,overflow:'hidden',gap:17}}>
+      <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
+        <View style={{flexDirection:'row',alignItems:'center',gap:7}}><Icon name="lock-closed" color="#DCE8D8" size={13}/><Text style={{fontSize:10,fontWeight:'800',letterSpacing:1,color:'#DCE8D8'}}>YOUR PRIVATE SPACE</Text></View>
+        <View style={{paddingHorizontal:9,paddingVertical:6,borderRadius:20,backgroundColor:'rgba(255,255,255,0.12)'}}><Text style={{fontSize:9,fontWeight:'800',color:'#E8F1E5'}}>YOU'RE IN CONTROL</Text></View>
+      </View>
+      <View style={{flexDirection:'row',alignItems:'center',gap:14}}>
+        <View style={{width:88,height:88,borderRadius:44,borderWidth:1.5,borderColor:'rgba(226,239,220,0.35)',alignItems:'center',justifyContent:'center'}}>
+          <View style={{width:65,height:65,borderRadius:33,backgroundColor:'rgba(216,235,207,0.13)',alignItems:'center',justifyContent:'center'}}>
+            <Icon name="shield-checkmark" color="#D7E9D1" size={34}/>
+          </View>
+        </View>
+        <View style={{flex:1,gap:6}}><Text style={{fontSize:21,lineHeight:25,fontWeight:'900',letterSpacing:-.5,color:p.heroInk}}>Pause. Understand. Decide.</Text><Text style={{fontSize:11,lineHeight:16,color:'#D3E0D4'}}>Nothing is monitored automatically. You choose what to add.</Text></View>
+      </View>
+      <TouchableOpacity onPress={()=>setModal(true)} style={{backgroundColor:'#F1F1E6',borderRadius:14,paddingVertical:14,flexDirection:'row',alignItems:'center',justifyContent:'center',gap:8}}>
+        <Icon name="add-circle" color="#214B3B" size={18}/><Text style={{fontSize:13,fontWeight:'900',color:'#214B3B'}}>Add an interaction</Text><Icon name="arrow-forward" color="#214B3B" size={15}/>
+      </TouchableOpacity>
+    </View>
+    <View style={{gap:12}}>
+      <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}><Text style={{fontSize:18,fontWeight:'900',letterSpacing:-.5,color:p.ink}}>What would you like to do?</Text><Text style={{fontSize:10,fontWeight:'700',color:p.muted}}>EXPLORE TOOLS</Text></View>
+      <View style={{flexDirection:'row',gap:10}}>
+        {([{icon:'chatbubble-ellipses-outline',title:'Understand',sub:'Review a message',tab:'Inbox' as Tab},{icon:'folder-open-outline',title:'Keep a record',sub:'Save context',tab:'Vault' as Tab}] ).map(item=><TouchableOpacity key={item.title} onPress={()=>openTab(item.tab)} style={{flex:1,backgroundColor:p.surface,borderRadius:19,padding:15,borderWidth:1,borderColor:p.line,gap:11}}>
+          <View style={{width:40,height:40,borderRadius:13,backgroundColor:p.accentSoft,alignItems:'center',justifyContent:'center'}}><Icon name={item.icon} color={p.accent} size={20}/></View>
+          <View style={{gap:3}}><Text style={{fontSize:14,fontWeight:'900',color:p.ink}}>{item.title}</Text><Text style={{fontSize:10,color:p.muted}}>{item.sub}</Text></View>
+          <Icon name="arrow-up-right" color={p.muted} size={16}/>
+        </TouchableOpacity>)}
+      </View>
+      <TouchableOpacity onPress={()=>openTab('Learn')} style={{backgroundColor:p.surfaceAlt,borderRadius:17,padding:15,flexDirection:'row',alignItems:'center',gap:12}}>
+        <View style={{width:42,height:42,borderRadius:14,backgroundColor:p.surface,alignItems:'center',justifyContent:'center'}}><Icon name="compass-outline" color={p.accent} size={20}/></View>
+        <View style={{flex:1,gap:3}}><Text style={{fontSize:13,fontWeight:'800',color:p.ink}}>Know your options</Text><Text style={{fontSize:10,color:p.muted}}>Simple guides for safer online choices</Text></View><Icon name="chevron-forward" color={p.muted} size={17}/>
+      </TouchableOpacity>
     </View>
     <View style={{gap:10}}>
-     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:8}}><View><Text style={text(18,p.text,'900',{letterSpacing:-.5})}>{personal?'Your space':'Studio overview'}</Text><Text style={text(10,p.muted,'500')}>{personal?'A clear view of what you choose to keep.':'Signals and reviews, with the original context attached.'}</Text></View><TouchableOpacity onPress={()=>setFilter('All')}><Text style={text(10,p.accent2,'800')}>View all ↗</Text></TouchableOpacity></View>
-     <View style={{flexDirection:'row',gap:7}}>{filters.map(f=><TouchableOpacity key={f} onPress={()=>setFilter(f)} style={{paddingHorizontal:12,paddingVertical:8,borderRadius:30,backgroundColor:filter===f?p.accent:p.panel,borderWidth:1,borderColor:filter===f?p.accent:p.line}}><Text style={text(10,filter===f?'#142018':p.muted,'800')}>{f}</Text></TouchableOpacity>)}</View>
-     <View style={{flexDirection:wide?'row':'column',gap:10,alignItems:'stretch'}}>
-      <View style={{flex:1,gap:8}}>{filtered.map(it=><TouchableOpacity key={it.id} onPress={()=>setSelected(it.id)} style={{...surface,padding:13,flexDirection:'row',alignItems:'center',gap:11,borderColor:selected===it.id?p.accent2:p.line}}><View style={{width:38,height:38,borderRadius:13,backgroundColor:p.panel2,alignItems:'center',justifyContent:'center'}}><Ionicons name={it.icon} size={18} color={it.tone}/></View><View style={{flex:1,gap:3}}><Text style={text(9,p.muted,'800',{letterSpacing:.7})}>{it.type.toUpperCase()} · {it.time.toUpperCase()}</Text><Text style={text(12,p.text,'800')}>{it.title}</Text><Text style={text(10,p.muted,'500')} numberOfLines={1}>{it.desc}</Text></View><Ionicons name="chevron-forward" size={16} color={p.muted}/></TouchableOpacity>)}</View>
-      <View style={{width:wide?260:'100%',...surface,padding:16,gap:11}}>
-       <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}><Text style={text(9,p.muted,'900',{letterSpacing:1.2})}>DETAIL PREVIEW</Text><View style={{width:7,height:7,borderRadius:5,backgroundColor:p.accent2}}/></View>
-       <View style={{width:42,height:42,borderRadius:14,backgroundColor:p.panel2,alignItems:'center',justifyContent:'center'}}><Ionicons name={active.icon} size={20} color={active.tone}/></View>
-       <Text style={text(15,p.text,'900',{lineHeight:20})}>{active.title}</Text><Text style={text(11,p.muted,'500',{lineHeight:17})}>{active.desc}</Text>
-       <View style={{alignSelf:'flex-start',backgroundColor:p.tag,paddingHorizontal:9,paddingVertical:6,borderRadius:20}}><Text style={text(9,p.accent2,'800')}>{active.tag}</Text></View>
-       <View style={{height:1,backgroundColor:p.line}}/>
-       <Text style={text(10,p.muted,'500',{lineHeight:16})}>{personal?'You stay in control of what happens next. Suggestions should explain their reasoning and never make decisions for you.':'Original feedback remains visible. Suggested themes are there to support human judgement, not replace it.'}</Text>
-       <TouchableOpacity onPress={()=>setShowDetails(!showDetails)} style={{padding:10,borderRadius:11,backgroundColor:p.panel2,flexDirection:'row',alignItems:'center',justifyContent:'center',gap:6}}><Text style={text(10,p.text,'800')}>Explore this item</Text><Ionicons name="arrow-up-right" size={13} color={p.text}/></TouchableOpacity>
+      <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}><Text style={{fontSize:18,fontWeight:'900',color:p.ink}}>Your saved space</Text><TouchableOpacity onPress={()=>openTab('Vault')}><Text style={{fontSize:11,fontWeight:'800',color:p.accent}}>Open vault</Text></TouchableOpacity></View>
+      <View style={{backgroundColor:p.surface,borderRadius:20,borderWidth:1,borderColor:p.line,padding:18,alignItems:'center',gap:8}}>
+        <View style={{width:48,height:48,borderRadius:17,backgroundColor:p.surfaceAlt,alignItems:'center',justifyContent:'center'}}><Icon name="file-tray-outline" color={p.muted} size={23}/></View>
+        <Text style={{fontSize:14,fontWeight:'900',color:p.ink}}>Your space starts here</Text>
+        <Text style={{fontSize:11,color:p.muted,textAlign:'center',lineHeight:17}}>Items you choose to save will appear here. Nothing has been added yet.</Text>
+        <TouchableOpacity onPress={()=>openTab('Vault')}><Text style={{fontSize:11,fontWeight:'800',color:p.accent,marginTop:3}}>Explore your vault →</Text></TouchableOpacity>
       </View>
-     </View>
     </View>
-   </View>
-  </View>
-  <View style={{borderTopWidth:1,borderTopColor:p.line,paddingTop:13,flexDirection:'row',justifyContent:'space-between',flexWrap:'wrap',gap:8}}><Text style={text(9,p.muted,'700')}>SAFESPACE · VISUAL CONCEPT 02</Text><Text style={text(9,p.muted,'600')}>INSPIRED BY PRODUCT DESIGN REFERENCES · NOT A LIVE SERVICE</Text></View>
- </ScrollView></View>
+  </View>;
+
+  const homeCreator = <View style={{gap:19}}>
+    <View style={{gap:6}}><Label color={p.accent}>CREATOR WORKSPACE</Label><Text style={{fontSize:32,lineHeight:38,fontWeight:'900',letterSpacing:-1.2,color:p.ink}}>Know your community.{"\n"}Keep your voice.</Text><Text style={{fontSize:13,lineHeight:20,color:p.muted}}>A thoughtful workspace for feedback you choose to bring in.</Text></View>
+    <View style={{backgroundColor:p.hero,borderRadius:24,padding:20,gap:14}}>
+      <Label color="#DDE9D8">COMMUNITY DESK</Label><Text style={{fontSize:23,lineHeight:28,fontWeight:'900',color:p.heroInk}}>Listen for what matters.</Text><Text style={{fontSize:12,lineHeight:18,color:'#D3E0D4'}}>Collect feedback, review it with context, and decide what deserves a response.</Text>
+      {button('Add audience feedback','add',()=>setModal(true),true)}
+    </View>
+    <View style={{gap:10}}><Text style={{fontSize:18,fontWeight:'900',color:p.ink}}>Your workflow</Text>
+      {[{n:'01',icon:'chatbubbles-outline',title:'Collect feedback',desc:'Add comments from sources you manage',tab:'Inbox' as Tab},{n:'02',icon:'options-outline',title:'Review with context',desc:'Sort themes without hiding original comments',tab:'Inbox' as Tab},{n:'03',icon:'bookmark-outline',title:'Save useful insights',desc:'Keep notes and follow-up ideas',tab:'Vault' as Tab}].map(x=><TouchableOpacity key={x.n} onPress={()=>openTab(x.tab)} style={{flexDirection:'row',alignItems:'center',gap:13,padding:15,backgroundColor:p.surface,borderRadius:17,borderWidth:1,borderColor:p.line}}>
+        <Text style={{fontSize:11,fontWeight:'900',color:p.pop}}>{x.n}</Text><View style={{width:39,height:39,borderRadius:13,backgroundColor:p.accentSoft,alignItems:'center',justifyContent:'center'}}><Icon name={x.icon} color={p.accent} size={19}/></View><View style={{flex:1,gap:3}}><Text style={{fontSize:13,fontWeight:'900',color:p.ink}}>{x.title}</Text><Text style={{fontSize:10,color:p.muted}}>{x.desc}</Text></View><Icon name="chevron-forward" color={p.muted} size={16}/>
+      </TouchableOpacity>)}
+    </View>
+    <View style={{backgroundColor:p.surfaceAlt,borderRadius:18,padding:16,gap:5}}><Text style={{fontSize:12,fontWeight:'900',color:p.ink}}>No connected accounts</Text><Text style={{fontSize:11,lineHeight:17,color:p.muted}}>This preview does not connect to Instagram, YouTube or other platforms. Add only feedback you are authorised to use.</Text></View>
+  </View>;
+
+  const screenContent = useMemo(() => {
+    if(tab==='Home') return isPersonal?homePersonal:homeCreator;
+    if(tab==='Inbox') return <View style={{gap:16}}>
+      <View style={{gap:6}}><Label color={p.accent}>{isPersonal?'INTERACTION REVIEW':'FEEDBACK INBOX'}</Label><Text style={{fontSize:30,fontWeight:'900',letterSpacing:-1,color:p.ink}}>{isPersonal?'Understand a moment.':'Hear your audience.'}</Text><Text style={{fontSize:13,lineHeight:19,color:p.muted}}>{isPersonal?'Add text you want help reviewing. You decide what to keep.':'Add comments you are authorised to review. Original context stays visible.'}</Text></View>
+      {button(isPersonal?'Add message or interaction':'Add feedback','add-circle-outline',()=>setModal(true),true)}
+      <View style={{backgroundColor:p.surface,borderWidth:1,borderColor:p.line,borderRadius:20,padding:20,alignItems:'center',gap:9}}><Icon name="mail-open-outline" color={p.muted} size={30}/><Text style={{fontSize:15,fontWeight:'900',color:p.ink}}>Nothing to review yet</Text><Text style={{fontSize:11,lineHeight:17,color:p.muted,textAlign:'center'}}>Items you add will appear here. There is no automatic inbox scanning in this preview.</Text></View>
+    </View>;
+    if(tab==='Vault') return <View style={{gap:16}}>
+      <View style={{gap:6}}><Label color={p.accent}>PRIVATE COLLECTION</Label><Text style={{fontSize:30,fontWeight:'900',letterSpacing:-1,color:p.ink}}>Your vault.</Text><Text style={{fontSize:13,lineHeight:19,color:p.muted}}>Keep selected notes and context together, on your terms.</Text></View>
+      <View style={{flexDirection:'row',gap:9}}>{[{icon:'document-text-outline',title:'Notes'},{icon:'image-outline',title:'Images'},{icon:'bookmark-outline',title:'Saved'}].map(x=><View key={x.title} style={{flex:1,backgroundColor:p.surface,borderWidth:1,borderColor:p.line,borderRadius:16,padding:13,gap:9}}><Icon name={x.icon} color={p.accent} size={20}/><Text style={{fontSize:11,fontWeight:'800',color:p.ink}}>{x.title}</Text></View>)}</View>
+      <View style={{backgroundColor:p.surface,borderWidth:1,borderColor:p.line,borderRadius:20,padding:20,alignItems:'center',gap:8}}><Icon name="archive-outline" color={p.muted} size={30}/><Text style={{fontSize:15,fontWeight:'900',color:p.ink}}>Your vault is empty</Text><Text style={{fontSize:11,lineHeight:17,textAlign:'center',color:p.muted}}>Saved items will be shown here. No records have been created in this concept preview.</Text></View>
+      {button('Create a private note','create-outline',()=>setModal(true),false)}
+    </View>;
+    if(tab==='Learn') return <View style={{gap:16}}>
+      <View style={{gap:6}}><Label color={p.accent}>SAFETY, WITHOUT THE JARGON</Label><Text style={{fontSize:30,fontWeight:'900',letterSpacing:-1,color:p.ink}}>Small steps.{"\n"}More confidence.</Text><Text style={{fontSize:13,lineHeight:19,color:p.muted}}>Short, practical guides to help you make informed choices online.</Text></View>
+      {[{icon:'chatbubble-ellipses-outline',title:'When a message feels uncomfortable',desc:'Pause, keep context, and choose how to respond.'},{icon:'flag-outline',title:'Using platform reporting tools',desc:'Where to find official reporting and blocking options.'},{icon:'people-outline',title:'Finding trusted support',desc:'When and how to involve someone you trust.'}].map((x,i)=><TouchableOpacity key={x.title} onPress={()=>setNotice(x.title)} style={{padding:16,backgroundColor:p.surface,borderWidth:1,borderColor:p.line,borderRadius:18,flexDirection:'row',alignItems:'center',gap:12}}><View style={{width:42,height:42,borderRadius:14,backgroundColor:p.accentSoft,alignItems:'center',justifyContent:'center'}}><Icon name={x.icon} color={p.accent} size={20}/></View><View style={{flex:1,gap:4}}><Text style={{fontSize:13,fontWeight:'900',color:p.ink}}>{x.title}</Text><Text style={{fontSize:10,lineHeight:15,color:p.muted}}>{x.desc}</Text></View><Icon name="chevron-forward" color={p.muted} size={17}/></TouchableOpacity>)}
+      {!!notice&&<View style={{padding:15,borderRadius:15,backgroundColor:p.accentSoft}}><Text style={{fontSize:12,fontWeight:'800',color:p.ink}}>{notice}</Text><Text style={{fontSize:11,color:p.muted,marginTop:5}}>This guide preview is being developed. For urgent concerns, speak with a trusted adult or use the platform's official support channels.</Text></View>}
+    </View>;
+    return <View style={{gap:16}}>
+      <View style={{gap:6}}><Label color={p.accent}>SETTINGS & CONTROL</Label><Text style={{fontSize:30,fontWeight:'900',letterSpacing:-1,color:p.ink}}>Your SafeSpace.</Text><Text style={{fontSize:13,lineHeight:19,color:p.muted}}>Choose how your workspace looks and works.</Text></View>
+      <View style={{padding:17,backgroundColor:p.surface,borderWidth:1,borderColor:p.line,borderRadius:19,gap:12}}><Text style={{fontSize:13,fontWeight:'900',color:p.ink}}>Visual direction</Text>{(['field','obsidian','cobalt'] as Direction[]).map(d=><TouchableOpacity key={d} onPress={()=>setDirection(d)} style={{flexDirection:'row',alignItems:'center',gap:11,paddingVertical:8}}><View style={{width:34,height:28,borderRadius:9,backgroundColor:themes[d].bg,borderWidth:1,borderColor:themes[d].line,flexDirection:'row',alignItems:'center',justifyContent:'center',gap:3}}><View style={{width:8,height:8,borderRadius:4,backgroundColor:themes[d].accent}}/><View style={{width:8,height:8,borderRadius:4,backgroundColor:themes[d].pop}}/></View><Text style={{flex:1,fontSize:12,fontWeight:'800',color:p.ink}}>{d==='field'?'Field / Natural':d==='obsidian'?'Obsidian / Night':'Cobalt / Clear'}</Text><Icon name={direction===d?'radio-button-on':'radio-button-off'} color={direction===d?p.accent:p.muted} size={19}/></TouchableOpacity>)}</View>
+      <View style={{padding:17,backgroundColor:p.surface,borderWidth:1,borderColor:p.line,borderRadius:19,gap:8}}><Text style={{fontSize:13,fontWeight:'900',color:p.ink}}>Privacy first</Text><Text style={{fontSize:11,lineHeight:17,color:p.muted}}>This is a visual concept. It does not connect social accounts, monitor messages, or send data to an AI service.</Text></View>
+      <View style={{padding:17,backgroundColor:p.surface,borderWidth:1,borderColor:p.line,borderRadius:19,gap:8}}><Text style={{fontSize:13,fontWeight:'900',color:p.ink}}>Creator workspace</Text><Text style={{fontSize:11,lineHeight:17,color:p.muted}}>Switch between Personal Space and Creator Studio using the selector at the top of Home.</Text><TouchableOpacity onPress={()=>{switchSpace(isPersonal?'creator':'personal')}}><Text style={{fontSize:12,fontWeight:'900',color:p.accent,marginTop:3}}>Switch to {isPersonal?'Creator Studio':'Personal Space'} →</Text></TouchableOpacity></View>
+    </View>;
+  },[tab,isPersonal,p,direction,notice,homePersonal,homeCreator]);
+
+  const navItems: {name:Tab;icon:any;active:any}[] = [{name:'Home',icon:'home-outline',active:'home'},{name:'Inbox',icon:'chatbubble-ellipses-outline',active:'chatbubble-ellipses'},{name:'Vault',icon:'folder-open-outline',active:'folder-open'},{name:'Learn',icon:'compass-outline',active:'compass'},{name:'Profile',icon:'person-outline',active:'person'}];
+
+  return <View style={{flex:1,backgroundColor:p.bg}}>
+    <StatusBar barStyle={direction==='obsidian'?'light-content':'dark-content'}/>
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{paddingHorizontal:compact?17:22,paddingTop:16,paddingBottom:28,maxWidth:560,width:'100%',alignSelf:'center'}}>
+      {topBar}
+      {spaceSwitch}
+      {screenContent}
+      <View style={{marginTop:26,paddingTop:14,borderTopWidth:1,borderTopColor:p.line,flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}><Text style={{fontSize:9,fontWeight:'800',letterSpacing:1,color:p.muted}}>SAFESPACE · ANDROID CONCEPT</Text><Text style={{fontSize:9,color:p.muted}}>EXPERIMENTAL DESIGN</Text></View>
+    </ScrollView>
+    <View style={{borderTopWidth:1,borderTopColor:p.line,backgroundColor:p.surface,paddingTop:9,paddingBottom:10,paddingHorizontal:5,flexDirection:'row',justifyContent:'space-around'}}>
+      {navItems.map(n=><TouchableOpacity key={n.name} onPress={()=>openTab(n.name)} style={{minWidth:53,alignItems:'center',gap:4,paddingHorizontal:7,paddingVertical:4}}>
+        <View style={{paddingHorizontal:13,paddingVertical:5,borderRadius:16,backgroundColor:tab===n.name?p.accentSoft:'transparent'}}><Icon name={tab===n.name?n.active:n.icon} color={tab===n.name?p.accent:p.muted} size={19}/></View>
+        <Text style={{fontSize:9,fontWeight:tab===n.name?'900':'600',color:tab===n.name?p.ink:p.muted}}>{n.name}</Text>
+      </TouchableOpacity>)}
+    </View>
+    <Modal visible={modal} animationType="slide" transparent onRequestClose={()=>setModal(false)}>
+      <View style={{flex:1,justifyContent:'flex-end',backgroundColor:'rgba(8,16,13,0.48)'}}>
+        <View style={{backgroundColor:p.surface,borderTopLeftRadius:26,borderTopRightRadius:26,padding:21,gap:13}}>
+          <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}><Text style={{fontSize:20,fontWeight:'900',color:p.ink}}>{isPersonal?'Add an interaction':'Add audience feedback'}</Text><TouchableOpacity onPress={()=>setModal(false)}><Icon name="close-circle" color={p.muted} size={25}/></TouchableOpacity></View>
+          <Text style={{fontSize:12,lineHeight:18,color:p.muted}}>Concept-only input. Avoid entering private or identifying details in this preview; nothing is sent to a service.</Text>
+          <TextInput value={draft} onChangeText={setDraft} placeholder={isPersonal?'Write a short, non-sensitive example…':'Paste non-sensitive feedback…'} placeholderTextColor={p.muted} multiline style={{minHeight:105,maxHeight:150,textAlignVertical:'top',padding:14,borderRadius:15,borderWidth:1,borderColor:p.line,color:p.ink,backgroundColor:p.bg,fontSize:13}}/>
+          <TextInput value={source} onChangeText={setSource} placeholder="Optional label (e.g. Example)" placeholderTextColor={p.muted} style={{padding:13,borderRadius:13,borderWidth:1,borderColor:p.line,color:p.ink,backgroundColor:p.bg,fontSize:12}}/>
+          <TouchableOpacity disabled={!draft.trim()} onPress={()=>{setSaved(old=>[...old,draft.trim()]);setDraft('');setSource('');setModal(false);setNotice('Added to this temporary preview only.');setTab('Inbox');}} style={{padding:15,borderRadius:14,alignItems:'center',backgroundColor:draft.trim()?p.accent:p.surfaceAlt,opacity:draft.trim()?1:.55}}><Text style={{fontSize:13,fontWeight:'900',color:direction==='obsidian'?'#172018':'#FFFFFF'}}>Add to preview</Text></TouchableOpacity>
+          <Text style={{fontSize:9,color:p.muted,textAlign:'center'}}>Temporary session state · not encrypted storage · not a real case record</Text>
+        </View>
+      </View>
+    </Modal>
+  </View>;
 }
