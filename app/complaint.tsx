@@ -57,7 +57,7 @@ export default function ComplaintPrep() {
         <Text selectable style={{ color: C.muted, fontSize: 12, lineHeight: 19 }}>{draft}</Text>
         <Text style={{ color: C.teal, fontSize: 11, fontWeight: '700' }}>Long-press the draft text to select and copy it.</Text>
       </Panel>
-      <ActionButton title="Open National Cyber Crime Portal" onPress={openPortal} icon={<Ionicons name="open-outline" color={C.text} size={17} />} />
+      <ActionButton title="Open National Cyber Crime Portal" onPress={openPortal} icon="open-outline" />
       <Panel style={{ gap: 7 }}><Tag label="IMPORTANT" color={C.amber} /><Text style={{ color: C.text, fontSize: 13, fontWeight: '800' }}>You stay in control</Text><Text style={{ color: C.muted, fontSize: 12, lineHeight: 18 }}>SafeSpace does not submit complaints, contact anyone or decide whether an offence occurred. Review every detail yourself. If you are under 18, consider involving a trusted adult when seeking help. For immediate danger in India, call 112. 1930 is primarily for financial cyber fraud, not a general cyberbullying helpline.</Text></Panel>
     </ScrollView>
   </KeyboardAvoidingView>;
