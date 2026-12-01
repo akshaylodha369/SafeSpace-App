@@ -40,7 +40,8 @@
     "expo-print": "~14.1.4",
     "expo-sharing": "~13.1.5",
     "expo-document-picker": "~13.1.6",
-    "expo-file-system": "~18.1.11"
+    "expo-file-system": "~18.1.11",
+    "expo-sqlite": "~15.2.14"
   },
   "devDependencies": {
     "@types/react": "~19.0.10",
