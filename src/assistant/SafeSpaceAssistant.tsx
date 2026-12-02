@@ -103,7 +103,7 @@ export default function SafeSpaceAssistant(){
       </ScrollView>
       <View style={{gap:7}}>
        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:7}}>
-        {quick.map(q=><TouchableOpacity key={q} onPress={()=>send(q)} disabled={busy} style={{borderWidth:1,borderColor:C.line,borderRadius:20,paddingHorizontal:11,paddingVertical:8,opacity:busy?.5:1}}><Text style={{color:C.cyan,fontSize:10,fontWeight:'700'}}>{q}</Text></TouchableOpacity>)}
+        {quick.map(q=><TouchableOpacity key={q} onPress={()=>send(q)} disabled={busy} style={{borderWidth:1,borderColor:C.line,borderRadius:20,paddingHorizontal:11,paddingVertical:8,opacity:busy ? 0.5 : 1}}><Text style={{color:C.cyan,fontSize:10,fontWeight:'700'}}>{q}</Text></TouchableOpacity>)}
        </ScrollView>
        <View style={{flexDirection:'row',alignItems:'flex-end',gap:8,backgroundColor:C.darkSurface,borderWidth:1,borderColor:C.line,borderRadius:15,padding:7}}>
         <TextInput value={draft} onChangeText={setDraft} onSubmitEditing={()=>send()} placeholder="Ask SafeSpace anything…" placeholderTextColor={C.muted} multiline maxLength={1200} editable={!busy} style={{flex:1,color:C.text,fontSize:12,maxHeight:90,paddingHorizontal:8,paddingVertical:8}}/>
