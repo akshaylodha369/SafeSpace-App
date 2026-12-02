@@ -63,7 +63,7 @@ export default function Home(){
     <Tool icon="document-text-outline" title="Prepare a report" desc="Create an editable, factual summary" onPress={()=>router.push('/complaint')}/>
     <Tool icon="book-outline" title="Learn a safety skill" desc="Practical guidance, one step at a time" onPress={()=>router.push('/(tabs)/learn')}/>
     <View style={{height:1,backgroundColor:'#40504D'}}/>
-    <TouchableOpacity onPress={()=>router.push('/(tabs)/studio')} style={{backgroundColor:'#263A37',borderRadius:15,padding:15,flexDirection:'row',alignItems:'center',gap:11}}><View style={{width:38,height:38,borderRadius:12,backgroundColor:'#31584D',alignItems:'center',justifyContent:'center'}}><Ionicons name="chatbubbles-outline" color="#C6DFD2" size={19}/></View><View style={{flex:1,gap:3}}><Text style={{color:'#F1F0E8',fontSize:12,fontWeight:'900'}}>Creator Studio</Text><Text style={{color:'#B7C9C0',fontSize:10}}>Understand your audience voice</Text></View><Ionicons name="arrow-forward" color="#C6DFD2" size={16}/></TouchableOpacity>
+
    </View>
   </View>
   <View style={{backgroundColor:'#303D3D',borderRadius:14,padding:13,flexDirection:'row',gap:9,alignItems:'flex-start'}}><Ionicons name="information-circle-outline" color="#A9B5AE" size={16}/><Text style={{color:'#A9B5AE',fontSize:10,lineHeight:16,flex:1}}>SafeSpace is an independent companion, not an emergency service or legal adviser. This version stores records locally; data is not encrypted at rest or automatically backed up.</Text></View>
