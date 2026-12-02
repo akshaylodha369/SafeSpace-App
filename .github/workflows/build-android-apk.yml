@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - safespace-product-phase-1
     paths:
       - "app/**"
       - "src/**"
