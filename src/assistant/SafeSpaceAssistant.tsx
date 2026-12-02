@@ -1,0 +1,91 @@
+import React,{useMemo,useRef,useState} from 'react';
+import {
+  Animated,KeyboardAvoidingView,Modal,PanResponder,Platform,Pressable,
+  ScrollView,Text,TextInput,TouchableOpacity,View,useWindowDimensions
+} from 'react-native';
+import {router,usePathname} from 'expo-router';
+import {Ionicons} from '@expo/vector-icons';
+import {C} from '../../src/theme';
+
+type Message={id:number;role:'assistant'|'user';text:string;action?:{label:string;route:string}};
+const routes=[
+  {keys:['home','dashboard','start'],label:'Home',route:'/home'},
+  {keys:['review','analyse','analyze','check message','scan'],label:'Review',route:'/(tabs)/review'},
+  {keys:['vault','records','evidence','saved'],label:'Evidence Vault',route:'/(tabs)/vault'},
+  {keys:['learn','academy','guide','lesson'],label:'Learn',route:'/(tabs)/learn'},
+  {keys:['profile','privacy','settings','backup'],label:'Profile & privacy',route:'/(tabs)/profile'},
+  {keys:['complaint','report','complain'],label:'Complaint Assistant',route:'/complaint'},
+  {keys:['new incident','create incident','incident'],label:'New incident',route:'/incident/new'}
+];
+function answerFor(input:string,path:string):Message{
+  const q=input.toLowerCase();
+  const found=routes.find(r=>r.keys.some(k=>q.includes(k)));
+  if(found)return {id:Date.now(),role:'assistant',text:'I can take you there. Open '+found.label+' directly from here.',action:{label:'Open '+found.label,route:found.route}};
+  if(q.includes('sha')||q.includes('hash')||q.includes('integrity'))return {id:Date.now(),role:'assistant',text:'SHA-256 creates a fixed-length digital fingerprint from a file. SafeSpace can compare the fingerprint later to help identify whether the saved file has changed. A matching hash supports integrity checking; it does not by itself prove who created the file or guarantee legal admissibility.'};
+  if(q.includes('backup')||q.includes('recover')||q.includes('restore'))return {id:Date.now(),role:'assistant',text:'Backup and recovery settings are in Profile → Backup & recovery. Use a strong passphrase and keep it safe: SafeSpace cannot recover an encrypted backup if that passphrase is lost.',action:{label:'Open Backup & Recovery',route:'/(tabs)/profile'}};
+  if(q.includes('how')||q.includes('kaise')||q.includes('process')||q.includes('samajh')||q.includes('help'))return {id:Date.now(),role:'assistant',text:'I can guide you around SafeSpace. You can review a message, save an incident, organise evidence in Records, learn safety basics, or prepare a complaint draft. Tell me which task you want to do and I’ll point you to the right screen.'};
+  return {id:Date.now(),role:'assistant',text:'I’m the SafeSpace in-app guide. I can explain app features and help you find screens. This first version uses a built-in SafeSpace knowledge guide; connected generative AI and voice conversations will be added in the next AI integration step.'};
+}
+export default function SafeSpaceAssistant(){
+ const pathname=usePathname();
+ const {width,height}=useWindowDimensions();
+ const [open,setOpen]=useState(false);
+ const [draft,setDraft]=useState('');
+ const [messages,setMessages]=useState<Message[]>([{id:1,role:'assistant',text:'Hi. I’m your SafeSpace guide. Ask me about a feature or tell me what you’re trying to do.'}]);
+ const pos=useRef(new Animated.ValueXY({x:0,y:0})).current;
+ const start=useRef({x:0,y:0});
+ const pan=useMemo(()=>PanResponder.create({
+  onStartShouldSetPanResponder:()=>false,
+  onMoveShouldSetPanResponder:(_,g)=>Math.abs(g.dx)>7||Math.abs(g.dy)>7,
+  onPanResponderGrant:()=>{pos.setOffset({x:start.current.x,y:start.current.y});pos.setValue({x:0,y:0});},
+  onPanResponderMove:Animated.event([null,{dx:pos.x,dy:pos.y}],{useNativeDriver:false}),
+  onPanResponderRelease:(_,g)=>{pos.flattenOffset();start.current={x:Math.max(-width+76,Math.min(0,start.current.x+g.dx)),y:Math.max(-height+150,Math.min(height-190,start.current.y+g.dy))};}
+ }),[height,pos,width]);
+ const send=(value=draft)=>{
+  const text=value.trim();if(!text)return;
+  const user:Message={id:Date.now(),role:'user',text};
+  setMessages(old=>[...old,user,answerFor(text,pathname)]);
+  setDraft('');
+ };
+ const quick=['Find Evidence Vault','Explain SHA-256','How do I make a complaint?'];
+ return <>
+  <Animated.View {...pan.panHandlers} style={{position:'absolute',right:18,bottom:104,transform:pos.getTranslateTransform(),zIndex:9999,elevation:20}}>
+   <TouchableOpacity onPress={()=>setOpen(true)} activeOpacity={.85} accessibilityRole="button" accessibilityLabel="Open SafeSpace AI assistant" style={{width:58,height:58,borderRadius:29,backgroundColor:'#103342',borderWidth:1.5,borderColor:C.teal,alignItems:'center',justifyContent:'center',shadowColor:C.cyan,shadowOpacity:.42,shadowRadius:16,shadowOffset:{width:0,height:0},elevation:12}}>
+    <View style={{position:'absolute',width:44,height:44,borderRadius:22,borderWidth:1,borderColor:'#68DDF477'}}/>
+    <Ionicons name="sparkles" size={25} color={C.teal}/>
+    <View style={{position:'absolute',right:5,top:5,width:7,height:7,borderRadius:4,backgroundColor:C.mint}}/>
+   </TouchableOpacity>
+  </Animated.View>
+  <Modal visible={open} transparent animationType="fade" onRequestClose={()=>setOpen(false)}>
+   <View style={{flex:1,backgroundColor:'#030A12CC',justifyContent:'flex-end'}}>
+    <Pressable style={{flex:1}} onPress={()=>setOpen(false)}/>
+    <KeyboardAvoidingView behavior={Platform.OS==='ios'?'padding':undefined} style={{width:'100%',maxWidth:620,alignSelf:'center',maxHeight:'82%'}}>
+     <View style={{backgroundColor:C.surface,borderTopLeftRadius:26,borderTopRightRadius:26,borderWidth:1,borderColor:C.line,padding:16,gap:13}}>
+      <View style={{flexDirection:'row',alignItems:'center',gap:11}}>
+       <View style={{width:42,height:42,borderRadius:15,backgroundColor:'#103B49',borderWidth:1,borderColor:C.teal,alignItems:'center',justifyContent:'center'}}><Ionicons name="sparkles" color={C.teal} size={21}/></View>
+       <View style={{flex:1,gap:2}}><Text style={{color:C.text,fontSize:15,fontWeight:'900'}}>SafeSpace Intelligence</Text><Text style={{color:C.teal,fontSize:9,fontWeight:'800',letterSpacing:1}}>IN-APP GUIDE · {pathname.replace('/(tabs)/','').toUpperCase()||'HOME'}</Text></View>
+       <TouchableOpacity onPress={()=>setOpen(false)} accessibilityRole="button" accessibilityLabel="Close assistant" style={{padding:8}}><Ionicons name="close" color={C.muted} size={22}/></TouchableOpacity>
+      </View>
+      <View style={{height:1,backgroundColor:C.line}}/>
+      <ScrollView style={{maxHeight:height*.43}} contentContainerStyle={{gap:10,paddingBottom:4}} keyboardShouldPersistTaps="handled">
+       {messages.map(m=><View key={m.id} style={{alignSelf:m.role==='user'?'flex-end':'flex-start',maxWidth:'91%',backgroundColor:m.role==='user'?C.tealSoft:C.surface2,borderWidth:1,borderColor:m.role==='user'?'#2B7777':C.line,borderRadius:15,padding:12,gap:9}}>
+        <Text style={{color:C.text,fontSize:12,lineHeight:18}}>{m.text}</Text>
+        {m.action?<TouchableOpacity onPress={()=>{setOpen(false);router.push(m.action!.route as never)}} style={{alignSelf:'flex-start',backgroundColor:C.teal,borderRadius:10,paddingHorizontal:12,paddingVertical:9,flexDirection:'row',alignItems:'center',gap:7}}><Text style={{color:C.bg,fontSize:10,fontWeight:'900'}}>{m.action.label}</Text><Ionicons name="arrow-forward" color={C.bg} size={13}/></TouchableOpacity>:null}
+       </View>)}
+      </ScrollView>
+      <View style={{gap:7}}>
+       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:7}}>
+        {quick.map(q=><TouchableOpacity key={q} onPress={()=>send(q)} style={{borderWidth:1,borderColor:C.line,borderRadius:20,paddingHorizontal:11,paddingVertical:8}}><Text style={{color:C.cyan,fontSize:10,fontWeight:'700'}}>{q}</Text></TouchableOpacity>)}
+       </ScrollView>
+       <View style={{flexDirection:'row',alignItems:'flex-end',gap:8,backgroundColor:C.darkSurface,borderWidth:1,borderColor:C.line,borderRadius:15,padding:7}}>
+        <TextInput value={draft} onChangeText={setDraft} onSubmitEditing={()=>send()} placeholder="Ask SafeSpace anything…" placeholderTextColor={C.muted} multiline maxLength={1200} style={{flex:1,color:C.text,fontSize:12,maxHeight:90,paddingHorizontal:8,paddingVertical:8}}/>
+        <TouchableOpacity onPress={()=>send()} disabled={!draft.trim()} style={{width:39,height:39,borderRadius:12,backgroundColor:draft.trim()?C.teal:C.surface3,alignItems:'center',justifyContent:'center'}}><Ionicons name="arrow-up" color={draft.trim()?C.bg:C.muted} size={19}/></TouchableOpacity>
+       </View>
+      </View>
+      <Text style={{color:C.muted,fontSize:9,lineHeight:13}}>This initial guide uses built-in app knowledge. It does not send your messages to an external AI service.</Text>
+     </View>
+    </KeyboardAvoidingView>
+   </View>
+  </Modal>
+ </>;
+}
