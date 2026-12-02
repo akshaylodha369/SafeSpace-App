@@ -15,26 +15,26 @@ export default function Home(){
  return <ScrollView style={{flex:1,backgroundColor:C.bg}} contentContainerStyle={{paddingHorizontal:width<360?14:20,paddingTop:18,paddingBottom:112,gap:18,width:'100%',maxWidth:1120,alignSelf:'center'}}>
   <HeaderActions/>
   <View style={{gap:5}}><Text style={{color:C.teal,fontSize:10,fontWeight:'900',letterSpacing:1.6}}>YOUR PRIVATE SPACE</Text><Text style={{color:C.text,fontSize:width<360?28:33,lineHeight:39,fontWeight:'900',letterSpacing:-1.2}}>A little more clarity.</Text><Text style={{color:C.muted,fontSize:12}}>Your space. Your pace. Your choices.</Text></View>
-  <View style={{backgroundColor:'#263B38',borderRadius:25,padding:20,overflow:'hidden',gap:15,flexDirection:wide?'row':'column',alignItems:wide?'center':'stretch'}}>
+  <View style={{backgroundColor:'#102B3D',borderRadius:25,padding:20,overflow:'hidden',gap:15,flexDirection:wide?'row':'column',alignItems:wide?'center':'stretch'}}>
    <View style={{flex:1,gap:13}}>
-    <View style={{flexDirection:'row',alignItems:'center',gap:7,alignSelf:'flex-start',backgroundColor:'#36554B',paddingHorizontal:10,paddingVertical:7,borderRadius:30}}><Ionicons name="shield-checkmark" color="#B8D8C8" size={13}/><Text style={{color:'#D0E5DA',fontSize:9,fontWeight:'900',letterSpacing:1}}>SAFE SPACE</Text></View>
-    <Text style={{color:'#F3F2EA',fontSize:27,lineHeight:33,fontWeight:'900',letterSpacing:-.8}}>Pause. Review.{ '\n' }Decide what’s next.</Text>
-    <Text style={{color:'#B8C9C0',fontSize:12,lineHeight:18}}>Understand an interaction or keep a private record.</Text>
+    <View style={{flexDirection:'row',alignItems:'center',gap:7,alignSelf:'flex-start',backgroundColor:'#16485A',paddingHorizontal:10,paddingVertical:7,borderRadius:30}}><Ionicons name="shield-checkmark" color="#B6F5EA" size={13}/><Text style={{color:'#D3F8F2',fontSize:9,fontWeight:'900',letterSpacing:1}}>SAFE SPACE</Text></View>
+    <Text style={{color:'#EAF4FA',fontSize:27,lineHeight:33,fontWeight:'900',letterSpacing:-.8}}>Pause. Review.{ '\n' }Decide what’s next.</Text>
+    <Text style={{color:'#A7C5D7',fontSize:12,lineHeight:18}}>Understand an interaction or keep a private record.</Text>
     <View style={{flexDirection:wide?'row':'column',gap:9}}>
      <TouchableOpacity onPress={()=>router.push('/(tabs)/review')} style={{backgroundColor:C.teal,borderRadius:13,padding:14,flexDirection:'row',alignItems:'center',justifyContent:'center',gap:8}}><Ionicons name="scan-outline" color={C.bg} size={17}/><Text style={{color:C.bg,fontWeight:'900',fontSize:12}}>Review interaction</Text><Ionicons name="arrow-forward" color={C.bg} size={14}/></TouchableOpacity>
-     <TouchableOpacity onPress={()=>router.push('/incident/new')} style={{borderWidth:1,borderColor:'#628276',borderRadius:13,padding:13,flexDirection:'row',alignItems:'center',justifyContent:'center',gap:8}}><Ionicons name="add" color="#EAF1EC" size={17}/><Text style={{color:'#EAF1EC',fontWeight:'800',fontSize:12}}>New private record</Text></TouchableOpacity>
+     <TouchableOpacity onPress={()=>router.push('/incident/new')} style={{borderWidth:1,borderColor:'#34758B',borderRadius:13,padding:13,flexDirection:'row',alignItems:'center',justifyContent:'center',gap:8}}><Ionicons name="add" color="#EAF4FA" size={17}/><Text style={{color:'#EAF4FA',fontWeight:'800',fontSize:12}}>New private record</Text></TouchableOpacity>
     </View>
    </View>
    <View style={{height:wide?190:130,alignItems:'center',justifyContent:'center',flex:wide?0.7:1}}>
-    <View style={{position:'absolute',width:wide?180:132,height:wide?180:132,borderRadius:100,borderWidth:1,borderColor:'#638477'}}/>
-    <View style={{position:'absolute',width:wide?140:100,height:wide?140:100,borderRadius:100,backgroundColor:'#35564B'}}/>
-    <View style={{width:76,height:76,borderRadius:25,backgroundColor:'#477363',alignItems:'center',justifyContent:'center',transform:[{rotate:'-7deg'}]}}><Ionicons name="shield-checkmark" color="#D0E8D9" size={43}/></View>
+    <View style={{position:'absolute',width:wide?180:132,height:wide?180:132,borderRadius:100,borderWidth:1,borderColor:'#287C91'}}/>
+    <View style={{position:'absolute',width:wide?140:100,height:wide?140:100,borderRadius:100,backgroundColor:'#153D50'}}/>
+    <View style={{width:76,height:76,borderRadius:25,backgroundColor:'#1D6377',alignItems:'center',justifyContent:'center',transform:[{rotate:'-7deg'}]}}><Ionicons name="shield-checkmark" color="#C7F8F0" size={43}/></View>
    </View>
   </View>
   <View style={{flexDirection:'row',gap:9}}>
-   <Metric icon="folder-open-outline" label="RECORDS" value={ready?String(data.open):'—'} tint="#355047"/>
-   <Metric icon="albums-outline" label="SAVED ITEMS" value={ready?String(data.totalEvidence):'—'} tint="#4A4038"/>
-   <Metric icon="shield-checkmark-outline" label="CONTROL" value="YOURS" tint="#394754"/>
+   <Metric icon="folder-open-outline" label="RECORDS" value={ready?String(data.open):'—'} tint="#173E43"/>
+   <Metric icon="albums-outline" label="SAVED ITEMS" value={ready?String(data.totalEvidence):'—'} tint="#26394A"/>
+   <Metric icon="shield-checkmark-outline" label="CONTROL" value="YOURS" tint="#1C4057"/>
   </View>
   <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}><Text style={{color:C.text,fontSize:18,fontWeight:'900'}}>Recent records</Text><TouchableOpacity onPress={()=>router.push('/(tabs)/vault')}><Text style={{color:C.teal,fontSize:10,fontWeight:'900'}}>VIEW ALL  ↗</Text></TouchableOpacity></View>
   {data.incidents.length===0?<TouchableOpacity onPress={()=>router.push('/incident/new')} activeOpacity={.85} style={{backgroundColor:C.surface,borderWidth:1,borderColor:C.line,borderRadius:19,padding:17,flexDirection:'row',alignItems:'center',gap:13}}>
