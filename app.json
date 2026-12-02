@@ -7,24 +7,56 @@
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
-    "splash": { "backgroundColor": "#0B1420" },
-    "ios": { "supportsTablet": true, "bundleIdentifier": "com.safespace.mobile" },
+    "splash": {
+      "backgroundColor": "#0B1420"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.safespace.mobile"
+    },
     "android": {
       "package": "com.safespace.mobile",
-      "adaptiveIcon": { "backgroundColor": "#0B1420" }
+      "adaptiveIcon": {
+        "backgroundColor": "#0B1420"
+      }
     },
     "plugins": [
       "expo-router",
-      ["expo-image-picker", {
-        "photosPermission": "SafeSpace lets you choose a screenshot when you want to save a record.",
-        "cameraPermission": "SafeSpace uses the camera only when you choose to capture evidence."
-      }],
-      ["expo-share-intent", {
-        "disableIOS": true,
-        "androidIntentFilters": ["text/*", "image/*"]
-      }]
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "SafeSpace lets you choose a screenshot when you want to save a record.",
+          "cameraPermission": "SafeSpace uses the camera only when you choose to capture evidence."
+        }
+      ],
+      [
+        "expo-share-intent",
+        {
+          "disableIOS": true,
+          "androidIntentFilters": [
+            "text/*",
+            "image/*"
+          ]
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "SafeSpace uses your microphone only when you tap the voice button.",
+          "speechRecognitionPermission": "SafeSpace uses speech recognition only when you tap the voice button.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox",
+            "com.google.android.tts"
+          ]
+        }
+      ]
     ],
-    "experiments": { "typedRoutes": true },
-    "web": { "bundler": "metro", "output": "single" }
+    "experiments": {
+      "typedRoutes": true
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    }
   }
 }
