@@ -1,4 +1,4 @@
-import React,{useMemo,useRef,useState} from 'react';
+import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {
   ActivityIndicator,Animated,KeyboardAvoidingView,Modal,PanResponder,Platform,Pressable,
   ScrollView,Text,TextInput,TouchableOpacity,View,useWindowDimensions
@@ -8,6 +8,8 @@ import {Ionicons} from '@expo/vector-icons';
 import {C} from '../../src/theme';
 
 type Message={id:number;role:'assistant'|'user';text:string;action?:{label:string;route:string}};
+type BrowserRecognition={lang:string;continuous:boolean;interimResults:boolean;onresult:((event:{results:ArrayLike<ArrayLike<{transcript:string}>>})=>void)|null;onerror:(()=>void)|null;onend:(()=>void)|null;start:()=>void;stop:()=>void};
+type RecognitionWindow=Window&{SpeechRecognition?:new()=>BrowserRecognition;webkitSpeechRecognition?:new()=>BrowserRecognition};
 const routes=[
   {keys:['home','dashboard','start'],label:'Home',route:'/home'},
   {keys:['review','analyse','analyze','check message','scan'],label:'Review',route:'/(tabs)/review'},
@@ -32,6 +34,23 @@ export default function SafeSpaceAssistant(){
  const [draft,setDraft]=useState('');
  const [busy,setBusy]=useState(false);
  const [aiConnected,setAiConnected]=useState(false);
+ const [voiceAvailable,setVoiceAvailable]=useState(false);
+ const [listening,setListening]=useState(false);
+ const recognition=useRef<BrowserRecognition|null>(null);
+ useEffect(()=>{
+  if(Platform.OS!=='web'||typeof window==='undefined')return;
+  const browser=window as RecognitionWindow;
+  const Recognition=browser.SpeechRecognition||browser.webkitSpeechRecognition;
+  if(!Recognition)return;
+  const instance=new Recognition();
+  instance.lang='en-IN';instance.continuous=false;instance.interimResults=false;
+  instance.onresult=(event)=>{const transcript=Array.from(event.results).map(result=>result[0]?.transcript||'').join(' ').trim();if(transcript)setDraft(current=>current?current+' '+transcript:transcript);};
+  instance.onerror=()=>setListening(false);instance.onend=()=>setListening(false);
+  recognition.current=instance;setVoiceAvailable(true);
+  return()=>{instance.stop();recognition.current=null;};
+ },[]);
+ const toggleListening=()=>{const instance=recognition.current;if(!instance)return;if(listening){instance.stop();setListening(false);return;}try{instance.start();setListening(true);}catch{setListening(false);}};
+ const speak=(value:string)=>{if(Platform.OS!=='web'||typeof window==='undefined')return;const browser=window as Window&{speechSynthesis?:SpeechSynthesis;SpeechSynthesisUtterance?:new(text?:string)=>SpeechSynthesisUtterance};if(!browser.speechSynthesis||!browser.SpeechSynthesisUtterance)return;browser.speechSynthesis.cancel();const utterance=new browser.SpeechSynthesisUtterance(value);utterance.lang='en-IN';browser.speechSynthesis.speak(utterance);};
  const [messages,setMessages]=useState<Message[]>([{id:1,role:'assistant',text:'Hi. I’m your SafeSpace guide. Ask me about a feature or tell me what you’re trying to do.'}]);
  const pos=useRef(new Animated.ValueXY({x:0,y:0})).current;
  const start=useRef({x:0,y:0});
@@ -97,6 +116,7 @@ export default function SafeSpaceAssistant(){
       <ScrollView style={{maxHeight:height*.43}} contentContainerStyle={{gap:10,paddingBottom:4}} keyboardShouldPersistTaps="handled">
        {messages.map(m=><View key={m.id} style={{alignSelf:m.role==='user'?'flex-end':'flex-start',maxWidth:'91%',backgroundColor:m.role==='user'?C.tealSoft:C.surface2,borderWidth:1,borderColor:m.role==='user'?'#2B7777':C.line,borderRadius:15,padding:12,gap:9}}>
         <Text style={{color:C.text,fontSize:12,lineHeight:18}}>{m.text}</Text>
+        {m.role==='assistant'?<TouchableOpacity onPress={()=>speak(m.text)} accessibilityRole="button" accessibilityLabel="Read response aloud" style={{alignSelf:'flex-start',paddingVertical:2}}><Ionicons name="volume-high-outline" color={C.cyan} size={16}/></TouchableOpacity>:null}
         {m.action?<TouchableOpacity onPress={()=>{setOpen(false);router.push(m.action!.route as never)}} style={{alignSelf:'flex-start',backgroundColor:C.teal,borderRadius:10,paddingHorizontal:12,paddingVertical:9,flexDirection:'row',alignItems:'center',gap:7}}><Text style={{color:C.bg,fontSize:10,fontWeight:'900'}}>{m.action.label}</Text><Ionicons name="arrow-forward" color={C.bg} size={13}/></TouchableOpacity>:null}
        </View>)}
        {busy?<View style={{alignSelf:'flex-start',backgroundColor:C.surface2,borderRadius:14,padding:12,flexDirection:'row',alignItems:'center',gap:8}}><ActivityIndicator size="small" color={C.teal}/><Text style={{color:C.muted,fontSize:11}}>Thinking…</Text></View>:null}
@@ -107,10 +127,11 @@ export default function SafeSpaceAssistant(){
        </ScrollView>
        <View style={{flexDirection:'row',alignItems:'flex-end',gap:8,backgroundColor:C.darkSurface,borderWidth:1,borderColor:C.line,borderRadius:15,padding:7}}>
         <TextInput value={draft} onChangeText={setDraft} onSubmitEditing={()=>send()} placeholder="Ask SafeSpace anything…" placeholderTextColor={C.muted} multiline maxLength={1200} editable={!busy} style={{flex:1,color:C.text,fontSize:12,maxHeight:90,paddingHorizontal:8,paddingVertical:8}}/>
+        {voiceAvailable?<TouchableOpacity onPress={toggleListening} accessibilityRole="button" accessibilityLabel={listening?'Stop voice input':'Start voice input'} style={{width:39,height:39,borderRadius:12,backgroundColor:listening?C.coral:C.surface3,alignItems:'center',justifyContent:'center'}}><Ionicons name={listening?'stop':'mic-outline'} color={listening?C.bg:C.cyan} size={18}/></TouchableOpacity>:null}
         <TouchableOpacity onPress={()=>send()} disabled={!draft.trim()||busy} style={{width:39,height:39,borderRadius:12,backgroundColor:draft.trim()&&!busy?C.teal:C.surface3,alignItems:'center',justifyContent:'center'}}><Ionicons name="arrow-up" color={draft.trim()&&!busy?C.bg:C.muted} size={19}/></TouchableOpacity>
        </View>
       </View>
-      <Text style={{color:C.muted,fontSize:9,lineHeight:13}}>When enabled, chat messages are sent securely to the configured AI provider for a reply. Do not share passwords, OTPs or sensitive personal information.</Text>
+      <Text style={{color:C.muted,fontSize:9,lineHeight:13}}>{voiceAvailable?'Voice input and read-aloud are available in supported web browsers. ':'Voice input is not available in this browser. '}When enabled, chat messages are sent to the configured AI provider for a reply. Do not share passwords, OTPs or sensitive personal information.</Text>
      </View>
     </KeyboardAvoidingView>
    </View>
