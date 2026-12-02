@@ -1,5 +1,5 @@
 import { Platform } from 'react-native';
-import * as FileSystem from 'expo-file-system/legacy';
+import * as FileSystem from 'expo-file-system';
 
 export async function requestScreenshotAnalysis(uri: string, mimeType = 'image/jpeg'): Promise<string> {
   const base = Platform.OS === 'web' ? '' : (process.env.EXPO_PUBLIC_API_BASE_URL || '').replace(/\/$/, '');
