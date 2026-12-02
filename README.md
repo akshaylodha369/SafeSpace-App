@@ -1,11 +1,10 @@
 # SafeSpace
 
-**Protection + Intelligence Software for people and online communities.**
+**A private, user-controlled space to understand difficult online interactions and organise personal records.**
 
-SafeSpace is being developed as two connected workspaces:
+SafeSpace is being developed as a focused personal workspace:
 
 - **SafeSpace Personal** — a private place to review selected online interactions, organise records and decide what action to take.
-- **SafeSpace Creator Studio** — a creator-facing workspace to organise audience feedback, spot questions and content requests, and review community signals.
 
 ## Preview
 
@@ -20,10 +19,7 @@ This is an early product build, not a complete safety or moderation service.
 
 - Expo + React Native + TypeScript application foundation.
 - Personal safety workspace and private incident-record features from the initial prototype.
-- Creator Studio feedback inbox: manually add comments, optionally label their source, filter the inbox, and mark items reviewed.
-- Feedback entries are saved locally on the device using AsyncStorage.
-- First-pass comment labels use transparent keyword rules. This is **not an AI model**, does not infer a person's intent, and should always be checked by a human.
-- Responsive mobile-first navigation with a dedicated Creator Studio tab.
+- Responsive mobile-first navigation for Home, Review, Records, Learn and Profile.
 
 ### Not implemented yet
 
