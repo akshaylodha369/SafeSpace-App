@@ -12,7 +12,7 @@ Status is based on code and CI. Android-only behaviour is not considered verifie
 | SHA-256 integrity | Partial | New screenshot original bytes and text content are hashed; manual verification; no origin proof |
 | Encrypted backup/restore | Partial | AES-256-GCM + PBKDF2-SHA256, passphrase, share and replace restore; no merge mode; physical-device test pending |
 | Complaint assistant | Improved | Editable factual draft can prefill from a selected incident and its evidence index; user must review and submit independently |
-| Offline review engine | Partial | Basic Pattern Check and scam red-flag list; limited patterns, not AI |\n| In-app assistant | Partial | Persistent movable guide, route shortcuts, contextual screen label, secure server-side OpenAI-compatible proxy and local fallback; requires OPENAI_API_KEY on Render; voice and workflow actions not implemented |
+| Offline review engine | Partial | Basic Pattern Check and scam red-flag list; limited patterns, not AI |\n| In-app assistant | Partial | Persistent movable guide, route shortcuts, contextual screen label, secure server-side OpenAI-compatible proxy and local fallback; requires OPENAI_API_KEY on Render; browser voice input/read-aloud added; native voice and workflow actions not implemented |
 | Evaluation harness | Partial | 160 synthetic cases, deterministic held-out split and metrics; no real human-labelled benchmark |
 | OCR screenshot analysis | Not implemented | Screenshots are not analysed |
 | Android share integration | Implemented in app config and UI; device verification pending | Android text and image shares open a consent-first review screen; requires a new native APK build |
