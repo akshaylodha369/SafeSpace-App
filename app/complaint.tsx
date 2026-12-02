@@ -54,6 +54,17 @@ export default function ComplaintPrep() {
     'I confirm this is my account of events to the best of my knowledge. I have not intentionally altered the original evidence.'
   ].join('\n'), [platform,account,link,when,details,steps,linkedIncident]);
 
+  const summarizeIncidentWithAI = async () => {
+    setAiBusy(true);
+    try {
+      const source = ['Platform: '+(platform||'Unknown'),'Account: '+(account||'Unknown'),'Link: '+(link||'Not supplied'),'When: '+(when||'Not supplied'),'Notes: '+(details||'Not supplied'),'Steps taken: '+(steps||'Not supplied')].join('\\n');
+      const answer = await requestSafeSpaceAI('incident_summary',source,'/complaint');
+      setDetails(answer);
+    } catch (error) {
+      Alert.alert('AI summary unavailable', error instanceof Error ? error.message : 'Please try again later.');
+    } finally { setAiBusy(false); }
+  };
+
   const generateWithAI = async () => {
     setAiBusy(true);
     try {
@@ -83,7 +94,10 @@ export default function ComplaintPrep() {
         <TextInput value={details} onChangeText={setDetails} placeholder="Describe events in order. Stick to what you saw or experienced." placeholderTextColor={C.muted} multiline style={[input,{minHeight:120,textAlignVertical:'top'}]} />
         <TextInput value={steps} onChangeText={setSteps} placeholder="What steps have you already taken?" placeholderTextColor={C.muted} multiline style={[input,{minHeight:75,textAlignVertical:'top'}]} />
       </Panel>
-      <ActionButton title={aiBusy ? 'Preparing draft…' : 'Prepare factual draft with AI'} onPress={generateWithAI} disabled={aiBusy || !details.trim()} icon="sparkles-outline" />
+      <View style={{ gap: 8 }}>
+        <ActionButton title={aiBusy ? 'Working…' : 'Summarise incident notes with AI'} onPress={summarizeIncidentWithAI} disabled={aiBusy || !details.trim()} icon="document-text-outline" />
+        <ActionButton title={aiBusy ? 'Preparing draft…' : 'Prepare factual complaint draft with AI'} onPress={generateWithAI} disabled={aiBusy || !details.trim()} icon="sparkles-outline" />
+      </View>
       <Panel style={{ gap: 10 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}><Text style={{ color: C.text, fontSize: 14, fontWeight: '800' }}>Your draft</Text><Tag label="EDITABLE" color={C.mint} /></View>
         <Text selectable style={{ color: C.muted, fontSize: 12, lineHeight: 19 }}>{draft}</Text>
