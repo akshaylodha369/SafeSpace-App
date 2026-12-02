@@ -1,15 +1,15 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {
-  ActivityIndicator,Animated,KeyboardAvoidingView,Modal,PanResponder,Platform,Pressable,
+  ActivityIndicator,Alert,Animated,KeyboardAvoidingView,Modal,PanResponder,Platform,Pressable,
   ScrollView,Text,TextInput,TouchableOpacity,View,useWindowDimensions
 } from 'react-native';
 import {router,usePathname} from 'expo-router';
 import {Ionicons} from '@expo/vector-icons';
+import * as Speech from 'expo-speech';
+import {ExpoSpeechRecognitionModule,useSpeechRecognitionEvent} from 'expo-speech-recognition';
 import {C} from '../../src/theme';
 
 type Message={id:number;role:'assistant'|'user';text:string;action?:{label:string;route:string}};
-type BrowserRecognition={lang:string;continuous:boolean;interimResults:boolean;onresult:((event:{results:ArrayLike<ArrayLike<{transcript:string}>>})=>void)|null;onerror:(()=>void)|null;onend:(()=>void)|null;start:()=>void;stop:()=>void};
-type RecognitionWindow=Window&{SpeechRecognition?:new()=>BrowserRecognition;webkitSpeechRecognition?:new()=>BrowserRecognition};
 const routes=[
   {keys:['home','dashboard','start'],label:'Home',route:'/home'},
   {keys:['review','analyse','analyze','check message','scan','scam check','suspicious message'],label:'Review',route:'/(tabs)/review'},
@@ -28,7 +28,7 @@ function answerFor(input:string):Message{
   if(q.includes('encrypt')||q.includes('where is my data')||q.includes('stored locally')||q.includes('cloud'))return {id:Date.now(),role:'assistant',text:'SafeSpace currently keeps incident workspace data on this device. The Android workspace uses SQLite and the web preview uses browser storage; neither workspace is encrypted at rest in this version. Exported backup files are encrypted with AES-256-GCM. There is no account or cloud sync yet. Avoid saving passwords, OTPs or highly sensitive images.'};
   if(q.includes('complaint')||q.includes('cybercrime')||q.includes('report an incident'))return {id:Date.now(),role:'assistant',text:'Open Complaint Assistant to prepare an editable factual summary. Review every detail yourself; SafeSpace does not submit it. For India, the National Cyber Crime Reporting Portal is cybercrime.gov.in. If someone is in immediate danger, contact 112; 1930 is for cyber financial fraud.',action:{label:'Open Complaint Assistant',route:'/complaint'}};
   if(q.includes('trusted')||q.includes('safety circle'))return {id:Date.now(),role:'assistant',text:'You can keep a trusted contact in Profile & privacy and choose to share a message with them. SafeSpace does not alert them automatically. If you are a minor, choose a trusted adult you feel safe talking to.',action:{label:'Open Profile & privacy',route:'/(tabs)/profile'}};
-  if(q.includes('voice')||q.includes('speak')||q.includes('microphone'))return {id:Date.now(),role:'assistant',text:'Voice input and read-aloud are available in supported web browsers. Native Android voice support is not included yet. Browser permission may be requested when you tap the microphone.'};
+  if(q.includes('voice')||q.includes('speak')||q.includes('microphone'))return {id:Date.now(),role:'assistant',text:'Voice input and read-aloud use your device or browser speech service. Native Android voice support is not included yet. Browser permission may be requested when you tap the microphone.'};
   if(q.includes('help')||q.includes('emergency')||q.includes('unsafe'))return {id:Date.now(),role:'assistant',text:'Use the Get Help control near the top of the app for support options. In India, call 112 for immediate danger. The 1930 helpline is for cyber financial fraud. If you are under 18, consider involving a trusted adult.'};
   if(q.includes('screenshot')||q.includes('share to safespace')||q.includes('share intent'))return {id:Date.now(),role:'assistant',text:'On a compatible Android build, use another app’s Share option and choose SafeSpace. The shared content first opens a consent screen; nothing is saved until you choose to continue. This needs an installed native APK and is not supported by the web preview.',action:{label:'Open Review',route:'/(tabs)/review'}};
   return {id:Date.now(),role:'assistant',text:'I’m the SafeSpace guide. I can explain Review, Records, incident creation, complaint preparation, backups, privacy, trusted contacts and learning guides. Try asking “How do I prepare a complaint?” or “Where is my backup?”'};
@@ -42,63 +42,13 @@ export default function SafeSpaceAssistant(){
  const [aiConnected,setAiConnected]=useState(false);
  const [voiceAvailable,setVoiceAvailable]=useState(false);
  const [listening,setListening]=useState(false);
- const recognition=useRef<BrowserRecognition|null>(null);
- useEffect(()=>{
-  if(Platform.OS!=='web'||typeof window==='undefined')return;
-  const browser=window as RecognitionWindow;
-  const Recognition=browser.SpeechRecognition||browser.webkitSpeechRecognition;
-  if(!Recognition)return;
-  const instance=new Recognition();
-  instance.lang='en-IN';instance.continuous=false;instance.interimResults=false;
-  instance.onresult=(event)=>{const transcript=Array.from(event.results).map(result=>result[0]?.transcript||'').join(' ').trim();if(transcript)setDraft(current=>current?current+' '+transcript:transcript);};
-  instance.onerror=()=>setListening(false);instance.onend=()=>setListening(false);
-  recognition.current=instance;setVoiceAvailable(true);
-  return()=>{instance.stop();recognition.current=null;};
- },[]);
- const toggleListening=()=>{const instance=recognition.current;if(!instance)return;if(listening){instance.stop();setListening(false);return;}try{instance.start();setListening(true);}catch{setListening(false);}};
- const speak=(value:string)=>{if(Platform.OS!=='web'||typeof window==='undefined')return;const browser=window as Window&{speechSynthesis?:SpeechSynthesis;SpeechSynthesisUtterance?:new(text?:string)=>SpeechSynthesisUtterance};if(!browser.speechSynthesis||!browser.SpeechSynthesisUtterance)return;browser.speechSynthesis.cancel();const utterance=new browser.SpeechSynthesisUtterance(value);utterance.lang='en-IN';browser.speechSynthesis.speak(utterance);};
- const [messages,setMessages]=useState<Message[]>([{id:1,role:'assistant',text:'Hi. I’m your SafeSpace guide. Ask me about a feature or tell me what you’re trying to do.'}]);
- const pos=useRef(new Animated.ValueXY({x:0,y:0})).current;
- const start=useRef({x:0,y:0});
- const pan=useMemo(()=>PanResponder.create({
-  onStartShouldSetPanResponder:()=>false,
-  onMoveShouldSetPanResponder:(_,g)=>Math.abs(g.dx)>7||Math.abs(g.dy)>7,
-  onPanResponderGrant:()=>{pos.setOffset({x:start.current.x,y:start.current.y});pos.setValue({x:0,y:0});},
-  onPanResponderMove:Animated.event([null,{dx:pos.x,dy:pos.y}],{useNativeDriver:false}),
-  onPanResponderRelease:(_,g)=>{pos.flattenOffset();start.current={x:Math.max(-width+76,Math.min(0,start.current.x+g.dx)),y:Math.max(-height+150,Math.min(height-190,start.current.y+g.dy))};}
- }),[height,pos,width]);
- const send=async(value=draft)=>{
-  const text=value.trim();if(!text||busy)return;
-  const user:Message={id:Date.now(),role:'user',text};
-  const history=[...messages,user];
-  setMessages(history);
-  setDraft('');
-  setBusy(true);
-  const local=answerFor(text);
-  if(local.action){
-   setMessages([...history,local]);
-   setBusy(false);
-   return;
-  }
-  const base=Platform.OS==='web'?'':(process.env.EXPO_PUBLIC_API_BASE_URL||'').replace(/\/$/,'');
-  const endpoint=Platform.OS==='web'?'/api/assistant':base?base+'/api/assistant':null;
-  if(endpoint){
-   try{
-    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({screen:pathname,messages:history.slice(-12).map(m=>({role:m.role,content:m.text}))})});
-    const payload=await response.json();
-    if(response.ok&&typeof payload.answer==='string'){
-     setMessages(old=>[...old,{id:Date.now()+1,role:'assistant',text:payload.answer}]);
-     setAiConnected(true);
-     setBusy(false);
-     return;
-    }
-   }catch{}
-  }
-  setAiConnected(false);
-  const fallback=endpoint?{...local,text:local.text+' The live AI service is not connected right now, so this reply is from the built-in guide.'}:local;
-  setMessages(old=>[...old,fallback]);
-  setBusy(false);
- };
+ useEffect(()=>{try{setVoiceAvailable(ExpoSpeechRecognitionModule.isRecognitionAvailable());}catch{setVoiceAvailable(false);}},[]);
+ useSpeechRecognitionEvent('start',()=>setListening(true));
+ useSpeechRecognitionEvent('end',()=>setListening(false));
+ useSpeechRecognitionEvent('result',(event)=>{const transcript=event.results[0]?.transcript?.trim();if(transcript)setDraft(current=>current?current+' '+transcript:transcript);});
+ useSpeechRecognitionEvent('error',()=>setListening(false));
+ const toggleListening=async()=>{if(listening){ExpoSpeechRecognitionModule.stop();return;}try{const permission=await ExpoSpeechRecognitionModule.requestPermissionsAsync();if(!permission.granted){Alert.alert('Microphone permission needed','Allow microphone and speech recognition access to use voice input. You can continue using text without granting permission.');return;}ExpoSpeechRecognitionModule.start({lang:'en-IN',interimResults:false,continuous:false,requiresOnDeviceRecognition:ExpoSpeechRecognitionModule.supportsOnDeviceRecognition()});}catch{setListening(false);Alert.alert('Voice input unavailable','Your device or browser speech service is not available right now. You can still type your message.');}};
+ const speak=(value:string)=>{Speech.stop();Speech.speak(value.slice(0,2500),{language:'en-IN',rate:0.95});};
  const quick=['Find Evidence Vault','Explain SHA-256','How do I make a complaint?'];
  return <>
   <Animated.View {...pan.panHandlers} style={{position:'absolute',right:18,bottom:104,transform:pos.getTranslateTransform(),zIndex:9999,elevation:20}}>
@@ -137,7 +87,7 @@ export default function SafeSpaceAssistant(){
         <TouchableOpacity onPress={()=>send()} disabled={!draft.trim()||busy} style={{width:39,height:39,borderRadius:12,backgroundColor:draft.trim()&&!busy?C.teal:C.surface3,alignItems:'center',justifyContent:'center'}}><Ionicons name="arrow-up" color={draft.trim()&&!busy?C.bg:C.muted} size={19}/></TouchableOpacity>
        </View>
       </View>
-      <Text style={{color:C.muted,fontSize:9,lineHeight:13}}>{voiceAvailable?'Voice input and read-aloud are available in supported web browsers. ':'Voice input is not available in this browser. '}When enabled, chat messages are sent to the configured AI provider for a reply. Do not share passwords, OTPs or sensitive personal information.</Text>
+      <Text style={{color:C.muted,fontSize:9,lineHeight:13}}>{voiceAvailable?'Voice input and read-aloud are available in supported web browsers. ':'Voice input is not available on this device. '}Speech services may process audio under their own privacy terms when on-device recognition is unavailable. Chat messages are sent to the configured AI provider for a reply. Do not share passwords, OTPs or sensitive personal information.</Text>
      </View>
     </KeyboardAvoidingView>
    </View>
