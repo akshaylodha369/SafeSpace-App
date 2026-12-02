@@ -25,6 +25,7 @@ After saving environment variables, trigger a new deploy. Do not commit keys to 
 ## Current limitations
 
 - The web preview uses the same-origin API route. A native Android/iOS build needs `EXPO_PUBLIC_API_BASE_URL` configured to point to the deployed API.
-- Browser voice input and read-aloud use built-in Web Speech APIs where supported; this is not available in the native app yet.
+- Voice input uses the platform speech-recognition service after an explicit permission prompt. Read-aloud uses Expo Speech on web and native platforms.
+- On-device recognition is requested when the platform reports support. Otherwise the browser or system speech provider may process audio under its own terms; users can keep using text instead.
 - Assistant actions currently navigate to app screens; incident creation, evidence changes, deletion and external submissions are not automated.
 - A live provider response must be tested after the server key is configured.
