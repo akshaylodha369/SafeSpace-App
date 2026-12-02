@@ -23,9 +23,8 @@ This is an early product build, not a complete safety or moderation service.
 
 ### Not implemented yet
 
-- Official social-platform account connections or automatic comment ingestion.
 - Cloud accounts, team workspaces, sync, or server-side storage.
-- Production AI analysis, multilingual model evaluation, or sentiment/topic analytics.
+- Production AI analysis or contextual language-model evaluation.
 - Automated moderation, blocking, reporting, or publishing actions.
 - Production-grade security review and independent accessibility/device testing.
 
