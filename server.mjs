@@ -55,7 +55,17 @@ async function handleAssistant(req, res) {
 
   const now = Date.now();
   const client = req.socket.remoteAddress || 'unknown';
-  const window = requestWindows.get(client);
+  let window = requestWindows.get(client);
+  if (!window && requestWindows.size >= 10000) {
+    for (const [address, entry] of requestWindows) {
+      if (now - entry.startedAt >= WINDOW_MS) requestWindows.delete(address);
+    }
+    if (requestWindows.size >= 10000) {
+      json(res, 503, { error: 'The assistant is busy. Please try again shortly.' });
+      return;
+    }
+  }
+  window = requestWindows.get(client);
   if (!window || now - window.startedAt >= WINDOW_MS) {
     requestWindows.set(client, { startedAt: now, count: 1 });
   } else if (window.count >= MAX_REQUESTS_PER_WINDOW) {
