@@ -7,7 +7,7 @@
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
-    "splash": { "backgroundColor": "#202A2B" },
+    "splash": { "backgroundColor": "#0B1420" },
     "ios": { "supportsTablet": true, "bundleIdentifier": "com.safespace.mobile" },
     "android": {
       "package": "com.safespace.mobile",
