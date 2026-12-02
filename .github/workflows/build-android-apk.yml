@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - safespace-product-phase-1
+      - safespace-scifi-ai-first
     paths:
       - "app/**"
       - "src/**"
