@@ -43,7 +43,9 @@
     "expo-document-picker": "~13.1.6",
     "expo-file-system": "~18.1.11",
     "expo-sqlite": "~15.2.14",
-    "expo-linear-gradient": "~14.1.5"
+    "expo-linear-gradient": "~14.1.5",
+    "expo-speech": "~13.1.7",
+    "expo-speech-recognition": "2.1.5"
   },
   "devDependencies": {
     "@types/react": "~19.0.10",
