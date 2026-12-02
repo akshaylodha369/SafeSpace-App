@@ -12,10 +12,10 @@ type BrowserRecognition={lang:string;continuous:boolean;interimResults:boolean;o
 type RecognitionWindow=Window&{SpeechRecognition?:new()=>BrowserRecognition;webkitSpeechRecognition?:new()=>BrowserRecognition};
 const routes=[
   {keys:['home','dashboard','start'],label:'Home',route:'/home'},
-  {keys:['review','analyse','analyze','check message','scan'],label:'Review',route:'/(tabs)/review'},
-  {keys:['vault','records','evidence','saved'],label:'Evidence Vault',route:'/(tabs)/vault'},
-  {keys:['learn','academy','guide','lesson'],label:'Learn',route:'/(tabs)/learn'},
-  {keys:['profile','privacy','settings','backup'],label:'Profile & privacy',route:'/(tabs)/profile'},
+  {keys:['review','analyse','analyze','check message','scan','scam check','suspicious message'],label:'Review',route:'/(tabs)/review'},
+  {keys:['vault','records','evidence','saved','pdf export','export report'],label:'Evidence Vault',route:'/(tabs)/vault'},
+  {keys:['learn','academy','guide','lesson','safety lessons'],label:'Learn',route:'/(tabs)/learn'},
+  {keys:['profile','privacy','settings','backup','trusted contact','safety circle','delete all data'],label:'Profile & privacy',route:'/(tabs)/profile'},
   {keys:['complaint','report','complain'],label:'Complaint Assistant',route:'/complaint'},
   {keys:['new incident','create incident','incident'],label:'New incident',route:'/incident/new'}
 ];
@@ -24,8 +24,14 @@ function answerFor(input:string):Message{
   const found=routes.find(r=>r.keys.some(k=>q.includes(k)));
   if(found)return {id:Date.now(),role:'assistant',text:'I can take you there. Open '+found.label+' directly from here.',action:{label:'Open '+found.label,route:found.route}};
   if(q.includes('sha')||q.includes('hash')||q.includes('integrity'))return {id:Date.now(),role:'assistant',text:'SHA-256 creates a fixed-length digital fingerprint from a file. SafeSpace can compare the fingerprint later to help identify whether the saved file has changed. A matching hash supports integrity checking; it does not by itself prove who created the file or guarantee legal admissibility.'};
-  if(q.includes('backup')||q.includes('recover')||q.includes('restore'))return {id:Date.now(),role:'assistant',text:'Backup and recovery settings are in Profile → Backup & recovery. Use a strong passphrase and keep it safe: SafeSpace cannot recover an encrypted backup if that passphrase is lost.',action:{label:'Open Backup & Recovery',route:'/(tabs)/profile'}};
-  return {id:Date.now(),role:'assistant',text:'I’m the SafeSpace in-app guide. I can explain app features and help you find screens. Tell me what you want to do and I’ll guide you.'};
+  if(q.includes('backup')||q.includes('recover')||q.includes('restore'))return {id:Date.now(),role:'assistant',text:'Open Profile → Backup & recovery. Create an encrypted backup with a passphrase of at least 12 characters and keep that passphrase somewhere safe. Restore currently replaces the workspace after a confirmation; there is no merge mode. SafeSpace cannot recover a backup if its passphrase is lost.',action:{label:'Open Backup & Recovery',route:'/(tabs)/profile'}};
+  if(q.includes('encrypt')||q.includes('where is my data')||q.includes('stored locally')||q.includes('cloud'))return {id:Date.now(),role:'assistant',text:'SafeSpace currently keeps incident workspace data on this device. The Android workspace uses SQLite and the web preview uses browser storage; neither workspace is encrypted at rest in this version. Exported backup files are encrypted with AES-256-GCM. There is no account or cloud sync yet. Avoid saving passwords, OTPs or highly sensitive images.'};
+  if(q.includes('complaint')||q.includes('cybercrime')||q.includes('report an incident'))return {id:Date.now(),role:'assistant',text:'Open Complaint Assistant to prepare an editable factual summary. Review every detail yourself; SafeSpace does not submit it. For India, the National Cyber Crime Reporting Portal is cybercrime.gov.in. If someone is in immediate danger, contact 112; 1930 is for cyber financial fraud.',action:{label:'Open Complaint Assistant',route:'/complaint'}};
+  if(q.includes('trusted')||q.includes('safety circle'))return {id:Date.now(),role:'assistant',text:'You can keep a trusted contact in Profile & privacy and choose to share a message with them. SafeSpace does not alert them automatically. If you are a minor, choose a trusted adult you feel safe talking to.',action:{label:'Open Profile & privacy',route:'/(tabs)/profile'}};
+  if(q.includes('voice')||q.includes('speak')||q.includes('microphone'))return {id:Date.now(),role:'assistant',text:'Voice input and read-aloud are available in supported web browsers. Native Android voice support is not included yet. Browser permission may be requested when you tap the microphone.'};
+  if(q.includes('help')||q.includes('emergency')||q.includes('unsafe'))return {id:Date.now(),role:'assistant',text:'Use the Get Help control near the top of the app for support options. In India, call 112 for immediate danger. The 1930 helpline is for cyber financial fraud. If you are under 18, consider involving a trusted adult.'};
+  if(q.includes('screenshot')||q.includes('share to safespace')||q.includes('share intent'))return {id:Date.now(),role:'assistant',text:'On a compatible Android build, use another app’s Share option and choose SafeSpace. The shared content first opens a consent screen; nothing is saved until you choose to continue. This needs an installed native APK and is not supported by the web preview.',action:{label:'Open Review',route:'/(tabs)/review'}};
+  return {id:Date.now(),role:'assistant',text:'I’m the SafeSpace guide. I can explain Review, Records, incident creation, complaint preparation, backups, privacy, trusted contacts and learning guides. Try asking “How do I prepare a complaint?” or “Where is my backup?”'};
 }
 export default function SafeSpaceAssistant(){
  const pathname=usePathname();
