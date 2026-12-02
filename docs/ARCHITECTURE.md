@@ -23,8 +23,12 @@ A versioned envelope uses AES-256-GCM with a 256-bit PBKDF2-SHA256-derived key (
 ## Reports
 The incident PDF helper produces a user-reviewed incident summary and evidence index, then uses the system share sheet. It does not submit complaints. The guided complaint form can be opened from an incident and prefills platform, account, notes, and evidence references. The user must review and edit the draft; SafeSpace does not submit it.
 
+## Assistant
+
+The app mounts a movable assistant globally. It can explain core screens and route users to them, use platform speech recognition with explicit permission, and read replies aloud. The web server exposes a rate-limited `/api/assistant` proxy; provider credentials remain server-side. The assistant falls back to local guidance when the provider is unavailable. It does not create incidents, alter evidence, delete records or submit external complaints on the user's behalf.
+
 ## Review engine
 `src/engine/index.ts` is pure TypeScript and offline. It returns a conservative Basic Pattern Check result and a suspicious-message red-flag list. It is not an AI model. The evaluation set contains 160 synthetic examples; metrics are not representative of real users.
 
 ## Known limitations
-No remote AI endpoint, OCR, Android share receiver, Proactive Shield, app lock, authentication, cloud sync, redaction tool, report version history or desktop navigation rail is implemented. Safety Circle contacts and Academy progress are local helpers/UI. Accessibility and Android device behaviour still need manual verification.
+The server-side AI assistant proxy is implemented, but it remains inactive until a provider key is configured and a live request is verified. OCR, Proactive Shield, app lock, authentication, cloud sync, redaction tool, report version history and desktop navigation rail are not implemented. Android share receiver, encrypted backup/restore and native voice features require physical-device verification. Safety Circle contacts and Academy progress are local helpers/UI. Accessibility and Android device behaviour still need manual verification.
