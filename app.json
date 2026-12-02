@@ -5,13 +5,13 @@
     "scheme": "safespace",
     "version": "1.0.0",
     "orientation": "portrait",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "newArchEnabled": true,
-    "splash": { "backgroundColor": "#F4F1E9" },
+    "splash": { "backgroundColor": "#202A2B" },
     "ios": { "supportsTablet": true, "bundleIdentifier": "com.safespace.mobile" },
     "android": {
       "package": "com.safespace.mobile",
-      "adaptiveIcon": { "backgroundColor": "#F4F1E9" }
+      "adaptiveIcon": { "backgroundColor": "#202A2B" }
     },
     "plugins": [
       "expo-router",
