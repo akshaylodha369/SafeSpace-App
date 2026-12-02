@@ -8,8 +8,8 @@ SafeSpace is being developed as a focused personal workspace:
 
 ## Preview
 
-The current web preview is published from the `safespace-platform-rebuild` branch:
-https://safespace-platform-preview.onrender.com
+The current web preview is published from the `safespace-rethink-lab` branch:
+https://safespace-rethink-preview2.onrender.com
 
 This is an early product build, not a complete safety or moderation service.
 
