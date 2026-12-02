@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { C } from '../src/theme';
 import { Eyebrow, Panel, ActionButton, Tag, HeaderActions } from '../src/components';
 import { getIncident, Incident } from '../src/data/store';
+import { requestSafeSpaceAI } from '../src/ai/client';
 
 const input = { backgroundColor: C.surface2, borderColor: C.line, borderWidth: 1, borderRadius: 10, color: C.text, paddingHorizontal: 13, paddingVertical: 12, fontSize: 13 } as const;
 
@@ -19,6 +20,7 @@ export default function ComplaintPrep() {
   const [when, setWhen] = useState('');
   const [details, setDetails] = useState('');
   const [steps, setSteps] = useState('');
+  const [aiBusy, setAiBusy] = useState(false);
   useEffect(()=>{
     if(!id)return;
     getIncident(id).then(item=>{
@@ -52,6 +54,17 @@ export default function ComplaintPrep() {
     'I confirm this is my account of events to the best of my knowledge. I have not intentionally altered the original evidence.'
   ].join('\n'), [platform,account,link,when,details,steps,linkedIncident]);
 
+  const generateWithAI = async () => {
+    setAiBusy(true);
+    try {
+      const source = ['Platform: '+(platform||'Unknown'),'Account: '+(account||'Unknown'),'Link: '+(link||'Not supplied'),'When: '+(when||'Not supplied'),'What happened: '+(details||'Not supplied'),'Steps taken: '+(steps||'Not supplied'),'Linked evidence: '+(linkedIncident?.evidence.map(e=>e.kind+': '+e.title+' '+(e.content||'')).join('\\n')||'None')].join('\\n');
+      const answer = await requestSafeSpaceAI('complaint_draft',source,'/complaint');
+      setDetails(answer);
+    } catch (error) {
+      Alert.alert('AI drafting unavailable', error instanceof Error ? error.message : 'Please try again later.');
+    } finally { setAiBusy(false); }
+  };
+
   const openPortal = async () => {
     try { await Linking.openURL('https://cybercrime.gov.in/'); }
     catch { Alert.alert('Could not open link', 'Visit https://cybercrime.gov.in/ in your browser.'); }
@@ -70,6 +83,7 @@ export default function ComplaintPrep() {
         <TextInput value={details} onChangeText={setDetails} placeholder="Describe events in order. Stick to what you saw or experienced." placeholderTextColor={C.muted} multiline style={[input,{minHeight:120,textAlignVertical:'top'}]} />
         <TextInput value={steps} onChangeText={setSteps} placeholder="What steps have you already taken?" placeholderTextColor={C.muted} multiline style={[input,{minHeight:75,textAlignVertical:'top'}]} />
       </Panel>
+      <ActionButton title={aiBusy ? 'Preparing draft…' : 'Prepare factual draft with AI'} onPress={generateWithAI} disabled={aiBusy || !details.trim()} icon="sparkles-outline" />
       <Panel style={{ gap: 10 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}><Text style={{ color: C.text, fontSize: 14, fontWeight: '800' }}>Your draft</Text><Tag label="EDITABLE" color={C.mint} /></View>
         <Text selectable style={{ color: C.muted, fontSize: 12, lineHeight: 19 }}>{draft}</Text>
