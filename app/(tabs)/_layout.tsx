@@ -17,7 +17,7 @@ export default function TabLayout() {
     tabBarItemStyle: { paddingVertical: 1, minWidth: 0, flex: 1 },
     tabBarIconStyle: { marginTop: 0 }
   }}>
-    <Tabs.Screen name="index" options={{ title: 'Home', tabBarIcon: ({ color, size }) => <Ionicons name="home-outline" color={color} size={size} /> }} />
+    <Tabs.Screen name="home" options={{ title: 'Home', tabBarIcon: ({ color, size }) => <Ionicons name="home-outline" color={color} size={size} /> }} />
     <Tabs.Screen name="review" options={{ title: 'Personal', tabBarIcon: ({ color, size }) => <Ionicons name="shield-checkmark-outline" color={color} size={size} /> }} />
     <Tabs.Screen name="studio" options={{ title: 'Studio', tabBarIcon: ({ color, size }) => <Ionicons name="chatbubbles-outline" color={color} size={size} /> }} />
     <Tabs.Screen name="vault" options={{ title: 'Records', tabBarIcon: ({ color, size }) => <Ionicons name="folder-open-outline" color={color} size={size} /> }} />
