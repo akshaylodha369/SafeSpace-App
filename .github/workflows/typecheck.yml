@@ -1,7 +1,7 @@
 name: Quality checks
 on:
   push:
-    branches: [main, safespace-product-phase-1]
+    branches: [main, safespace-product-phase-1, safespace-scifi-ai-first]
   pull_request:
     branches: [main]
 jobs:
