@@ -18,6 +18,10 @@
       ["expo-image-picker", {
         "photosPermission": "SafeSpace lets you choose a screenshot when you want to save a record.",
         "cameraPermission": "SafeSpace uses the camera only when you choose to capture evidence."
+      }],
+      ["expo-share-intent", {
+        "disableIOS": true,
+        "androidIntentFilters": ["text/*", "image/*"]
       }]
     ],
     "experiments": { "typedRoutes": true },
