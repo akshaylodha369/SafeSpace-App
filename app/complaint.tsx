@@ -1,13 +1,16 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ScrollView, View, Text, TextInput, TouchableOpacity, Linking, Alert, KeyboardAvoidingView, Platform, useWindowDimensions } from 'react-native';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { C } from '../src/theme';
 import { Eyebrow, Panel, ActionButton, Tag, HeaderActions } from '../src/components';
+import { getIncident, Incident } from '../src/data/store';
 
 const input = { backgroundColor: C.surface2, borderColor: C.line, borderWidth: 1, borderRadius: 10, color: C.text, paddingHorizontal: 13, paddingVertical: 12, fontSize: 13 } as const;
 
 export default function ComplaintPrep() {
+  const { id } = useLocalSearchParams<{id?:string}>();
+  const [linkedIncident,setLinkedIncident] = useState<Incident|null>(null);
   const { width } = useWindowDimensions();
   const horizontal = width < 360 ? 14 : width < 600 ? 18 : 22;
   const [platform, setPlatform] = useState('');
@@ -16,6 +19,19 @@ export default function ComplaintPrep() {
   const [when, setWhen] = useState('');
   const [details, setDetails] = useState('');
   const [steps, setSteps] = useState('');
+  useEffect(()=>{
+    if(!id)return;
+    getIncident(id).then(item=>{
+      if(!item)return;
+      setLinkedIncident(item);
+      setPlatform(item.platform||'');
+      setAccount(item.account||'');
+      setDetails(item.notes||'');
+      setSteps('SafeSpace record status: '+item.status);
+      const firstLink=item.evidence.find(e=>e.sourceUrl)?.sourceUrl;
+      if(firstLink)setLink(firstLink);
+    }).catch(()=>Alert.alert('Could not load incident','You can still prepare a draft manually.'));
+  },[id]);
   const draft = useMemo(() => [
     'INCIDENT SUMMARY — DRAFT FOR MY REVIEW',
     '',
@@ -31,10 +47,10 @@ export default function ComplaintPrep() {
     steps || '[For example: blocked, restricted, reported to platform, or not yet taken.]',
     '',
     'EVIDENCE AVAILABLE',
-    '[List original screenshots, URLs, dates and any witnesses. Attach evidence separately through the official portal if appropriate.]',
+    linkedIncident ? (linkedIncident.evidence.length ? linkedIncident.evidence.map((e,i)=>(i+1)+'. '+e.kind+': '+e.title+(e.sourceUrl?' — '+e.sourceUrl:'')+(e.content?' — '+e.content:'')).join('\n') : '[No evidence items are linked yet.]') : '[List original screenshots, URLs, dates and any witnesses. Attach evidence separately through the official portal if appropriate.]',
     '',
     'I confirm this is my account of events to the best of my knowledge. I have not intentionally altered the original evidence.'
-  ].join('\n'), [platform,account,link,when,details,steps]);
+  ].join('\n'), [platform,account,link,when,details,steps,linkedIncident]);
 
   const openPortal = async () => {
     try { await Linking.openURL('https://cybercrime.gov.in/'); }
@@ -44,7 +60,7 @@ export default function ComplaintPrep() {
   return <KeyboardAvoidingView style={{ flex: 1, backgroundColor: C.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingHorizontal: horizontal, paddingTop: width < 600 ? 18 : 24, paddingBottom: 40, gap: 16, width: '100%', maxWidth: 1000, alignSelf: 'center' }}><HeaderActions />
       <TouchableOpacity onPress={() => router.back()} style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}><Ionicons name="arrow-back" color={C.text} size={19} /><Text style={{ color: C.text, fontWeight: '700' }}>Back</Text></TouchableOpacity>
-      <View><Eyebrow>INDIA · COMPLAINT PREPARATION</Eyebrow><Text style={{ color: C.text, fontSize: width < 360 ? 24 : width < 600 ? 26 : 27, fontWeight: '900' }}>Organise what happened.</Text><Text style={{ color: C.muted, fontSize: 13, lineHeight: 20, marginTop: 8 }}>Prepare a factual summary you can review and edit before deciding whether to contact an official service.</Text></View>
+      <View><Eyebrow>INDIA · COMPLAINT PREPARATION</Eyebrow>{linkedIncident?<Tag label={'LINKED TO: '+linkedIncident.title.toUpperCase()} color={C.mint}/>:null}<Text style={{ color: C.text, fontSize: width < 360 ? 24 : width < 600 ? 26 : 27, fontWeight: '900' }}>Organise what happened.</Text><Text style={{ color: C.muted, fontSize: 13, lineHeight: 20, marginTop: 8 }}>Prepare a factual summary you can review and edit before deciding whether to contact an official service.</Text></View>
       <Panel style={{ gap: 10 }}>
         <Text style={{ color: C.text, fontWeight: '800', fontSize: 14 }}>Incident information</Text>
         <TextInput value={platform} onChangeText={setPlatform} placeholder="Platform (Instagram, YouTube…)" placeholderTextColor={C.muted} style={input} />
