@@ -92,7 +92,7 @@ async function handleAssistant(req, res) {
   const incoming = Array.isArray(payload?.messages) ? payload.messages.slice(-12) : [];
   const messages = incoming
     .filter((item) => item && (item.role === 'user' || item.role === 'assistant') && typeof item.content === 'string')
-    .map((item) => ({ role: item.role, content: item.content.slice(0, 1200) }));
+    .map((item) => ({ role: item.role, content: item.content.slice(0, 6000) }));
   if (!messages.length || messages[messages.length - 1].role !== 'user') {
     json(res, 400, { error: 'Please send a message first.' });
     return;
@@ -158,6 +158,12 @@ async function handleAssistant(req, res) {
 
 async function handleMediaAnalysis(req, res) {
   if (req.method !== 'POST') { res.writeHead(405, { Allow: 'POST' }).end(); return; }
+  const now = Date.now();
+  const client = req.socket.remoteAddress || 'unknown';
+  let window = requestWindows.get(client);
+  if (!window || now - window.startedAt >= WINDOW_MS) requestWindows.set(client, { startedAt: now, count: 1 });
+  else if (window.count >= MAX_REQUESTS_PER_WINDOW) { json(res, 429, { error: 'Too many requests. Please wait a minute and try again.' }); return; }
+  else window.count += 1;
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) { json(res, 503, { error: 'AI_NOT_CONFIGURED' }); return; }
   let payload;
@@ -175,7 +181,7 @@ async function handleMediaAnalysis(req, res) {
       body: JSON.stringify({
         model: process.env.OPENAI_VISION_MODEL || 'gpt-4o-mini',
         messages: [
-          { role: 'system', content: 'You are SafeSpace visual safety assistant. Extract visible text accurately when legible, summarize only what is visibly present, and flag possible harassment, threats, scams, privacy exposure or impersonation cues. Do not identify people, infer who created the image, or claim forensic deepfake detection. Clearly state uncertainty and recommend preserving the original. Never ask for intimate images; if the image appears intimate or involves a minor, do not analyse it and advise not to upload or share it.' },
+          { role: 'system', content: 'You are SafeSpace visual safety assistant. Extract visible text accurately when legible, summarize only what is visibly present, and flag possible harassment, threats, scams, privacy exposure, impersonation cues, or visible signs of editing. Do not identify people, infer who created the image, authenticate media, or claim forensic deepfake detection. Clearly state uncertainty and recommend preserving the original. Never ask for intimate images; if the image appears intimate or involves a minor, do not analyse it and advise not to upload or share it.' },
           { role: 'user', content: [
             { type: 'text', text: 'Review this user-submitted screenshot for visible text and digital safety concerns. Return OCR text (if readable), observed signals, uncertainty, and safe next steps.' },
             { type: 'image_url', image_url: { url: 'data:' + mime + ';base64,' + image, detail: 'high' } }
