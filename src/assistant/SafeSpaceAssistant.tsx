@@ -17,6 +17,7 @@ const routes=[
   {keys:['learn','academy','guide','lesson','safety lessons'],label:'Learn',route:'/(tabs)/learn'},
   {keys:['profile','privacy','settings','backup','trusted contact','safety circle','delete all data'],label:'Profile & privacy',route:'/(tabs)/profile'},
   {keys:['complaint','report','complain'],label:'Complaint Assistant',route:'/complaint'},
+  {keys:['community shield','moderation','community safety'],label:'Community Shield',route:'/community-shield'},
   {keys:['new incident','create incident','incident'],label:'New incident',route:'/incident/new'}
 ];
 function answerFor(input:string):Message{
@@ -31,7 +32,7 @@ function answerFor(input:string):Message{
   if(q.includes('voice')||q.includes('speak')||q.includes('microphone'))return {id:Date.now(),role:'assistant',text:'Voice input uses your device speech service after permission is granted. Read-aloud uses the device or browser voice engine.'};
   if(q.includes('help')||q.includes('emergency')||q.includes('unsafe'))return {id:Date.now(),role:'assistant',text:'Use the Get Help control near the top of the app for support options. In India, call 112 for immediate danger. The 1930 helpline is for cyber financial fraud. If you are under 18, consider involving a trusted adult.'};
   if(q.includes('screenshot')||q.includes('share to safespace')||q.includes('share intent'))return {id:Date.now(),role:'assistant',text:'On a compatible Android build, use another app’s Share option and choose SafeSpace. The shared content first opens a consent screen; nothing is saved until you choose to continue. This needs an installed native APK and is not supported by the web preview.',action:{label:'Open Review',route:'/(tabs)/review'}};
-  return {id:Date.now(),role:'assistant',text:'I’m the SafeSpace guide. I can explain Review, Records, incident creation, complaint preparation, backups, privacy, trusted contacts and learning guides. Try asking “How do I prepare a complaint?” or “Where is my backup?”'};
+  return {id:Date.now(),role:'assistant',text:'I’m the SafeSpace guide. I can explain Review, Records, incident creation, complaint preparation, Community Shield, backups, privacy, trusted contacts and learning guides. Try asking “How do I prepare a complaint?” or “Where is my backup?”'};
 }
 export default function SafeSpaceAssistant(){
  const pathname=usePathname();
