@@ -36,12 +36,12 @@ function json(res, status, payload) {
   res.end(JSON.stringify(payload));
 }
 
-async function readJson(req) {
+async function readJson(req, maxBytes = MAX_BODY_BYTES) {
   const chunks = [];
   let size = 0;
   for await (const chunk of req) {
     size += chunk.length;
-    if (size > MAX_BODY_BYTES) throw new Error('BODY_TOO_LARGE');
+    if (size > maxBytes) throw new Error('BODY_TOO_LARGE');
     chunks.push(chunk);
   }
   return JSON.parse(Buffer.concat(chunks).toString('utf8'));
@@ -155,6 +155,45 @@ async function handleAssistant(req, res) {
   }
 }
 
+
+async function handleMediaAnalysis(req, res) {
+  if (req.method !== 'POST') { res.writeHead(405, { Allow: 'POST' }).end(); return; }
+  const apiKey = process.env.OPENAI_API_KEY;
+  if (!apiKey) { json(res, 503, { error: 'AI_NOT_CONFIGURED' }); return; }
+  let payload;
+  try { payload = await readJson(req, 8 * 1024 * 1024); }
+  catch (error) { json(res, error?.message === 'BODY_TOO_LARGE' ? 413 : 400, { error: 'Invalid or oversized image request.' }); return; }
+  const mime = ['image/jpeg', 'image/png', 'image/webp'].includes(payload?.mimeType) ? payload.mimeType : null;
+  const image = typeof payload?.imageBase64 === 'string' ? payload.imageBase64 : '';
+  if (!mime || !image || image.length > 7_500_000 || !/^[A-Za-z0-9+/]+=*$/.test(image)) {
+    json(res, 400, { error: 'Please provide a supported JPEG, PNG or WebP image.' }); return;
+  }
+  try {
+    const response = await fetch(process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: process.env.OPENAI_VISION_MODEL || 'gpt-4o-mini',
+        messages: [
+          { role: 'system', content: 'You are SafeSpace visual safety assistant. Extract visible text accurately when legible, summarize only what is visibly present, and flag possible harassment, threats, scams, privacy exposure or impersonation cues. Do not identify people, infer who created the image, or claim forensic deepfake detection. Clearly state uncertainty and recommend preserving the original. Never ask for intimate images; if the image appears intimate or involves a minor, do not analyse it and advise not to upload or share it.' },
+          { role: 'user', content: [
+            { type: 'text', text: 'Review this user-submitted screenshot for visible text and digital safety concerns. Return OCR text (if readable), observed signals, uncertainty, and safe next steps.' },
+            { type: 'image_url', image_url: { url: 'data:' + mime + ';base64,' + image, detail: 'high' } }
+          ] }
+        ],
+        temperature: 0.2,
+        max_tokens: 700
+      }),
+      signal: AbortSignal.timeout(30_000)
+    });
+    if (!response.ok) { json(res, 502, { error: 'The image analysis service is temporarily unavailable.' }); return; }
+    const result = await response.json();
+    const answer = result?.choices?.[0]?.message?.content;
+    if (typeof answer !== 'string' || !answer.trim()) { json(res, 502, { error: 'The AI returned no image analysis.' }); return; }
+    json(res, 200, { answer: answer.trim().slice(0, 6000) });
+  } catch { json(res, 502, { error: 'Could not complete image analysis. Please try again.' }); }
+}
+
 createServer(async (req, res) => {
   let pathname;
   try {
@@ -166,6 +205,10 @@ createServer(async (req, res) => {
 
   if (pathname === '/api/assistant') {
     await handleAssistant(req, res);
+    return;
+  }
+  if (pathname === '/api/media-analysis') {
+    await handleMediaAnalysis(req, res);
     return;
   }
 
