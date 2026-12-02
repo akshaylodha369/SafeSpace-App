@@ -1,7 +1,7 @@
-import React,{useState} from 'react';
+import React,{useEffect,useState} from 'react';
 import {Alert,View,Text,TouchableOpacity,Image} from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
-import {router} from 'expo-router';
+import {router,useLocalSearchParams} from 'expo-router';
 import {Ionicons} from '@expo/vector-icons';
 import {C} from '../../src/theme';
 import {Screen,HeaderActions,Field,ActionButton,Tag,Panel} from '../../src/components';
@@ -9,7 +9,15 @@ import {createIncident,addEvidence} from '../../src/data/store';
 import {analyzeText,checkSuspiciousMessage,ReviewResult} from '../../src/engine';
 import {copyAndHashEvidence} from '../../src/data/files';
 export default function ReviewScreen(){
+ const params=useLocalSearchParams<{sharedText?:string;sharedUrl?:string;sharedImage?:string;sharedTitle?:string}>();
  const[mode,setMode]=useState<'review'|'scam'>('review'),[title,setTitle]=useState(''),[platform,setPlatform]=useState('Instagram'),[account,setAccount]=useState(''),[url,setUrl]=useState(''),[message,setMessage]=useState(''),[context,setContext]=useState(''),[image,setImage]=useState<string|null>(null),[consent,setConsent]=useState(false),[saving,setSaving]=useState(false),[result,setResult]=useState<ReviewResult|null>(null),[flags,setFlags]=useState<string[]|null>(null);
+ useEffect(()=>{
+  if(typeof params.sharedText==='string'&&params.sharedText)setMessage(params.sharedText);
+  if(typeof params.sharedUrl==='string'&&params.sharedUrl)setUrl(params.sharedUrl);
+  if(typeof params.sharedImage==='string'&&params.sharedImage)setImage(params.sharedImage);
+  if(typeof params.sharedTitle==='string'&&params.sharedTitle)setTitle(params.sharedTitle);
+  if(params.sharedText||params.sharedUrl||params.sharedImage)setPlatform('Shared from another app');
+ },[params.sharedText,params.sharedUrl,params.sharedImage,params.sharedTitle]);
  const pick=async()=>{const p=await ImagePicker.requestMediaLibraryPermissionsAsync();if(!p.granted){Alert.alert('Permission not granted','You can paste text or add notes instead.');return;}const r=await ImagePicker.launchImageLibraryAsync({mediaTypes:['images'],quality:1});if(!r.canceled&&r.assets[0])setImage(r.assets[0].uri)};
  const runReview=()=>{setResult(analyzeText({text:message,contextNote:context,sourcePlatform:platform}));setFlags(null)};
  const runScam=()=>{setFlags(checkSuspiciousMessage([message,url].filter(Boolean).join('\n')).flags);setResult(null)};
